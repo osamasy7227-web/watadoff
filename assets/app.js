@@ -1,0 +1,280 @@
+{
+const UI = window.UI || {}, P = window.P || [];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const waLink = t => 'https://wa.me/' + UI.wa + '?text=' + encodeURIComponent(t);
+
+// mobile menu
+const bg = document.querySelector('.burger'), nav = document.getElementById('nav');
+if (bg && nav) bg.addEventListener('click', () => { const o = nav.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
+
+// product dialog: gallery + options
+const dlg = document.getElementById('pd');
+let sel = null;
+function buildSpecsHtml(p, i) {
+  let rows = '', last = null;
+  // إذا في variants، استخدم specs الـ variant الحالي؛ خلاف ذلك استخدم specs العامة
+  const specs = (p.variants && p.variants[i]) ? p.variants[i].specs : p.specs;
+  for (const s of specs) {
+    if (s.s && s.s !== last) { rows += `<tr class="sec"><td colspan="2">${esc(s.s)}</td></tr>`; last = s.s; }
+    rows += `<tr><td>${esc(s.l)}</td><td dir="ltr">${esc(s.v)}</td></tr>`;
+  }
+  if (p.set) rows += `<tr><td>${esc(UI.set)}</td><td dir="ltr">${esc(p.set)}</td></tr>`;
+  if (p.fabric) rows += `<tr><td>${esc(UI.fabric_l)}</td><td>${esc(UI.fabric_v)}</td></tr>`;
+  return rows;
+}
+function openP(code) {
+  const p = P.find(x => x.code === code); if (!p || !dlg) return;
+  sel = { code, img: 0, frame: 'gold', top: p.tops[0] || '' };
+  const rows = buildSpecsHtml(p, 0);
+  const variantLabel = (p.variants && p.variants[0]) ? p.variants[0].label : '';
+  const thumbs = p.imgs.length > 1 ? `<div class="thumbs">${p.imgs.map((im, i) => `<button type="button" data-ti="${i}" class="${i ? '' : 'on'}" aria-label="${esc(UI.photo_n)} ${i + 1}"><img src="${esc(im)}" alt="" decoding="async"></button>`).join('')}</div>` : '';
+  const opts = (p.frame ? `<div class="opt"><span class="lbl">${esc(UI.frame)}</span><div class="seg" data-opt="frame"><button type="button" data-v="gold" class="on">${esc(UI.gold)}</button><button type="button" data-v="silver">${esc(UI.silver)}</button></div></div>` : '')
+    + (p.tops.length ? `<div class="opt"><span class="lbl">${esc(UI.top)}</span><div class="seg wrap" data-opt="top">${p.tops.map((t, i) => `<button type="button" data-v="${esc(t)}" class="${i ? '' : 'on'}">${esc(t)}</button>`).join('')}</div></div>` : '');
+  const msg = `${UI.wa_hi} ${p.name} – ${p.code}`;
+  dlg.innerHTML = `<div class="pdg"><div class="gal"><div class="gmain"><img id="gimg" src="${esc(p.imgs[0])}" alt="${esc(p.name)} ${esc(p.code)}">
+    ${p.imgs.length > 1 ? `<span class="gcount" id="gcount">${esc(UI.photo_n)} 1 / ${p.imgs.length}</span><button type="button" class="gprev" data-g="-1" aria-label="prev">‹</button><button type="button" class="gnext" data-g="1" aria-label="next">›</button>` : ''}</div>${thumbs}</div>
+  <div class="pinfo"><button class="x" type="button" data-close>${esc(UI.close)} ✕</button>
+  <span class="pc">${esc(p.cat)}</span><h2>${esc(p.name)}</h2><span class="code" dir="ltr">${esc(p.code)}</span>
+  ${variantLabel ? `<div class="vlabel" id="vlabel">${esc(variantLabel)}</div>` : ''}
+  ${p.desc ? `<div class="pdesc"><p>${esc(p.desc.intro)}</p>${p.desc.feats && p.desc.feats.length ? `<ul class="pfeats">${p.desc.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+  <table class="specs" id="pspecs">${rows}</table>
+  ${opts}
+  ${p.imgs.length > 1 ? `<p class="small">${esc(UI.pick_photo)}</p>` : ''}
+  <button class="btn gold block" type="button" data-addsel>${esc(UI.add)} +</button>
+  <a class="btn ghost dark block" href="${waLink(msg)}">${esc(UI.ask)}</a></div></div>`;
+  if (!dlg.open) dlg.showModal();
+}
+function showImg(i) {
+  const p = P.find(x => x.code === sel.code); const n = p.imgs.length; sel.img = (i + n) % n;
+  dlg.querySelector('#gimg').src = p.imgs[sel.img];
+  const c = dlg.querySelector('#gcount'); if (c) c.textContent = `${UI.photo_n} ${sel.img + 1} / ${n}`;
+  dlg.querySelectorAll('[data-ti]').forEach(b => b.classList.toggle('on', +b.dataset.ti === sel.img));
+  // حدّث variant label و specs
+  if (p.variants && p.variants[sel.img]) {
+    const vl = dlg.querySelector('#vlabel'); if (vl) vl.textContent = p.variants[sel.img].label;
+    const ps = dlg.querySelector('#pspecs'); if (ps) ps.innerHTML = buildSpecsHtml(p, sel.img);
+  }
+  const on = dlg.querySelector('[data-ti].on'), tb = dlg.querySelector('.thumbs'); if (on && tb) { const a = on.getBoundingClientRect(), b = tb.getBoundingClientRect(); tb.scrollBy({ left: (a.left + a.width / 2) - (b.left + b.width / 2), behavior: 'smooth' }); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openP(b.dataset.open); });
+if (dlg) {
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('[data-close]')) { dlg.close(); return; }
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.ti) showImg(+t.dataset.ti);
+    else if (t.dataset.g) showImg(sel.img + (+t.dataset.g) * (document.dir === 'rtl' ? -1 : 1));
+    else if (t.dataset.v) { const g = t.parentElement; sel[g.dataset.opt] = t.dataset.v; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === t)); }
+    else if (t.hasAttribute('data-addsel')) { addItem(); const o = t.textContent; t.textContent = UI.added + ' ✓'; setTimeout(() => t.textContent = o, 1300); }
+  });
+  dlg.addEventListener('keydown', e => { if (!sel) return; if (e.key === 'ArrowRight') showImg(sel.img + 1); if (e.key === 'ArrowLeft') showImg(sel.img - 1); });
+}
+const h = location.hash.slice(1).toUpperCase();
+if (h && P.some(x => x.code === h)) openP(h);
+
+// collections filter
+const all = document.getElementById('all');
+if (all) {
+  const chips = document.querySelectorAll('.chip[data-f]'), q = document.querySelector('.q'), empty = document.querySelector('.empty');
+  let f = '';
+  const run = () => { const s = (q.value || '').trim().toUpperCase(); let n = 0;
+    all.querySelectorAll('.card').forEach(c => { const ok = (!f || c.dataset.cat === f) && (!s || c.dataset.code.includes(s)); c.hidden = !ok; if (ok) n++; });
+    empty.hidden = n > 0; };
+  chips.forEach(c => c.addEventListener('click', () => { chips.forEach(x => x.classList.toggle('on', x === c)); f = c.dataset.f; run(); }));
+  q.addEventListener('input', run);
+}
+
+// design form
+const df = document.getElementById('df');
+if (df) {
+  const D = window.DF, L = D.labels, out = document.getElementById('sumtxt'), send = document.getElementById('send'), cp = document.getElementById('copy');
+  const code = location.hash.slice(1).toUpperCase();
+  if (code) df.model.value = code;
+  try { const s = JSON.parse(localStorage.getItem('watad-df') || '{}'); ['name', 'city'].forEach(k => { if (s[k] && !df[k].value) df[k].value = s[k]; }); } catch (e) {}
+  const txt = () => {
+    const v = n => (df[n].value || '').trim();
+    const fin = (df.querySelector('[name=finish]:checked') || {}).value || D.any;
+    const fab = (df.querySelector('[name=fabric]:checked') || {}).value || D.any;
+    const tops = [...df.querySelectorAll('[name=top]:checked')].map(x => x.value).join('، ') || D.any;
+    const size = [v('l') && `${L.f_l}: ${v('l')}`, v('w') && `${L.f_w}: ${v('w')}`, v('h') && `${L.f_h}: ${v('h')}`].filter(Boolean).join(' · ') || D.any;
+    return [`— ${D.title} —`, `${L.f_type}: ${v('type')}`, `${L.f_model}: ${v('model') || D.any}`, `${L.f_finish}: ${fin}`, `${L.f_fabric}: ${fab}`, `${L.f_top}: ${tops}`,
+      `${L.f_size}: ${size}`, `${L.f_qty}: ${v('qty') || 1}`, `${L.f_city}: ${v('city') || D.any}`, `${L.f_name}: ${v('name') || D.any}`, v('notes') && `${L.f_notes}: ${v('notes')}`].filter(Boolean).join('\n');
+  };
+  const upd = () => { const t = txt(); out.textContent = t; send.href = waLink(t);
+    try { localStorage.setItem('watad-df', JSON.stringify({ name: df.name.value, city: df.city.value })); } catch (e) {} };
+  df.addEventListener('input', upd); df.addEventListener('change', upd); df.addEventListener('submit', e => e.preventDefault());
+  cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(txt()); const o = cp.textContent; cp.textContent = UI.copied + ' ✓'; setTimeout(() => cp.textContent = o, 1600); } catch (e) {} });
+  upd();
+}
+
+// ---------- order list
+const KEY = 'watad-order';
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { cart = []; }
+cart = cart.filter(i => i && i.code).map(i => (i.color && !i.frame ? Object.assign(i, { frame: i.color }) : i));
+let info = { note: '', name: '', city: '' };
+try { info = Object.assign(info, JSON.parse(localStorage.getItem(KEY + '-info') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); localStorage.setItem(KEY + '-info', JSON.stringify(info)); } catch (e) {} };
+const cbtn = document.getElementById('cartbtn'), cdlg = document.getElementById('cart');
+const nmOf = i => (P.find(x => x.code === i.code) || i).name;
+const count = () => cart.reduce((n, i) => n + i.qty, 0);
+function badge() {
+  if (!cbtn) return;
+  const n = count(); cbtn.hidden = n === 0;
+  cbtn.querySelector('.ct').textContent = UI.my_order; document.getElementById('cartn').textContent = n;
+}
+function addItem() {
+  const p = P.find(x => x.code === sel.code); if (!p) return;
+  const it = { code: p.code, name: p.name, img: p.imgs[sel.img] || '', photo: p.imgs.length > 1 ? sel.img + 1 : 0, frame: p.frame ? sel.frame : '', top: sel.top || '', qty: 1 };
+  const ex = cart.find(i => i.code === it.code && i.photo === it.photo && i.frame === it.frame && i.top === it.top);
+  if (ex) ex.qty++; else cart.push(it);
+  save(); badge();
+  if (cbtn) { cbtn.classList.remove('bump'); void cbtn.offsetWidth; cbtn.classList.add('bump'); }
+}
+const optText = i => [i.photo ? `${UI.color_photo} ${i.photo}` : '', i.frame ? `${UI.frame}: ${i.frame === 'gold' ? UI.gold : UI.silver}` : '', i.top ? `${UI.top}: ${i.top}` : ''].filter(Boolean).join(' – ');
+function msgText() {
+  const lines = [UI.o_head, ''];
+  cart.forEach((i, k) => lines.push(`${k + 1}) ${nmOf(i)} – ${i.code} × ${i.qty}${optText(i) ? ' – ' + optText(i) : ''}`));
+  lines.push('');
+  if (info.name) lines.push(`${UI.o_name}: ${info.name}`);
+  if (info.city) lines.push(`${UI.o_city}: ${info.city}`);
+  if (info.note) lines.push(`${UI.o_note.replace(/\s*\(.*\)/, '')}: ${info.note}`);
+  return lines.join('\n');
+}
+function render() {
+  if (!cdlg) return;
+  const rows = cart.map((i, k) => `<li class="oi">
+    <img src="${esc(i.img)}" alt="">
+    <div class="cinfo"><b>${esc(nmOf(i))}</b><span class="code" dir="ltr">${esc(i.code)}</span>
+      ${optText(i) ? `<span class="otext">${esc(optText(i))}</span>` : ''}
+      <div class="crow"><span class="lbl">${esc(UI.qty)}</span>
+        <div class="qty"><button type="button" data-k="${k}" data-q="-1" aria-label="-">−</button><span>${i.qty}</span><button type="button" data-k="${k}" data-q="1" aria-label="+">+</button></div>
+        <button type="button" class="rm" data-k="${k}" data-rm>${esc(UI.remove)}</button></div>
+    </div></li>`).join('');
+  cdlg.innerHTML = `<div class="chead"><h2>${esc(UI.my_order)} <span>(${count()})</span></h2><button type="button" class="x" data-cclose>${esc(UI.close)} ✕</button></div>
+  ${cart.length ? `<ul class="clist">${rows}</ul>
+  <div class="cform">
+    <label><span>${esc(UI.o_name)}</span><input id="o-name" value="${esc(info.name)}" autocomplete="name"></label>
+    <label><span>${esc(UI.o_city)}</span><input id="o-city" value="${esc(info.city)}"></label>
+    <label><span>${esc(UI.o_note)}</span><textarea id="o-note" rows="2">${esc(info.note)}</textarea></label>
+  </div>
+  <div class="cfoot"><p class="agree">${esc(UI.pol_agree)} <a href="${esc(UI.pol_href)}">${esc(UI.pol_t)}</a></p><a id="o-send" class="btn gold block" href="${waLink(msgText())}">${esc(UI.o_send)}</a>
+  <button type="button" class="linkb" data-clear>${esc(UI.o_clear)}</button></div>` : `<p class="cempty">${esc(UI.empty_cart)}</p>`}`;
+}
+if (cbtn) cbtn.addEventListener('click', () => { render(); cdlg.showModal(); });
+if (cdlg) {
+  cdlg.addEventListener('click', e => {
+    if (e.target === cdlg || e.target.closest('[data-cclose]')) { cdlg.close(); return; }
+    const t = e.target.closest('button'); if (!t) return;
+    const k = +t.dataset.k;
+    if (t.dataset.q) { cart[k].qty = Math.max(1, cart[k].qty + +t.dataset.q); }
+    else if (t.hasAttribute('data-rm')) { cart.splice(k, 1); }
+    else if (t.hasAttribute('data-clear')) { cart = []; }
+    else return;
+    save(); badge(); render();
+  });
+  cdlg.addEventListener('input', e => {
+    if (e.target.id === 'o-name') info.name = e.target.value;
+    if (e.target.id === 'o-city') info.city = e.target.value;
+    if (e.target.id === 'o-note') info.note = e.target.value;
+    save(); const s = document.getElementById('o-send'); if (s) s.href = waLink(msgText());
+  });
+}
+badge();
+
+// ---------- depth and motion
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
+// scroll reveal with stagger
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+document.querySelectorAll('[data-reveal]').forEach(el => {
+  const sib = el.parentElement ? [...el.parentElement.children].filter(c => c.hasAttribute('data-reveal')) : [];
+  el.style.setProperty('--d', (Math.min(sib.indexOf(el), 8) * 0.07) + 's');
+  if (io && !reduce) io.observe(el); else el.classList.add('in');
+});
+// counters
+const cio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = reduce ? 1 : 1400;
+  const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .5 }) : null;
+document.querySelectorAll('[data-count]').forEach(el => cio ? cio.observe(el) : (el.textContent = el.dataset.count));
+// 3D hero carousel
+const ring = document.getElementById('ring');
+if (ring) {
+  const items = [...ring.querySelectorAll('.hi')], n = items.length, cap = document.getElementById('hcap');
+  let cur = 0, timer = null;
+  const rtl = document.dir === 'rtl';
+  const layout = () => {
+    const w = ring.clientWidth, R = Math.min(w * 0.36, 420);
+    items.forEach((it, i) => {
+      let d = ((i - cur) % n + n) % n; if (d > n / 2) d -= n;
+      const a = d * (2 * Math.PI / n), x = Math.sin(a) * R * (rtl ? -1 : 1), z = (Math.cos(a) - 1) * R * 1.1;
+      const front = d === 0;
+      it.style.transform = `translate(-50%,-55%) translate3d(${x}px,${Math.abs(d) * -14}px,${z}px) scale(${front ? 1 : 0.82})`;
+      it.style.opacity = Math.abs(d) > 1.5 ? 0.25 : front ? 1 : 0.55;
+      it.style.filter = front ? 'none' : 'blur(1.5px) brightness(.6)';
+      it.style.zIndex = 10 - Math.abs(d); it.classList.toggle('front', front);
+    });
+    const f = items[cur]; cap.querySelector('.hn').textContent = f.dataset.name; cap.querySelector('.hc').textContent = f.dataset.code;
+    cap.href = 'collections.html#' + f.dataset.code.toLowerCase();
+  };
+  const go = k => { cur = (k + n) % n; layout(); };
+  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 4200); };
+  items.forEach((it, i) => it.addEventListener('click', () => { if (i !== cur) { go(i); auto(); } }));
+  new ResizeObserver(layout).observe(ring); layout(); auto();
+  const stage = document.getElementById('stage');
+  if (fine && !reduce) {
+    stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; ring.style.transform = `rotateY(${px * 14}deg) rotateX(${-py * 10}deg)`; });
+    stage.addEventListener('pointerleave', () => { ring.style.transform = ''; });
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : auto());
+}
+// parallax layers
+const beams = document.querySelectorAll('.beams i'), big = document.querySelector('.bigword');
+if ((beams.length || big) && !reduce) {
+  let ticking = false;
+  addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { const y = scrollY;
+    beams.forEach((b, i) => b.style.transform = `skewX(-24deg) translateY(${y * (0.12 + i * 0.08)}px)`);
+    if (big) big.style.transform = `translateY(${y * 0.35}px)`; ticking = false; }); }, { passive: true });
+}
+// card tilt with glare
+if (fine && !reduce) {
+  document.addEventListener('pointermove', e => {
+    const pic = e.target.closest && e.target.closest('.card .pic'); if (!pic) return;
+    const r = pic.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    pic.style.transform = `perspective(900px) rotateY(${(px - .5) * 12}deg) rotateX(${(.5 - py) * 10}deg) translateY(-6px)`;
+    pic.style.setProperty('--gx', px * 100 + '%'); pic.style.setProperty('--gy', py * 100 + '%');
+  });
+  document.addEventListener('pointerout', e => { const pic = e.target.closest && e.target.closest('.card .pic'); if (pic && !pic.contains(e.relatedTarget)) pic.style.transform = ''; });
+}
+}
+
+// category accordion (hover/tap expands)
+document.querySelectorAll('.acc').forEach(a => {
+  const items = [...a.querySelectorAll('.acc-i')];
+  const set = it => items.forEach(x => x.classList.toggle('on', x === it));
+  items.forEach(it => {
+    it.addEventListener('mouseenter', () => set(it));
+    it.addEventListener('click', e => { if (!it.classList.contains('on')) { e.preventDefault(); set(it); } });
+  });
+});
+// product tabs
+document.querySelectorAll('.ptabs').forEach(t => {
+  const row = t.nextElementSibling;
+  t.addEventListener('click', e => {
+    const b = e.target.closest('.ptab'); if (!b) return;
+    t.querySelectorAll('.ptab').forEach(x => x.classList.toggle('on', x === b));
+    row.querySelectorAll('.pc').forEach(c => c.hidden = c.dataset.c !== b.dataset.t);
+    row.scrollTo({ left: 0 });
+  });
+});
+// hero slider
+document.querySelectorAll('.hslide').forEach(h => {
+  const imgs = [...h.querySelectorAll('img')], dots = [...h.querySelectorAll('.hdots button')];
+  let i = 0, t;
+  const go = n => { i = (n + imgs.length) % imgs.length; imgs.forEach((im, k) => im.classList.toggle('on', k === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
+  const run = () => { clearInterval(t); t = setInterval(() => go(i + 1), 4500); };
+  dots.forEach((d, k) => d.addEventListener('click', e => { e.stopPropagation(); go(k); run(); }));
+  h.addEventListener('keydown', e => { if (e.key === 'Enter') openP('WST-001'); });
+  run();
+});

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.watad-domain.com/sitemap.xml

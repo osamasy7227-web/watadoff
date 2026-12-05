@@ -7,6 +7,30 @@ const waLink = t => 'https://wa.me/' + UI.wa + '?text=' + encodeURIComponent(t);
 const bg = document.querySelector('.burger'), nav = document.getElementById('nav');
 if (bg && nav) bg.addEventListener('click', () => { const o = nav.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
 
+// mobile: toggle collections dropdown on tap (only when hamburger is the pattern)
+const ddwrap = document.querySelector('.nav-ddwrap');
+if (ddwrap) {
+  const trigger = ddwrap.querySelector('.dropdown-trigger');
+  if (trigger) {
+    trigger.addEventListener('click', e => {
+      // Only intercept on mobile (burger visible)
+      if (bg && getComputedStyle(bg).display !== 'none') {
+        e.preventDefault();
+        ddwrap.classList.toggle('open');
+      }
+    });
+  }
+}
+
+// close mobile menu on outside click
+document.addEventListener('click', e => {
+  if (nav && nav.classList.contains('open') && !nav.contains(e.target) && !bg.contains(e.target)) {
+    nav.classList.remove('open');
+    if (bg) bg.setAttribute('aria-expanded', 'false');
+    if (ddwrap) ddwrap.classList.remove('open');
+  }
+});
+
 // product dialog: gallery + options
 const dlg = document.getElementById('pd');
 let sel = null;

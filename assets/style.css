@@ -597,3 +597,10 @@ body{background:var(--st)}
 .ptab.on{background:var(--g);color:#fff}
 .cart .agree a{color:var(--gold)}
 @media(min-width:1100px){.cta .wrap.ctain{padding-block:clamp(60px,8vw,100px)}}
+
+/* WTB sub-tabs */
+.subtabs{margin-top:16px}
+.subtabs .chips{margin-top:0}
+.gw{display:contents}
+.gw[data-hidden]{display:none !important}
+.empty-sub{text-align:center;color:#cfc8bb;padding:24px 0;font-size:16px}

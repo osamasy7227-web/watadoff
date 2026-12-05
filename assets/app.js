@@ -278,3 +278,28 @@ document.querySelectorAll('.hslide').forEach(h => {
   h.addEventListener('keydown', e => { if (e.key === 'Enter') openP('WST-001'); });
   run();
 });
+
+// WTB sub-tabs: filter products by configuration (set)
+(function(){
+  var sub = document.querySelector('.subtabs');
+  if(!sub) return;
+  var chips = sub.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#catgrid .gw');
+  var empty = document.querySelector('.empty-sub');
+  function apply(f){
+    var vis = 0;
+    cards.forEach(function(w){
+      var s = w.getAttribute('data-set') || '';
+      if(f === '' || s === f){ w.removeAttribute('data-hidden'); vis++; }
+      else { w.setAttribute('data-hidden',''); }
+    });
+    if(empty){ if(vis === 0) empty.hidden = false; else empty.hidden = true; }
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      apply(c.getAttribute('data-setf') || '');
+    });
+  });
+})();

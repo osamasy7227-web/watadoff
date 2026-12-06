@@ -21,7 +21,8 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* header */
-.top{position:sticky;top:0;z-index:20;background:rgba(245,239,228,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(60,55,45,.08)}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,239,228,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(60,55,45,.08);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.top.hide{transform:translateY(-100%)}
 .bar{display:flex;align-items:center;gap:28px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;color:var(--gold);text-decoration:none}
 .logo .mark{width:30px;height:30px}

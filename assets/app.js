@@ -7,6 +7,25 @@ const waLink = t => 'https://wa.me/' + UI.wa + '?text=' + encodeURIComponent(t);
 const bg = document.querySelector('.burger'), nav = document.getElementById('nav');
 if (bg && nav) bg.addEventListener('click', () => { const o = nav.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
 
+// hide header on scroll down, show on scroll up
+(function() {
+  const top = document.querySelector('.top');
+  if (!top) return;
+  let lastY = window.scrollY, ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      if (y < 80) { top.classList.remove('hide'); }
+      else if (y > lastY + 6) { top.classList.add('hide'); }
+      else if (y < lastY - 6) { top.classList.remove('hide'); }
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+
 // Mega dropdown: hover to open on desktop, click on mobile. Horizontal cat grid.
 // Click on plain cat = navigate. Click on cat with sub-sections = switch to sub-view.
 const ddwrap = document.getElementById('ddwrap');

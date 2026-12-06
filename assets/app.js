@@ -193,10 +193,21 @@ function badge() {
   cbtn.querySelector('.ct').textContent = UI.my_order; document.getElementById('cartn').textContent = n;
 }
 
-// ---- Card "+" button: opens product detail dialog ----
+// ---- Card "+" button: add product directly to cart (first photo) ----
 document.addEventListener('click', e => {
   const addBtn = e.target.closest('[data-addopts]');
-  if (addBtn) { openP(addBtn.dataset.addopts); return; }
+  if (!addBtn) return;
+  e.preventDefault();
+  const p = P.find(x => x.code === addBtn.dataset.addopts);
+  if (!p) return;
+  const it = { code: p.code, name: p.name, img: p.imgs[0] || '', photo: 0, qty: 1, note: '' };
+  const ex = cart.find(i => i.code === it.code && i.photo === it.photo);
+  if (ex) ex.qty++; else cart.push(it);
+  save(); badge();
+  if (cbtn) { cbtn.classList.remove('bump'); void cbtn.offsetWidth; cbtn.classList.add('bump'); }
+  // brief visual feedback on the button
+  addBtn.classList.remove('added'); void addBtn.offsetWidth; addBtn.classList.add('added');
+  setTimeout(() => addBtn.classList.remove('added'), 900);
 });
 function addItem() {
   const p = P.find(x => x.code === sel.code); if (!p) return;

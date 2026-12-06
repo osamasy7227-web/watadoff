@@ -567,10 +567,10 @@ body{background:var(--st)}
 .cbox.main{background:var(--g)}
 .policy{background:var(--st2);border-inline-start-color:var(--gold)}
 .tag{background:#fff;color:var(--ink)}
-.btn.dark{background:var(--g);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
 .btn.dark:hover{background:#0c1528}
-.btn.line{border-color:var(--g);color:var(--g)}
-.btn.line:hover{background:var(--g);color:#fff}
+.btn.line{border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
 .btn.gold,.btn.gold:hover{color:var(--g)}
 .card .addb{background:var(--g);color:#fff}
 .card .addb:hover{background:var(--gold);color:var(--g)}

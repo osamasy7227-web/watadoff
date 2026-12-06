@@ -7,27 +7,61 @@ const waLink = t => 'https://wa.me/' + UI.wa + '?text=' + encodeURIComponent(t);
 const bg = document.querySelector('.burger'), nav = document.getElementById('nav');
 if (bg && nav) bg.addEventListener('click', () => { const o = nav.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
 
-// mobile: toggle collections dropdown on tap (only when hamburger is the pattern)
-const ddwrap = document.querySelector('.nav-ddwrap');
+// Mega dropdown (IKEA-style): click to open, category switching
+const ddwrap = document.getElementById('ddwrap');
 if (ddwrap) {
   const trigger = ddwrap.querySelector('.dropdown-trigger');
-  if (trigger) {
-    trigger.addEventListener('click', e => {
-      // Only intercept on mobile (burger visible)
-      if (bg && getComputedStyle(bg).display !== 'none') {
-        e.preventDefault();
-        ddwrap.classList.toggle('open');
-      }
+  const closeBtn = ddwrap.querySelector('.nav-dd-close');
+  const cats = ddwrap.querySelectorAll('.dcat');
+  const panels = ddwrap.querySelectorAll('.nav-dd-panel');
+
+  const openDd = () => {
+    ddwrap.classList.add('open');
+    trigger.setAttribute('aria-expanded', 'true');
+  };
+  const closeDd = () => {
+    ddwrap.classList.remove('open');
+    trigger.setAttribute('aria-expanded', 'false');
+  };
+
+  trigger.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (ddwrap.classList.contains('open')) closeDd();
+    else openDd();
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', e => { e.stopPropagation(); closeDd(); });
+
+  // Switch active category (hover on desktop, click on mobile)
+  const switchCat = c => {
+    cats.forEach(b => b.classList.toggle('on', b.dataset.ddc === c));
+    panels.forEach(p => p.classList.toggle('on', p.dataset.ddp === c));
+  };
+  cats.forEach(btn => {
+    const isMobile = () => bg && getComputedStyle(bg).display !== 'none';
+    btn.addEventListener('mouseenter', () => { if (!isMobile()) switchCat(btn.dataset.ddc); });
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      switchCat(btn.dataset.ddc);
     });
-  }
+  });
+
+  // close on outside click
+  document.addEventListener('click', e => {
+    if (ddwrap.classList.contains('open') && !ddwrap.contains(e.target)) closeDd();
+  });
+  // close on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && ddwrap.classList.contains('open')) closeDd();
+  });
 }
 
-// close mobile menu on outside click
+// close mobile burger menu on outside click
 document.addEventListener('click', e => {
-  if (nav && nav.classList.contains('open') && !nav.contains(e.target) && !bg.contains(e.target)) {
+  if (nav && nav.classList.contains('open') && !nav.contains(e.target) && bg && !bg.contains(e.target)) {
     nav.classList.remove('open');
-    if (bg) bg.setAttribute('aria-expanded', 'false');
-    if (ddwrap) ddwrap.classList.remove('open');
+    bg.setAttribute('aria-expanded', 'false');
   }
 });
 

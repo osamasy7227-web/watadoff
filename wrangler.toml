@@ -9,8 +9,7 @@ directory = "."
 binding = "ASSETS"
 not_found_handling = "none"
 
-# KV namespace for orders — id to be filled from Cloudflare dashboard after creating the namespace.
-# The dashboard also allows adding the binding there; either works.
-#[[kv_namespaces]]
-#binding = "ORDERS"
-#id = "FILL_THIS_IN"
+# KV namespace for orders
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "16ff133e732a4dc79ee62310f4e3af85"

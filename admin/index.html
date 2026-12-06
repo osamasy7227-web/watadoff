@@ -7,11 +7,11 @@
 <title>لوحة الإدارة — وتد</title>
 <link rel="icon" href="/img/favicon.svg">
 <style>
-  :root { --ink:#1a1a1a; --mute:#6b5f4a; --paper:#fbf8f3; --card:#fff; --line:#e0d8ca; --gold:#9c7a38; --accent:#c99a3c; --red:#9a4a3a; --green:#4f7a3a; --blue:#2d5a8c; --orange:#c47418; --gray:#6e6e6e; }
+  :root { --ink:#1a1a1a; --mute:#6b5f4a; --paper:#fbf8f3; --card:#fff; --line:#e0d8ca; --gold:#9c7a38; --accent:#c99a3c; --red:#9a4a3a; --green:#4f7a3a; }
   *{box-sizing:border-box} html,body{margin:0;padding:0}
   body { background:var(--paper); color:var(--ink); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; min-height:100vh; }
-  .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 80px; }
-  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .wrap { max-width:1000px; margin:0 auto; padding:24px 20px 80px; }
+  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; padding-bottom:16px; border-bottom:1px solid var(--line); }
   .brand { font-size:22px; font-weight:400; color:var(--gold); }
   .userchip { display:flex; align-items:center; gap:12px; font-size:14px; color:var(--mute); }
   .userchip button { border:0; background:none; color:var(--red); cursor:pointer; font:inherit; text-decoration:underline; }
@@ -28,47 +28,31 @@
 
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; font-size:15px; border:1px solid var(--gold); background:var(--gold); color:#fff; text-decoration:none; cursor:pointer; border-radius:2px; font-family:inherit; }
   .btn:hover { background:#8b6c30; border-color:#8b6c30; }
+  .btn.secondary { background:var(--card); color:var(--gold); }
+  .btn.secondary:hover { background:var(--gold); color:#fff; }
 
+  /* Orders list */
   h2 { font-size:20px; font-weight:400; margin:0 0 16px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
   h2 .count { font-size:14px; color:var(--mute); }
-
-  /* Status filter bar */
-  .filters { display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; }
-  .filters button { border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:13px; padding:7px 14px; border-radius:30px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
-  .filters button:hover { border-color:var(--gold); color:var(--gold); }
-  .filters button.on { background:var(--gold); color:#fff; border-color:var(--gold); }
-  .filters button .fcount { background:rgba(0,0,0,.08); padding:1px 7px; border-radius:20px; font-size:11px; }
-  .filters button.on .fcount { background:rgba(255,255,255,.22); }
-
   .olist { background:var(--card); border:1px solid var(--line); border-radius:3px; overflow:hidden; }
-  .orow { display:grid; grid-template-columns:24px 90px 1fr 90px 110px 150px 32px; gap:12px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); cursor:pointer; text-decoration:none; color:inherit; transition:background .15s; }
+  .orow { display:grid; grid-template-columns:28px 90px 1fr 90px 160px 40px; gap:12px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); cursor:pointer; text-decoration:none; color:inherit; transition:background .15s; }
   .orow:last-child { border-bottom:0; }
   .orow:hover { background:#fbf6eb; }
-  .orow.unread { background:#fbf6eb; }
-  .orow.unread:hover { background:#f5edda; }
-  .dot { width:9px; height:9px; border-radius:50%; background:var(--gold); opacity:0; }
-  .orow.unread .dot { opacity:1; }
+  .orow.new { background:#fbf6eb; }
+  .orow.new:hover { background:#f5edda; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--gold); opacity:0; }
+  .orow.new .dot { opacity:1; }
   .oid { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; color:var(--mute); }
   .oname { font-size:15px; font-weight:500; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .ocity { font-size:13px; color:var(--mute); margin-top:2px; }
   .on { background:#f2ece0; padding:3px 10px; border-radius:20px; font-size:12px; color:var(--mute); text-align:center; }
-
-  /* Status badge */
-  .st { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:500; white-space:nowrap; }
-  .st::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; opacity:.9; }
-  .st.new      { background:#fbf0d8; color:#9c7a38; }
-  .st.replying { background:#dfeaf7; color:var(--blue); }
-  .st.processing { background:#fce4cd; color:var(--orange); }
-  .st.delivered  { background:#dcecd0; color:var(--green); }
-  .st.cancelled  { background:#e5e5e5; color:var(--gray); }
-
   .odate { font-size:12px; color:var(--mute); white-space:nowrap; }
   .arrow { color:var(--mute); font-size:18px; text-align:center; }
   .empty { text-align:center; padding:60px 20px; color:var(--mute); }
-
-  @media (max-width:760px) {
-    .orow { grid-template-columns:18px 1fr 100px; gap:10px; padding:14px; }
-    .oid, .odate, .on, .arrow { display:none; }
+  @media (max-width:640px) {
+    .orow { grid-template-columns:20px 1fr 60px; gap:10px; padding:14px; }
+    .oid, .odate { display:none; }
+    .arrow { display:none; }
   }
 </style>
 </head>
@@ -80,17 +64,6 @@
 <script>
 const $ = s => document.querySelector(s);
 const app = document.getElementById('app');
-
-const STATUS_META = {
-  new:        { label:'جديد',          cls:'new' },
-  replying:   { label:'قيد الرد',      cls:'replying' },
-  processing: { label:'جاري التجهيز',  cls:'processing' },
-  delivered:  { label:'تم التسليم',    cls:'delivered' },
-  cancelled:  { label:'ملغي',          cls:'cancelled' }
-};
-
-let allOrders = [];
-let curFilter = 'all';
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -105,10 +78,6 @@ function fmtDate(iso) {
       hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul'
     });
   } catch (e) { return iso; }
-}
-
-function statusOf(o) {
-  return o.status && STATUS_META[o.status] ? o.status : 'new';
 }
 
 function showLogin(errMsg) {
@@ -146,13 +115,9 @@ function showLogin(errMsg) {
   });
 }
 
-function renderList() {
-  const filtered = curFilter === 'all' ? allOrders : allOrders.filter(o => statusOf(o) === curFilter);
-  const rows = filtered.map(o => {
-    const st = statusOf(o);
-    const meta = STATUS_META[st];
-    return `
-    <a class="orow ${o.seen ? '' : 'unread'}" href="/admin/order.html?id=${esc(o.id)}">
+function showOrders(user, orders) {
+  const rows = orders.map(o => `
+    <a class="orow ${o.seen ? '' : 'new'}" href="/admin/order.html?id=${esc(o.id)}">
       <span class="dot" title="جديد"></span>
       <span class="oid" dir="ltr">#${esc(o.id)}</span>
       <div>
@@ -160,37 +125,11 @@ function renderList() {
         <div class="ocity">${esc(o.city)}</div>
       </div>
       <span class="on">${esc(o.n)} منتجات</span>
-      <span class="st ${meta.cls}">${meta.label}</span>
       <span class="odate">${esc(fmtDate(o.at))}</span>
       <span class="arrow">←</span>
     </a>
-  `;
-  }).join('');
+  `).join('');
 
-  // Status counts
-  const counts = { all: allOrders.length };
-  for (const k of Object.keys(STATUS_META)) counts[k] = 0;
-  for (const o of allOrders) counts[statusOf(o)] = (counts[statusOf(o)] || 0) + 1;
-
-  const filterBtn = (key, label) =>
-    `<button data-f="${key}" class="${curFilter === key ? 'on' : ''}">${label} <span class="fcount">${counts[key] || 0}</span></button>`;
-
-  $('#list').innerHTML = filtered.length
-    ? `<div class="olist">${rows}</div>`
-    : '<div class="olist"><div class="empty">لا يوجد طلبات بهذه الحالة.</div></div>';
-
-  $('#filters').innerHTML = [
-    filterBtn('all', 'الكل'),
-    filterBtn('new', 'جديد'),
-    filterBtn('replying', 'قيد الرد'),
-    filterBtn('processing', 'جاري التجهيز'),
-    filterBtn('delivered', 'تم التسليم'),
-    filterBtn('cancelled', 'ملغي'),
-  ].join('');
-}
-
-function showOrders(user, orders) {
-  allOrders = orders;
   app.innerHTML = `
     <div class="top">
       <div class="brand">وتد — الطلبات</div>
@@ -200,19 +139,13 @@ function showOrders(user, orders) {
       </div>
     </div>
     <h2>جميع الطلبات <span class="count">(${orders.length})</span></h2>
-    <div class="filters" id="filters"></div>
-    <div id="list"></div>
+    <div class="olist">
+      ${orders.length ? rows : '<div class="empty">لا يوجد طلبات حتى الآن.</div>'}
+    </div>
   `;
-  renderList();
   $('#logoutBtn').addEventListener('click', async () => {
     await fetch('/api/admin/logout', { method: 'POST' });
     showLogin();
-  });
-  $('#filters').addEventListener('click', e => {
-    const b = e.target.closest('button[data-f]');
-    if (!b) return;
-    curFilter = b.dataset.f;
-    renderList();
   });
 }
 

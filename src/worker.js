@@ -220,53 +220,6 @@ async function adminOrderDetails(request, env, id) {
   return jsonResp(order);
 }
 
-const VALID_STATUSES = ['new', 'replying', 'processing', 'delivered', 'cancelled'];
-
-async function adminOrderStatus(request, env, id) {
-  const auth = await requireAuth(request, env);
-  if (!auth) return jsonResp({ error: 'unauthorized' }, 401);
-  if (!env.ORDERS) return jsonResp({ error: 'KV not bound' }, 500);
-  let data;
-  try { data = await request.json(); } catch (e) { return jsonResp({ error: 'bad json' }, 400); }
-  const status = String(data.status || '').trim();
-  if (!VALID_STATUSES.includes(status)) return jsonResp({ error: 'bad status' }, 400);
-  const raw = await env.ORDERS.get(`order:${id}`);
-  if (!raw) return jsonResp({ error: 'not found' }, 404);
-  const order = JSON.parse(raw);
-  order.status = status;
-  order.statusAt = new Date().toISOString();
-  await env.ORDERS.put(`order:${id}`, JSON.stringify(order), { expirationTtl: 60 * 60 * 24 * 90 });
-  // Reflect in the index too
-  try {
-    const idxRaw = await env.ORDERS.get('index:orders');
-    if (idxRaw) {
-      const idx = JSON.parse(idxRaw);
-      const row = idx.find(x => x.id === id);
-      if (row) {
-        row.status = status;
-        await env.ORDERS.put('index:orders', JSON.stringify(idx));
-      }
-    }
-  } catch (e) {}
-  return jsonResp({ ok: true, status });
-}
-
-async function adminOrderDelete(request, env, id) {
-  const auth = await requireAuth(request, env);
-  if (!auth) return jsonResp({ error: 'unauthorized' }, 401);
-  if (!env.ORDERS) return jsonResp({ error: 'KV not bound' }, 500);
-  await env.ORDERS.delete(`order:${id}`);
-  // Remove from index
-  try {
-    const idxRaw = await env.ORDERS.get('index:orders');
-    if (idxRaw) {
-      const idx = JSON.parse(idxRaw).filter(x => x.id !== id);
-      await env.ORDERS.put('index:orders', JSON.stringify(idx));
-    }
-  } catch (e) {}
-  return jsonResp({ ok: true });
-}
-
 // ===================== /o/:id page =====================
 
 const T = {
@@ -459,10 +412,6 @@ export default {
     if (p === '/api/admin/orders' && m === 'GET') return adminOrdersList(request, env);
     match = p.match(/^\/api\/admin\/order\/([a-z0-9]{3,12})$/);
     if (match && m === 'GET') return adminOrderDetails(request, env, match[1]);
-    match = p.match(/^\/api\/admin\/order\/([a-z0-9]{3,12})\/status$/);
-    if (match && m === 'POST') return adminOrderStatus(request, env, match[1]);
-    match = p.match(/^\/api\/admin\/order\/([a-z0-9]{3,12})\/delete$/);
-    if (match && m === 'POST') return adminOrderDelete(request, env, match[1]);
 
     // Public order page /o/:id
     match = p.match(/^\/o\/([a-z0-9]{3,12})\/?$/);

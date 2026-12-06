@@ -7,7 +7,7 @@
 <title>تفاصيل الطلب — وتد</title>
 <link rel="icon" href="/img/favicon.svg">
 <style>
-  :root { --ink:#1a1a1a; --mute:#6b5f4a; --paper:#fbf8f3; --card:#fff; --line:#e0d8ca; --gold:#9c7a38; --accent:#c99a3c; --red:#9a4a3a; --green:#4f7a3a; --blue:#2d5a8c; --orange:#c47418; --gray:#6e6e6e; }
+  :root { --ink:#1a1a1a; --mute:#6b5f4a; --paper:#fbf8f3; --card:#fff; --line:#e0d8ca; --gold:#9c7a38; --accent:#c99a3c; --red:#9a4a3a; }
   *{box-sizing:border-box} html,body{margin:0;padding:0}
   body { background:var(--paper); color:var(--ink); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
   .wrap { max-width:860px; margin:0 auto; padding:24px 20px 80px; }
@@ -15,37 +15,12 @@
   .top a { color:var(--mute); text-decoration:none; font-size:14px; }
   .top a:hover { color:var(--ink); }
   .brand { font-size:18px; color:var(--gold); text-decoration:none; }
-  h1 { font-size:26px; font-weight:400; margin:0 0 8px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  h1 { font-size:26px; font-weight:400; margin:0 0 8px; }
   .id { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; color:var(--mute); margin-bottom:20px; }
   .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; padding:20px; background:var(--card); border:1px solid var(--line); border-radius:3px; margin-bottom:28px; }
   .m-item dt { font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.8px; margin:0; font-weight:400; }
   .m-item dd { margin:4px 0 0; font-size:16px; font-weight:500; }
   h2 { font-size:19px; font-weight:400; margin:0 0 12px; }
-
-  /* Status badge (reused from list) */
-  .st { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:20px; font-size:13px; font-weight:500; white-space:nowrap; }
-  .st::before { content:""; width:9px; height:9px; border-radius:50%; background:currentColor; opacity:.9; }
-  .st.new      { background:#fbf0d8; color:#9c7a38; }
-  .st.replying { background:#dfeaf7; color:var(--blue); }
-  .st.processing { background:#fce4cd; color:var(--orange); }
-  .st.delivered  { background:#dcecd0; color:var(--green); }
-  .st.cancelled  { background:#e5e5e5; color:var(--gray); }
-
-  /* Status action bar */
-  .status-bar { background:var(--card); border:1px solid var(--line); border-radius:3px; padding:18px 20px; margin-bottom:28px; }
-  .status-bar h3 { font-size:14px; color:var(--mute); margin:0 0 12px; font-weight:400; text-transform:uppercase; letter-spacing:.8px; }
-  .st-row { display:flex; gap:8px; flex-wrap:wrap; }
-  .st-btn { border:1px solid var(--line); background:var(--card); font:inherit; font-size:14px; padding:9px 14px; border-radius:30px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; transition:all .15s; }
-  .st-btn::before { content:""; width:9px; height:9px; border-radius:50%; background:#ccc; }
-  .st-btn:hover { border-color:var(--gold); }
-  .st-btn.new::before      { background:#9c7a38; }
-  .st-btn.replying::before { background:var(--blue); }
-  .st-btn.processing::before { background:var(--orange); }
-  .st-btn.delivered::before  { background:var(--green); }
-  .st-btn.cancelled::before  { background:var(--gray); }
-  .st-btn.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .st-btn.on::before { background:#fff; }
-
   .olist { list-style:none; padding:0; margin:0; }
   .oi { background:var(--card); border:1px solid var(--line); border-radius:3px; padding:16px; margin-bottom:12px; display:grid; grid-template-columns:120px 1fr; gap:16px; }
   .oi-img img { width:100%; height:120px; object-fit:cover; background:#f2ece0; display:block; }
@@ -64,18 +39,16 @@
   .actions { margin-top:32px; display:flex; gap:12px; flex-wrap:wrap; }
   .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 24px; font-size:15px; border:1px solid var(--gold); background:var(--card); color:var(--gold); text-decoration:none; cursor:pointer; border-radius:2px; font-family:inherit; }
   .btn:hover { background:var(--gold); color:#fff; }
-  .btn.danger { border-color:var(--red); color:var(--red); }
-  .btn.danger:hover { background:var(--red); color:#fff; }
+  .btn.wa { background:#25d366; border-color:#25d366; color:#fff; }
+  .btn.wa:hover { background:#1fa951; border-color:#1fa951; }
   .loading { text-align:center; padding:60px 20px; color:var(--mute); }
-  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 20px; border-radius:30px; font-size:14px; z-index:1000; opacity:0; pointer-events:none; transition:opacity .2s; }
-  .toast.show { opacity:1; }
   @media (max-width:560px) {
     .oi { grid-template-columns:90px 1fr; }
     .oi-img img { height:90px; }
   }
   @media print {
     body { background:#fff; }
-    .top a, .actions, .status-bar { display:none; }
+    .top a, .actions { display:none; }
   }
 </style>
 </head>
@@ -83,20 +56,10 @@
 <div class="wrap" id="app">
   <div class="loading">جاري التحميل...</div>
 </div>
-<div class="toast" id="toast"></div>
 
 <script>
 const app = document.getElementById('app');
-const toast = document.getElementById('toast');
 const id = new URLSearchParams(location.search).get('id') || '';
-
-const STATUS_META = {
-  new:        { label:'جديد',          cls:'new' },
-  replying:   { label:'قيد الرد',      cls:'replying' },
-  processing: { label:'جاري التجهيز',  cls:'processing' },
-  delivered:  { label:'تم التسليم',    cls:'delivered' },
-  cancelled:  { label:'ملغي',          cls:'cancelled' }
-};
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -113,17 +76,7 @@ function fmtDate(iso) {
   } catch (e) { return iso; }
 }
 
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2200);
-}
-
-let currentOrder = null;
-
 function render(order) {
-  currentOrder = order;
-  const status = order.status && STATUS_META[order.status] ? order.status : 'new';
   const totalQty = order.items.reduce((n, i) => n + (i.qty || 1), 0);
   const publicLink = location.origin + '/o/' + id;
   const rows = order.items.map((it, k) => `
@@ -144,78 +97,27 @@ function render(order) {
     </li>
   `).join('');
 
-  const stMeta = STATUS_META[status];
-  const stButtons = Object.entries(STATUS_META).map(([key, meta]) =>
-    `<button type="button" class="st-btn ${meta.cls} ${status === key ? 'on' : ''}" data-status="${key}">${meta.label}</button>`
-  ).join('');
-
   app.innerHTML = `
     <header class="top">
       <a class="brand" href="/admin/">← جميع الطلبات</a>
       <a href="/admin/">لوحة الإدارة</a>
     </header>
-    <h1>طلب #${esc(id)} <span class="st ${stMeta.cls}" id="stBadge">${stMeta.label}</span></h1>
+    <h1>طلب جديد</h1>
+    <div class="id">#${esc(id)}</div>
     <dl class="meta">
       <div class="m-item"><dt>الزبون</dt><dd>${esc(order.name)}</dd></div>
       <div class="m-item"><dt>البلد</dt><dd>${esc(order.city)}</dd></div>
       <div class="m-item"><dt>تاريخ الطلب</dt><dd>${esc(fmtDate(order.createdAt))}</dd></div>
       <div class="m-item"><dt>إجمالي القطع</dt><dd>${totalQty}</dd></div>
     </dl>
-    <div class="status-bar">
-      <h3>حالة الطلب</h3>
-      <div class="st-row" id="stRow">${stButtons}</div>
-    </div>
     <h2>المنتجات (${order.items.length})</h2>
     <ul class="olist">${rows}</ul>
     <div class="actions">
       <button class="btn" onclick="window.print()" type="button">🖨️ طباعة</button>
       <a class="btn" href="${esc(publicLink)}" target="_blank" rel="noopener">🔗 فتح الرابط العام</a>
-      <button class="btn danger" id="deleteBtn" type="button">🗑️ حذف الطلب</button>
     </div>
   `;
-
-  $('#stRow').addEventListener('click', async e => {
-    const b = e.target.closest('button[data-status]');
-    if (!b) return;
-    const newStatus = b.dataset.status;
-    if (newStatus === currentOrder.status) return;
-    const prevLabel = b.textContent;
-    document.querySelectorAll('#stRow .st-btn').forEach(x => x.disabled = true);
-    try {
-      const r = await fetch(`/api/admin/order/${id}/status`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus })
-      });
-      if (!r.ok) throw new Error('fail');
-      currentOrder.status = newStatus;
-      document.querySelectorAll('#stRow .st-btn').forEach(x => x.classList.toggle('on', x.dataset.status === newStatus));
-      const meta = STATUS_META[newStatus];
-      const badge = document.getElementById('stBadge');
-      badge.className = 'st ' + meta.cls;
-      badge.textContent = meta.label;
-      showToast('تم تحديث الحالة');
-    } catch (err) {
-      showToast('تعذّر تحديث الحالة');
-    } finally {
-      document.querySelectorAll('#stRow .st-btn').forEach(x => x.disabled = false);
-    }
-  });
-
-  $('#deleteBtn').addEventListener('click', async () => {
-    if (!confirm('هل تريد حذف هذا الطلب نهائياً؟ لا يمكن التراجع.')) return;
-    try {
-      const r = await fetch(`/api/admin/order/${id}/delete`, { method: 'POST' });
-      if (!r.ok) throw new Error('fail');
-      showToast('تم حذف الطلب');
-      setTimeout(() => { location.href = '/admin/'; }, 900);
-    } catch (err) {
-      showToast('تعذّر حذف الطلب');
-    }
-  });
 }
-
-function $(s) { return document.querySelector(s); }
 
 async function load() {
   if (!/^[a-z0-9]{3,12}$/.test(id)) {

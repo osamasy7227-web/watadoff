@@ -7,51 +7,58 @@ const waLink = t => 'https://wa.me/' + UI.wa + '?text=' + encodeURIComponent(t);
 const bg = document.querySelector('.burger'), nav = document.getElementById('nav');
 if (bg && nav) bg.addEventListener('click', () => { const o = nav.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
 
-// Mega dropdown (IKEA-style): click to open, category switching
+// Mega dropdown: hover to open on desktop, click on mobile. Horizontal cat grid.
+// Click on plain cat = navigate. Click on cat with sub-sections = switch to sub-view.
 const ddwrap = document.getElementById('ddwrap');
 if (ddwrap) {
   const trigger = ddwrap.querySelector('.dropdown-trigger');
-  const closeBtn = ddwrap.querySelector('.nav-dd-close');
-  const cats = ddwrap.querySelectorAll('.dcat');
-  const panels = ddwrap.querySelectorAll('.nav-dd-panel');
+  const inner = ddwrap.querySelector('.nav-dd-inner');
+  const subBtns = ddwrap.querySelectorAll('[data-ddsub]');
+  const subPanels = ddwrap.querySelectorAll('[data-ddsv]');
+  const backBtn = ddwrap.querySelector('[data-ddback]');
 
-  const openDd = () => {
-    ddwrap.classList.add('open');
-    trigger.setAttribute('aria-expanded', 'true');
-  };
-  const closeDd = () => {
-    ddwrap.classList.remove('open');
-    trigger.setAttribute('aria-expanded', 'false');
-  };
+  const isMobile = () => bg && getComputedStyle(bg).display !== 'none';
+  const openDd = () => ddwrap.classList.add('open');
+  const closeDd = () => { ddwrap.classList.remove('open'); if (inner) inner.classList.remove('sub-on'); };
 
-  trigger.addEventListener('click', e => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (ddwrap.classList.contains('open')) closeDd();
-    else openDd();
+  // Desktop: open on hover, close when leaving the whole wrap (wrap + panel)
+  let hoverTimer;
+  ddwrap.addEventListener('mouseenter', () => {
+    if (isMobile()) return;
+    clearTimeout(hoverTimer);
+    openDd();
+  });
+  ddwrap.addEventListener('mouseleave', () => {
+    if (isMobile()) return;
+    hoverTimer = setTimeout(closeDd, 180);
   });
 
-  if (closeBtn) closeBtn.addEventListener('click', e => { e.stopPropagation(); closeDd(); });
+  // Mobile: tap the "Collections" trigger toggles the inline panel
+  trigger.addEventListener('click', e => {
+    if (!isMobile()) return;  // on desktop let the link navigate
+    e.preventDefault();
+    ddwrap.classList.toggle('open');
+    if (!ddwrap.classList.contains('open') && inner) inner.classList.remove('sub-on');
+  });
 
-  // Switch active category (hover on desktop, click on mobile)
-  const switchCat = c => {
-    cats.forEach(b => b.classList.toggle('on', b.dataset.ddc === c));
-    panels.forEach(p => p.classList.toggle('on', p.dataset.ddp === c));
-  };
-  cats.forEach(btn => {
-    const isMobile = () => bg && getComputedStyle(bg).display !== 'none';
-    btn.addEventListener('mouseenter', () => { if (!isMobile()) switchCat(btn.dataset.ddc); });
+  // Click on a sub-trigger category (WTB): switch to sub-view
+  subBtns.forEach(btn => {
     btn.addEventListener('click', e => {
       e.preventDefault();
-      switchCat(btn.dataset.ddc);
+      e.stopPropagation();
+      const c = btn.dataset.ddsub;
+      subPanels.forEach(p => p.classList.toggle('on', p.dataset.ddsv === c));
+      if (inner) inner.classList.add('sub-on');
     });
   });
 
-  // close on outside click
-  document.addEventListener('click', e => {
-    if (ddwrap.classList.contains('open') && !ddwrap.contains(e.target)) closeDd();
+  // Back button: return to main cat grid
+  if (backBtn) backBtn.addEventListener('click', e => {
+    e.preventDefault();
+    if (inner) inner.classList.remove('sub-on');
   });
-  // close on Escape
+
+  // Escape closes
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && ddwrap.classList.contains('open')) closeDd();
   });

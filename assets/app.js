@@ -89,7 +89,7 @@ function buildSpecsHtml(p, i) {
 }
 function openP(code) {
   const p = P.find(x => x.code === code); if (!p || !dlg) return;
-  sel = { code, img: 0, frame: 'gold', top: '' };
+  sel = { code, img: 0 };
   const rows = buildSpecsHtml(p, 0);
   const thumbs = p.imgs.length > 1 ? `<div class="thumbs">${p.imgs.map((im, i) => `<button type="button" data-ti="${i}" class="${i ? '' : 'on'}" aria-label="${esc(UI.photo_n)} ${i + 1}"><img src="${esc(im)}" alt="" decoding="async"></button>`).join('')}</div>` : '';
   const curImgDesc = (p.img_descs && p.img_descs[0]) ? p.img_descs[0] : '';
@@ -105,7 +105,7 @@ function openP(code) {
   ${p.desc ? `<div class="pdesc"><p>${esc(p.desc.intro)}</p>${p.desc.feats && p.desc.feats.length ? `<ul class="pfeats">${p.desc.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div>` : ''}
   ${surfacesBlock}
   <table class="specs" id="pspecs">${rows}</table>
-  <button class="btn gold block" type="button" data-addopts-fromdlg="${esc(p.code)}">${esc(UI.add)} +</button>
+  <button class="btn gold block" type="button" data-add-current="${esc(p.code)}">${esc(UI.add)} +</button>
   <a class="btn ghost dark block" href="${waLink(msg)}">${esc(UI.ask)}</a></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
@@ -130,7 +130,9 @@ if (dlg) {
     if (t.dataset.ti) showImg(+t.dataset.ti);
     else if (t.dataset.g) showImg(sel.img + (+t.dataset.g) * (document.dir === 'rtl' ? -1 : 1));
     else if (t.dataset.v) { const g = t.parentElement; sel[g.dataset.opt] = t.dataset.v; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === t)); }
-    else if (t.hasAttribute('data-addopts-fromdlg')) { dlg.close(); openOptsPopup(t.dataset.addoptsFromdlg); }
+    else if (t.hasAttribute('data-add-current')) {
+      addItem(); const o = t.textContent; t.textContent = UI.added + ' ✓'; setTimeout(() => { t.textContent = o; }, 1300);
+    }
     else if (t.hasAttribute('data-addsel')) { addItem(); const o = t.textContent; t.textContent = UI.added + ' ✓'; setTimeout(() => t.textContent = o, 1300); }
   });
   dlg.addEventListener('keydown', e => { if (!sel) return; if (e.key === 'ArrowRight') showImg(sel.img + 1); if (e.key === 'ArrowLeft') showImg(sel.img - 1); });
@@ -177,8 +179,9 @@ if (df) {
 const KEY = 'watad-order';
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { cart = []; }
-cart = cart.filter(i => i && i.code).map(i => (i.color && !i.frame ? Object.assign(i, { frame: i.color }) : i));
-let info = { note: '', name: '', city: '' };
+// Strip legacy fields (frame/top/color) from older cart entries
+cart = cart.filter(i => i && i.code).map(i => { const n = { code: i.code, name: i.name, img: i.img, photo: i.photo || 0, qty: i.qty || 1, note: i.note || '' }; return n; });
+let info = { name: '', city: '' };
 try { info = Object.assign(info, JSON.parse(localStorage.getItem(KEY + '-info') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); localStorage.setItem(KEY + '-info', JSON.stringify(info)); } catch (e) {} };
 const cbtn = document.getElementById('cartbtn'), cdlg = document.getElementById('cart');
@@ -190,102 +193,58 @@ function badge() {
   cbtn.querySelector('.ct').textContent = UI.my_order; document.getElementById('cartn').textContent = n;
 }
 
-// ---- Options popup (card "+" button) ----
-const optsDlg = document.getElementById('opts');
-let optsState = { frame: 'gold', type: 'tempered', color: 'mirror', code: null };
-
-function openOptsPopup(code) {
-  const p = P.find(x => x.code === code);
-  if (!p || !optsDlg || !UI.opt) return;
-  optsState.code = code;
-  const O = UI.opt;
-  const swBtn = (arr, key, selectedId) => arr.map(x =>
-    `<button type="button" class="clr-sw${x.id === selectedId ? ' on' : ''}" data-${key}="${x.id}" title="${esc(x.label)}" aria-label="${esc(x.label)}">
-       ${x.img ? `<img src="${x.img}" alt="">` : ''}<span class="swn">${esc(x.label)}</span>
-     </button>`).join('');
-  const typeBtn = O.types.map(t =>
-    `<button type="button" class="tbtn${t.id === optsState.type ? ' on' : ''}" data-type="${t.id}">${esc(t.label)}</button>`).join('');
-  const surfColors = (t) => (t === 'woodpanel' || t === 'hkc') ? O.woodColors : O.glassColors;
-  optsDlg.innerHTML = `<form method="dialog" class="opts-form">
-  <button type="button" class="opts-x" data-closeopts aria-label="${esc(UI.close)}">×</button>
-  <h3 class="opts-h">${esc(p.name)} <span class="opts-code" dir="ltr">${esc(p.code)}</span></h3>
-  <div class="opt-grp">
-    <label>${esc(O.frameLbl)}</label>
-    <div class="sw-row">${swBtn(O.frames, 'frame', optsState.frame)}</div>
-  </div>
-  <div class="opt-grp">
-    <label>${esc(O.typeLbl)}</label>
-    <div class="t-row">${typeBtn}</div>
-  </div>
-  <div class="opt-grp" id="opts-color-grp">
-    <label>${esc(O.colorLbl)}</label>
-    <div class="sw-row" id="opts-colors">${swBtn(surfColors(optsState.type), 'color', optsState.color)}</div>
-  </div>
-  <button type="button" class="btn gold block" data-addopts-confirm>${esc(O.add)}</button>
-  </form>`;
-  if (!optsDlg.open) optsDlg.showModal();
-}
-
+// ---- Card "+" button: opens product detail dialog ----
 document.addEventListener('click', e => {
   const addBtn = e.target.closest('[data-addopts]');
-  if (addBtn) { openOptsPopup(addBtn.dataset.addopts); return; }
-  if (!optsDlg) return;
-  if (e.target.closest('[data-closeopts]')) { optsDlg.close(); return; }
-  const fBtn = e.target.closest('[data-frame]');
-  if (fBtn) { optsState.frame = fBtn.dataset.frame; optsDlg.querySelectorAll('[data-frame]').forEach(b => b.classList.toggle('on', b === fBtn)); return; }
-  const tBtn = e.target.closest('[data-type]');
-  if (tBtn) {
-    optsState.type = tBtn.dataset.type;
-    optsDlg.querySelectorAll('[data-type]').forEach(b => b.classList.toggle('on', b === tBtn));
-    const O = UI.opt;
-    const colors = (optsState.type === 'woodpanel' || optsState.type === 'hkc') ? O.woodColors : O.glassColors;
-    // reset color to first available in new set
-    optsState.color = colors[0].id;
-    const colorsDiv = document.getElementById('opts-colors');
-    if (colorsDiv) colorsDiv.innerHTML = colors.map(x =>
-      `<button type="button" class="clr-sw${x.id === optsState.color ? ' on' : ''}" data-color="${x.id}" title="${esc(x.label)}" aria-label="${esc(x.label)}">
-         <img src="${x.img}" alt=""><span class="swn">${esc(x.label)}</span>
-       </button>`).join('');
-    return;
-  }
-  const cBtn = e.target.closest('[data-color]');
-  if (cBtn) { optsState.color = cBtn.dataset.color; optsDlg.querySelectorAll('[data-color]').forEach(b => b.classList.toggle('on', b === cBtn)); return; }
-  if (e.target.closest('[data-addopts-confirm]')) {
-    const p = P.find(x => x.code === optsState.code);
-    if (p) {
-      const O = UI.opt;
-      const fLbl = (O.frames.find(x => x.id === optsState.frame) || {}).label || '';
-      const tLbl = (O.types.find(x => x.id === optsState.type) || {}).label || '';
-      const colors = (optsState.type === 'woodpanel' || optsState.type === 'hkc') ? O.woodColors : O.glassColors;
-      const cLbl = (colors.find(x => x.id === optsState.color) || {}).label || '';
-      const it = { code: p.code, name: p.name, img: p.imgs[0] || '', photo: 0,
-                   frame: fLbl, top: tLbl + ' – ' + cLbl, qty: 1 };
-      const ex = cart.find(i => i.code === it.code && i.frame === it.frame && i.top === it.top);
-      if (ex) ex.qty++; else cart.push(it);
-      save(); badge();
-      optsDlg.close();
-      if (cbtn) { cbtn.classList.remove('bump'); void cbtn.offsetWidth; cbtn.classList.add('bump'); }
-    }
-  }
+  if (addBtn) { openP(addBtn.dataset.addopts); return; }
 });
-if (optsDlg) optsDlg.addEventListener('click', e => { if (e.target === optsDlg) optsDlg.close(); });
 function addItem() {
   const p = P.find(x => x.code === sel.code); if (!p) return;
-  const it = { code: p.code, name: p.name, img: p.imgs[sel.img] || '', photo: p.imgs.length > 1 ? sel.img + 1 : 0, frame: p.frame ? sel.frame : '', top: sel.top || '', qty: 1 };
-  const ex = cart.find(i => i.code === it.code && i.photo === it.photo && i.frame === it.frame && i.top === it.top);
+  const photoIdx = sel.img || 0;
+  const it = { code: p.code, name: p.name, img: p.imgs[photoIdx] || '', photo: p.imgs.length > 1 ? photoIdx + 1 : 0, qty: 1, note: '' };
+  const ex = cart.find(i => i.code === it.code && i.photo === it.photo);
   if (ex) ex.qty++; else cart.push(it);
   save(); badge();
   if (cbtn) { cbtn.classList.remove('bump'); void cbtn.offsetWidth; cbtn.classList.add('bump'); }
 }
-const optText = i => [i.photo ? `${UI.color_photo} ${i.photo}` : '', i.frame ? `${UI.frame}: ${i.frame === 'gold' ? UI.gold : UI.silver}` : '', i.top ? `${UI.top}: ${i.top}` : ''].filter(Boolean).join(' – ');
+const optText = i => i.photo ? `${UI.color_photo} ${i.photo}` : '';
+// Short WhatsApp message carrying the order link
+function waMsgForOrder(id) {
+  const lines = [UI.o_head];
+  if (info.name) lines.push(`👤 ${info.name}`);
+  if (info.city) lines.push(`🌍 ${info.city}`);
+  lines.push(`📦 ${count()} ${UI.my_order || ''}`);
+  lines.push('');
+  lines.push(`🔗 ${location.origin}/o/${id}`);
+  return lines.join('\n');
+}
+// Legacy: still used as fallback if API fails
 function msgText() {
   const lines = [UI.o_head, ''];
-  cart.forEach((i, k) => lines.push(`${k + 1}) ${nmOf(i)} – ${i.code} × ${i.qty}${optText(i) ? ' – ' + optText(i) : ''}`));
+  cart.forEach((i, k) => {
+    lines.push(`${k + 1}) ${nmOf(i)} – ${i.code} × ${i.qty}${optText(i) ? ' – ' + optText(i) : ''}`);
+    if (i.note) lines.push(`   ${UI.o_note.replace(/\s*\(.*\)/, '')}: ${i.note}`);
+  });
   lines.push('');
   if (info.name) lines.push(`${UI.o_name}: ${info.name}`);
   if (info.city) lines.push(`${UI.o_city}: ${info.city}`);
-  if (info.note) lines.push(`${UI.o_note.replace(/\s*\(.*\)/, '')}: ${info.note}`);
   return lines.join('\n');
+}
+// Detect current language from URL path
+function currentLang() {
+  const p = location.pathname;
+  if (p.startsWith('/tr/')) return 'tr';
+  if (p.startsWith('/en/')) return 'en';
+  return 'ar';
+}
+// ---- cart hash (to detect "same order sent twice without changes") ----
+function cartHash() {
+  const sig = JSON.stringify({
+    items: cart.map(i => ({ c: i.code, p: i.photo, q: i.qty, n: i.note || '' })),
+    n: info.name || '', ci: info.city || ''
+  });
+  let h = 0; for (let k = 0; k < sig.length; k++) { h = ((h << 5) - h + sig.charCodeAt(k)) | 0; }
+  return 'h' + (h >>> 0).toString(36);
 }
 function render() {
   if (!cdlg) return;
@@ -296,34 +255,99 @@ function render() {
       <div class="crow"><span class="lbl">${esc(UI.qty)}</span>
         <div class="qty"><button type="button" data-k="${k}" data-q="-1" aria-label="-">−</button><span>${i.qty}</span><button type="button" data-k="${k}" data-q="1" aria-label="+">+</button></div>
         <button type="button" class="rm" data-k="${k}" data-rm>${esc(UI.remove)}</button></div>
+      <label class="cnote"><span>${esc(UI.o_note)}</span><textarea data-k="${k}" data-note rows="2" placeholder="${esc(UI.o_note)}">${esc(i.note || '')}</textarea></label>
     </div></li>`).join('');
   cdlg.innerHTML = `<div class="chead"><h2>${esc(UI.my_order)} <span>(${count()})</span></h2><button type="button" class="x" data-cclose>${esc(UI.close)} ✕</button></div>
   ${cart.length ? `<ul class="clist">${rows}</ul>
   <div class="cform">
-    <label><span>${esc(UI.o_name)}</span><input id="o-name" value="${esc(info.name)}" autocomplete="name"></label>
-    <label><span>${esc(UI.o_city)}</span><input id="o-city" value="${esc(info.city)}"></label>
-    <label><span>${esc(UI.o_note)}</span><textarea id="o-note" rows="2">${esc(info.note)}</textarea></label>
+    <label><span>${esc(UI.o_name)} *</span><input id="o-name" value="${esc(info.name)}" autocomplete="name" required></label>
+    <label><span>${esc(UI.o_city)} *</span><input id="o-city" value="${esc(info.city)}" required></label>
   </div>
-  <div class="cfoot"><p class="agree">${esc(UI.pol_agree)} <a href="${esc(UI.pol_href)}">${esc(UI.pol_t)}</a></p><a id="o-send" class="btn gold block" href="${waLink(msgText())}">${esc(UI.o_send)}</a>
+  <div class="cfoot"><p class="agree">${esc(UI.pol_agree)} <a href="${esc(UI.pol_href)}">${esc(UI.pol_t)}</a></p><button id="o-send" type="button" class="btn gold block">${esc(UI.o_send)}</button>
+  <p id="o-send-msg" class="o-send-msg" hidden></p>
   <button type="button" class="linkb" data-clear>${esc(UI.o_clear)}</button></div>` : `<p class="cempty">${esc(UI.empty_cart)}</p>`}`;
 }
 if (cbtn) cbtn.addEventListener('click', () => { render(); cdlg.showModal(); });
+
+async function submitOrder(btn) {
+  const errEl = document.getElementById('o-send-msg');
+  const setMsg = (txt, isErr) => {
+    if (!errEl) return;
+    errEl.textContent = txt || '';
+    errEl.hidden = !txt;
+    errEl.classList.toggle('err', !!isErr);
+  };
+  // 1. require name + city
+  if (!info.name || !info.name.trim() || !info.city || !info.city.trim()) {
+    setMsg(UI.o_need_info || 'يرجى كتابة الاسم والبلد قبل الإرسال', true);
+    const target = !info.name.trim() ? document.getElementById('o-name') : document.getElementById('o-city');
+    if (target) target.focus();
+    return;
+  }
+  // 2. dedupe
+  const h = cartHash(), last = (function(){ try { return localStorage.getItem(KEY + '-lastHash') || ''; } catch(e) { return ''; } })();
+  if (h === last) {
+    setMsg(UI.o_dup || 'هذا الطلب تم إرساله قبل قليل. عدّل شي قبل الإرسال مرة ثانية.', true);
+    return;
+  }
+  // 3. send to API
+  const origLabel = btn.textContent;
+  btn.disabled = true; btn.textContent = (UI.o_sending || 'جاري الإرسال...');
+  setMsg('');
+  try {
+    const r = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: info.name.trim(),
+        city: info.city.trim(),
+        lang: currentLang(),
+        items: cart.map(i => ({
+          code: i.code, name: nmOf(i), img: i.img, photo: i.photo || 0,
+          qty: i.qty || 1, note: i.note || ''
+        }))
+      })
+    });
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      throw new Error(d.error || ('HTTP ' + r.status));
+    }
+    const d = await r.json();
+    if (!d.id) throw new Error('no id');
+    try { localStorage.setItem(KEY + '-lastHash', h); } catch(e) {}
+    // Open WhatsApp with the link
+    location.href = waLink(waMsgForOrder(d.id));
+  } catch (err) {
+    btn.disabled = false; btn.textContent = origLabel;
+    setMsg((UI.o_send_fail || 'تعذّر إرسال الطلب. حاول مرة أخرى.') + ' (' + (err.message || 'error') + ')', true);
+  }
+}
+
 if (cdlg) {
   cdlg.addEventListener('click', e => {
     if (e.target === cdlg || e.target.closest('[data-cclose]')) { cdlg.close(); return; }
+    const sendBtn = e.target.closest('#o-send');
+    if (sendBtn) { submitOrder(sendBtn); return; }
     const t = e.target.closest('button'); if (!t) return;
     const k = +t.dataset.k;
     if (t.dataset.q) { cart[k].qty = Math.max(1, cart[k].qty + +t.dataset.q); }
     else if (t.hasAttribute('data-rm')) { cart.splice(k, 1); }
-    else if (t.hasAttribute('data-clear')) { cart = []; }
+    else if (t.hasAttribute('data-clear')) {
+      const msg = (UI.o_clear_confirm || 'تفريغ السلة بالكامل؟');
+      if (!confirm(msg)) return;
+      cart = [];
+    }
     else return;
     save(); badge(); render();
   });
   cdlg.addEventListener('input', e => {
     if (e.target.id === 'o-name') info.name = e.target.value;
     if (e.target.id === 'o-city') info.city = e.target.value;
-    if (e.target.id === 'o-note') info.note = e.target.value;
-    save(); const s = document.getElementById('o-send'); if (s) s.href = waLink(msgText());
+    if (e.target.hasAttribute && e.target.hasAttribute('data-note')) {
+      const k = +e.target.dataset.k;
+      if (cart[k]) cart[k].note = e.target.value;
+    }
+    save();
   });
 }
 badge();
@@ -394,7 +418,6 @@ if (fine && !reduce) {
   });
   document.addEventListener('pointerout', e => { const pic = e.target.closest && e.target.closest('.card .pic'); if (pic && !pic.contains(e.relatedTarget)) pic.style.transform = ''; });
 }
-}
 
 // category accordion (hover/tap expands)
 document.querySelectorAll('.acc').forEach(a => {
@@ -425,6 +448,7 @@ document.querySelectorAll('.hslide').forEach(h => {
   h.addEventListener('keydown', e => { if (e.key === 'Enter') openP('WST-001'); });
   run();
 });
+}
 
 // WTB sub-tabs: filter products by configuration (set)
 (function(){

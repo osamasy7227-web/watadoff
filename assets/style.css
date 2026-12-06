@@ -308,7 +308,10 @@ p{margin:0}
  .hgrid{grid-template-columns:1fr;min-height:0;max-height:none;padding-block:36px 10px}
  .hpic{order:-1;max-width:520px;width:100%;margin-inline:auto}
  .two{grid-template-columns:1fr;gap:50px}
- .fgrid{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr;text-align:center;gap:32px}
+ .foot .logo{justify-content:center}
+ .foot .ph{text-align:center}
+ .foot .flinks{justify-items:center;grid-template-columns:1fr}
  .contact{grid-template-columns:1fr}
 }
 @media (max-width:600px){

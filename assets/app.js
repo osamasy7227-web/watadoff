@@ -200,7 +200,7 @@ function openOptsPopup(code) {
   optsState.code = code;
   const O = UI.opt;
   const swBtn = (arr, key, selectedId) => arr.map(x =>
-    `<button type="button" class="sw${x.id === selectedId ? ' on' : ''}" data-${key}="${x.id}" title="${esc(x.label)}" aria-label="${esc(x.label)}">
+    `<button type="button" class="clr-sw${x.id === selectedId ? ' on' : ''}" data-${key}="${x.id}" title="${esc(x.label)}" aria-label="${esc(x.label)}">
        ${x.img ? `<img src="${x.img}" alt="">` : ''}<span class="swn">${esc(x.label)}</span>
      </button>`).join('');
   const typeBtn = O.types.map(t =>
@@ -243,7 +243,7 @@ document.addEventListener('click', e => {
     optsState.color = colors[0].id;
     const colorsDiv = document.getElementById('opts-colors');
     if (colorsDiv) colorsDiv.innerHTML = colors.map(x =>
-      `<button type="button" class="sw${x.id === optsState.color ? ' on' : ''}" data-color="${x.id}" title="${esc(x.label)}" aria-label="${esc(x.label)}">
+      `<button type="button" class="clr-sw${x.id === optsState.color ? ' on' : ''}" data-color="${x.id}" title="${esc(x.label)}" aria-label="${esc(x.label)}">
          <img src="${x.img}" alt=""><span class="swn">${esc(x.label)}</span>
        </button>`).join('');
     return;

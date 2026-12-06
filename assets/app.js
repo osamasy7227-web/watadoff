@@ -89,23 +89,23 @@ function buildSpecsHtml(p, i) {
 }
 function openP(code) {
   const p = P.find(x => x.code === code); if (!p || !dlg) return;
-  sel = { code, img: 0, frame: 'gold', top: p.tops[0] || '' };
+  sel = { code, img: 0, frame: 'gold', top: '' };
   const rows = buildSpecsHtml(p, 0);
-  const variantLabel = (p.variants && p.variants[0]) ? p.variants[0].label : '';
   const thumbs = p.imgs.length > 1 ? `<div class="thumbs">${p.imgs.map((im, i) => `<button type="button" data-ti="${i}" class="${i ? '' : 'on'}" aria-label="${esc(UI.photo_n)} ${i + 1}"><img src="${esc(im)}" alt="" decoding="async"></button>`).join('')}</div>` : '';
-  const opts = (p.frame ? `<div class="opt"><span class="lbl">${esc(UI.frame)}</span><div class="seg" data-opt="frame"><button type="button" data-v="gold" class="on">${esc(UI.gold)}</button><button type="button" data-v="silver">${esc(UI.silver)}</button></div></div>` : '')
-    + (p.tops.length ? `<div class="opt"><span class="lbl">${esc(UI.top)}</span><div class="seg wrap" data-opt="top">${p.tops.map((t, i) => `<button type="button" data-v="${esc(t)}" class="${i ? '' : 'on'}">${esc(t)}</button>`).join('')}</div></div>` : '');
+  const curImgDesc = (p.img_descs && p.img_descs[0]) ? p.img_descs[0] : '';
+  const surfacesBlock = (p.surfaces && p.surfaces.length) ?
+    `<div class="surfaces-list"><h4>${esc(UI.top)}</h4><ul>${p.surfaces.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>` : '';
   const msg = `${UI.wa_hi} ${p.name} – ${p.code}`;
   dlg.innerHTML = `<div class="pdg"><div class="gal"><div class="gmain"><img id="gimg" src="${esc(p.imgs[0])}" alt="${esc(p.name)} ${esc(p.code)}">
-    ${p.imgs.length > 1 ? `<span class="gcount" id="gcount">${esc(UI.photo_n)} 1 / ${p.imgs.length}</span><button type="button" class="gprev" data-g="-1" aria-label="prev">‹</button><button type="button" class="gnext" data-g="1" aria-label="next">›</button>` : ''}</div>${thumbs}</div>
+    ${p.imgs.length > 1 ? `<span class="gcount" id="gcount">${esc(UI.photo_n)} 1 / ${p.imgs.length}</span><button type="button" class="gprev" data-g="-1" aria-label="prev">‹</button><button type="button" class="gnext" data-g="1" aria-label="next">›</button>` : ''}</div>${thumbs}
+    ${curImgDesc ? `<p class="img-desc" id="imgdesc">${esc(curImgDesc)}</p>` : '<p class="img-desc" id="imgdesc" hidden></p>'}
+  </div>
   <div class="pinfo"><button class="x" type="button" data-close>${esc(UI.close)} ✕</button>
   <span class="pc">${esc(p.cat)}</span><h2>${esc(p.name)}</h2><span class="code" dir="ltr">${esc(p.code)}</span>
-  ${variantLabel ? `<div class="vlabel" id="vlabel">${esc(variantLabel)}</div>` : ''}
   ${p.desc ? `<div class="pdesc"><p>${esc(p.desc.intro)}</p>${p.desc.feats && p.desc.feats.length ? `<ul class="pfeats">${p.desc.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+  ${surfacesBlock}
   <table class="specs" id="pspecs">${rows}</table>
-  ${opts}
-  ${p.imgs.length > 1 ? `<p class="small">${esc(UI.pick_photo)}</p>` : ''}
-  <button class="btn gold block" type="button" data-addsel>${esc(UI.add)} +</button>
+  <button class="btn gold block" type="button" data-addopts-fromdlg="${esc(p.code)}">${esc(UI.add)} +</button>
   <a class="btn ghost dark block" href="${waLink(msg)}">${esc(UI.ask)}</a></div></div>`;
   if (!dlg.open) dlg.showModal();
 }
@@ -114,10 +114,11 @@ function showImg(i) {
   dlg.querySelector('#gimg').src = p.imgs[sel.img];
   const c = dlg.querySelector('#gcount'); if (c) c.textContent = `${UI.photo_n} ${sel.img + 1} / ${n}`;
   dlg.querySelectorAll('[data-ti]').forEach(b => b.classList.toggle('on', +b.dataset.ti === sel.img));
-  // حدّث variant label و specs
-  if (p.variants && p.variants[sel.img]) {
-    const vl = dlg.querySelector('#vlabel'); if (vl) vl.textContent = p.variants[sel.img].label;
-    const ps = dlg.querySelector('#pspecs'); if (ps) ps.innerHTML = buildSpecsHtml(p, sel.img);
+  // per-image description
+  const dEl = dlg.querySelector('#imgdesc');
+  if (dEl) {
+    const t = (p.img_descs && p.img_descs[sel.img]) ? p.img_descs[sel.img] : '';
+    if (t) { dEl.textContent = t; dEl.hidden = false; } else { dEl.textContent = ''; dEl.hidden = true; }
   }
   const on = dlg.querySelector('[data-ti].on'), tb = dlg.querySelector('.thumbs'); if (on && tb) { const a = on.getBoundingClientRect(), b = tb.getBoundingClientRect(); tb.scrollBy({ left: (a.left + a.width / 2) - (b.left + b.width / 2), behavior: 'smooth' }); }
 }
@@ -129,6 +130,7 @@ if (dlg) {
     if (t.dataset.ti) showImg(+t.dataset.ti);
     else if (t.dataset.g) showImg(sel.img + (+t.dataset.g) * (document.dir === 'rtl' ? -1 : 1));
     else if (t.dataset.v) { const g = t.parentElement; sel[g.dataset.opt] = t.dataset.v; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === t)); }
+    else if (t.hasAttribute('data-addopts-fromdlg')) { dlg.close(); openOptsPopup(t.dataset.addoptsFromdlg); }
     else if (t.hasAttribute('data-addsel')) { addItem(); const o = t.textContent; t.textContent = UI.added + ' ✓'; setTimeout(() => t.textContent = o, 1300); }
   });
   dlg.addEventListener('keydown', e => { if (!sel) return; if (e.key === 'ArrowRight') showImg(sel.img + 1); if (e.key === 'ArrowLeft') showImg(sel.img - 1); });
@@ -187,6 +189,86 @@ function badge() {
   const n = count(); cbtn.hidden = n === 0;
   cbtn.querySelector('.ct').textContent = UI.my_order; document.getElementById('cartn').textContent = n;
 }
+
+// ---- Options popup (card "+" button) ----
+const optsDlg = document.getElementById('opts');
+let optsState = { frame: 'gold', type: 'tempered', color: 'mirror', code: null };
+
+function openOptsPopup(code) {
+  const p = P.find(x => x.code === code);
+  if (!p || !optsDlg || !UI.opt) return;
+  optsState.code = code;
+  const O = UI.opt;
+  const swBtn = (arr, key, selectedId) => arr.map(x =>
+    `<button type="button" class="sw${x.id === selectedId ? ' on' : ''}" data-${key}="${x.id}" title="${esc(x.label)}" aria-label="${esc(x.label)}">
+       ${x.img ? `<img src="${x.img}" alt="">` : ''}<span class="swn">${esc(x.label)}</span>
+     </button>`).join('');
+  const typeBtn = O.types.map(t =>
+    `<button type="button" class="tbtn${t.id === optsState.type ? ' on' : ''}" data-type="${t.id}">${esc(t.label)}</button>`).join('');
+  const surfColors = (t) => (t === 'woodpanel' || t === 'hkc') ? O.woodColors : O.glassColors;
+  optsDlg.innerHTML = `<form method="dialog" class="opts-form">
+  <button type="button" class="opts-x" data-closeopts aria-label="${esc(UI.close)}">×</button>
+  <h3 class="opts-h">${esc(p.name)} <span class="opts-code" dir="ltr">${esc(p.code)}</span></h3>
+  <div class="opt-grp">
+    <label>${esc(O.frameLbl)}</label>
+    <div class="sw-row">${swBtn(O.frames, 'frame', optsState.frame)}</div>
+  </div>
+  <div class="opt-grp">
+    <label>${esc(O.typeLbl)}</label>
+    <div class="t-row">${typeBtn}</div>
+  </div>
+  <div class="opt-grp" id="opts-color-grp">
+    <label>${esc(O.colorLbl)}</label>
+    <div class="sw-row" id="opts-colors">${swBtn(surfColors(optsState.type), 'color', optsState.color)}</div>
+  </div>
+  <button type="button" class="btn gold block" data-addopts-confirm>${esc(O.add)}</button>
+  </form>`;
+  if (!optsDlg.open) optsDlg.showModal();
+}
+
+document.addEventListener('click', e => {
+  const addBtn = e.target.closest('[data-addopts]');
+  if (addBtn) { openOptsPopup(addBtn.dataset.addopts); return; }
+  if (!optsDlg) return;
+  if (e.target.closest('[data-closeopts]')) { optsDlg.close(); return; }
+  const fBtn = e.target.closest('[data-frame]');
+  if (fBtn) { optsState.frame = fBtn.dataset.frame; optsDlg.querySelectorAll('[data-frame]').forEach(b => b.classList.toggle('on', b === fBtn)); return; }
+  const tBtn = e.target.closest('[data-type]');
+  if (tBtn) {
+    optsState.type = tBtn.dataset.type;
+    optsDlg.querySelectorAll('[data-type]').forEach(b => b.classList.toggle('on', b === tBtn));
+    const O = UI.opt;
+    const colors = (optsState.type === 'woodpanel' || optsState.type === 'hkc') ? O.woodColors : O.glassColors;
+    // reset color to first available in new set
+    optsState.color = colors[0].id;
+    const colorsDiv = document.getElementById('opts-colors');
+    if (colorsDiv) colorsDiv.innerHTML = colors.map(x =>
+      `<button type="button" class="sw${x.id === optsState.color ? ' on' : ''}" data-color="${x.id}" title="${esc(x.label)}" aria-label="${esc(x.label)}">
+         <img src="${x.img}" alt=""><span class="swn">${esc(x.label)}</span>
+       </button>`).join('');
+    return;
+  }
+  const cBtn = e.target.closest('[data-color]');
+  if (cBtn) { optsState.color = cBtn.dataset.color; optsDlg.querySelectorAll('[data-color]').forEach(b => b.classList.toggle('on', b === cBtn)); return; }
+  if (e.target.closest('[data-addopts-confirm]')) {
+    const p = P.find(x => x.code === optsState.code);
+    if (p) {
+      const O = UI.opt;
+      const fLbl = (O.frames.find(x => x.id === optsState.frame) || {}).label || '';
+      const tLbl = (O.types.find(x => x.id === optsState.type) || {}).label || '';
+      const colors = (optsState.type === 'woodpanel' || optsState.type === 'hkc') ? O.woodColors : O.glassColors;
+      const cLbl = (colors.find(x => x.id === optsState.color) || {}).label || '';
+      const it = { code: p.code, name: p.name, img: p.imgs[0] || '', photo: 0,
+                   frame: fLbl, top: tLbl + ' – ' + cLbl, qty: 1 };
+      const ex = cart.find(i => i.code === it.code && i.frame === it.frame && i.top === it.top);
+      if (ex) ex.qty++; else cart.push(it);
+      save(); badge();
+      optsDlg.close();
+      if (cbtn) { cbtn.classList.remove('bump'); void cbtn.offsetWidth; cbtn.classList.add('bump'); }
+    }
+  }
+});
+if (optsDlg) optsDlg.addEventListener('click', e => { if (e.target === optsDlg) optsDlg.close(); });
 function addItem() {
   const p = P.find(x => x.code === sel.code); if (!p) return;
   const it = { code: p.code, name: p.name, img: p.imgs[sel.img] || '', photo: p.imgs.length > 1 ? sel.img + 1 : 0, frame: p.frame ? sel.frame : '', top: sel.top || '', qty: 1 };

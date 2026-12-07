@@ -17,8 +17,17 @@ def inject(path):
     text = path.read_text(encoding="utf-8")
     # Remove old block if present
     text = re.sub(re.escape(MARK_BEGIN) + r".*?" + re.escape(MARK_END), "", text, flags=re.DOTALL)
-    # Inject right after opening <head> tag (first occurrence)
-    new_text = re.sub(r'(<head[^>]*>)', r'\1' + GTM_BLOCK, text, count=1)
+    # Inject AFTER charset+viewport so browser sees charset in first 1024 bytes
+    # Match <head>...<meta charset>[<meta viewport>] and insert right after
+    inject_pattern = re.compile(
+        r'(<head[^>]*>\s*<meta\s+charset=["\']?[^"\'>\s]+["\']?\s*/?>\s*'
+        r'(?:<meta\s+name=["\']viewport["\'][^>]*>\s*)?)',
+        re.IGNORECASE
+    )
+    new_text, n = inject_pattern.subn(r'\1' + GTM_BLOCK, text, count=1)
+    if n == 0:
+        # Fallback: inject right after <head>
+        new_text = re.sub(r'(<head[^>]*>)', r'\1' + GTM_BLOCK, text, count=1)
     if new_text != text:
         path.write_text(new_text, encoding="utf-8")
         return True

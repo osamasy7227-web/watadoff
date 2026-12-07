@@ -32,7 +32,14 @@ document.addEventListener('DOMContentLoaded',function(){{
 def inject(path):
     text = path.read_text(encoding="utf-8")
     text = re.sub(re.escape(MARK_BEGIN) + r".*?" + re.escape(MARK_END), "", text, flags=re.DOTALL)
-    new_text = re.sub(r'(<head[^>]*>)', r'\1' + PIXEL_BLOCK, text, count=1)
+    inject_pattern = re.compile(
+        r'(<head[^>]*>\s*<meta\s+charset=["\']?[^"\'>\s]+["\']?\s*/?>\s*'
+        r'(?:<meta\s+name=["\']viewport["\'][^>]*>\s*)?)',
+        re.IGNORECASE
+    )
+    new_text, n = inject_pattern.subn(r'\1' + PIXEL_BLOCK, text, count=1)
+    if n == 0:
+        new_text = re.sub(r'(<head[^>]*>)', r'\1' + PIXEL_BLOCK, text, count=1)
     if new_text != text:
         path.write_text(new_text, encoding="utf-8")
         return True

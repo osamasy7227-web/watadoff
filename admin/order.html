@@ -128,7 +128,7 @@ function render(order) {
   const publicLink = location.origin + '/o/' + id;
   const rows = order.items.map((it, k) => `
     <li class="oi">
-      <div class="oi-img"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy"></div>
+      <div class="oi-img"><img src="${it.img && (it.img.startsWith('http') || it.img.startsWith('/')) ? esc(it.img) : '/' + esc(it.img)}" alt="${esc(it.name)}" loading="lazy" onerror="this.style.opacity='.3'"></div>
       <div class="oi-info">
         <div class="oi-head">
           <span class="oi-num">${k + 1}</span>

@@ -446,15 +446,7 @@ function renderOrderPage(id, order) {
   <ul class="olist">${rows}</ul>
   <div class="actions">
     <button class="btn" onclick="window.print()" type="button">🖨️ ${esc(l.print)}</button>
-    <a class="btn admin-only" href="/admin/order?id=${esc(id)}" style="display:none">⚙️ لوحة الإدارة</a>
-    <a class="btn admin-only" href="https://watadoff.web.app/#f-fromorder-${esc(id)}" style="display:none;background:#1f3354;color:#fff;border-color:#1f3354">📝 إنشاء فاتورة</a>
   </div>
-  <script>
-    // Show admin shortcuts only if the viewer is logged in as admin (HttpOnly cookie → check via API)
-    fetch('/api/admin/me', { credentials: 'include' })
-      .then(r => { if (r.ok) document.querySelectorAll('.admin-only').forEach(a => a.style.display = 'inline-flex'); })
-      .catch(() => {});
-  </script>
 </div>
 </body>
 </html>`;

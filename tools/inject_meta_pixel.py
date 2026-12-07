@@ -9,7 +9,23 @@ PIXEL_ID = "1466770268388851"
 MARK_BEGIN = "<!-- meta-pixel:start -->"
 MARK_END = "<!-- meta-pixel:end -->"
 
-PIXEL_BLOCK = f'''{MARK_BEGIN}<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{PIXEL_ID}');fbq('track','PageView');</script>
+PIXEL_BLOCK = f'''{MARK_BEGIN}<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{PIXEL_ID}');fbq('track','PageView');
+// Auto-track WhatsApp clicks as Contact + Lead events
+document.addEventListener('DOMContentLoaded',function(){{
+  document.querySelectorAll('a[href*="wa.me/"],a[href*="whatsapp.com/"]').forEach(function(a){{
+    a.addEventListener('click',function(){{try{{fbq('track','Contact');fbq('track','Lead');}}catch(e){{}}}});
+  }});
+  // Auto-track product page views (any /p/<code>.html)
+  var m=location.pathname.match(/\\/p\\/([a-z0-9-]+)\\.html$/i);
+  if(m){{try{{fbq('track','ViewContent',{{content_ids:[m[1].toUpperCase()],content_type:'product'}});}}catch(e){{}}}}
+  // Auto-track add-to-cart / order-submit buttons
+  document.addEventListener('click',function(e){{
+    var t=e.target.closest('[data-addopts],[data-add],.add-btn');
+    if(t){{try{{fbq('track','AddToCart');}}catch(err){{}}}}
+    var o=e.target.closest('[data-o-send],button.o-send,.cta-submit-order');
+    if(o){{try{{fbq('track','InitiateCheckout');}}catch(err){{}}}}
+  }});
+}});</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={PIXEL_ID}&ev=PageView&noscript=1"/></noscript>{MARK_END}'''
 
 

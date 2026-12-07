@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.watad-domain.com/sitemap.xml
+
+Sitemap: https://watadlux.com/sitemap.xml

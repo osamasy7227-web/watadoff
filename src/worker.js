@@ -194,6 +194,51 @@ async function adminOrdersList(request, env) {
   return jsonResp({ orders: list });
 }
 
+// Key-authenticated orders list for the furniture invoicing system
+async function furOrdersList(request, env, url) {
+  const key = url.searchParams.get('key') || '';
+  if (!env.FUR_KEY || key !== env.FUR_KEY) return jsonResp({ error: 'unauthorized' }, 401, CORS);
+  if (!env.ORDERS) return jsonResp({ error: 'KV not bound' }, 500, CORS);
+  const raw = await env.ORDERS.get('index:orders');
+  const list = raw ? JSON.parse(raw) : [];
+  return jsonResp({ orders: list }, 200, CORS);
+}
+
+async function furOrderDetails(request, env, url, id) {
+  const key = url.searchParams.get('key') || '';
+  if (!env.FUR_KEY || key !== env.FUR_KEY) return jsonResp({ error: 'unauthorized' }, 401, CORS);
+  if (!env.ORDERS) return jsonResp({ error: 'KV not bound' }, 500, CORS);
+  const raw = await env.ORDERS.get(`order:${id}`);
+  if (!raw) return jsonResp({ error: 'not found' }, 404, CORS);
+  return new Response(raw, { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...CORS } });
+}
+
+async function furOrderMark(request, env, url, id) {
+  const key = url.searchParams.get('key') || '';
+  if (!env.FUR_KEY || key !== env.FUR_KEY) return jsonResp({ error: 'unauthorized' }, 401, CORS);
+  if (!env.ORDERS) return jsonResp({ error: 'KV not bound' }, 500, CORS);
+  let data = {};
+  try { data = await request.json(); } catch (e) {}
+  const invNo = String(data.invNo || '').slice(0, 20);
+  const raw = await env.ORDERS.get(`order:${id}`);
+  if (!raw) return jsonResp({ error: 'not found' }, 404, CORS);
+  const order = JSON.parse(raw);
+  order.furInv = invNo;
+  order.furInvAt = new Date().toISOString();
+  order.status = 'processing';
+  order.statusAt = order.furInvAt;
+  await env.ORDERS.put(`order:${id}`, JSON.stringify(order), { expirationTtl: 60 * 60 * 24 * 90 });
+  try {
+    const idxRaw = await env.ORDERS.get('index:orders');
+    if (idxRaw) {
+      const idx = JSON.parse(idxRaw);
+      const row = idx.find(x => x.id === id);
+      if (row) { row.status = 'processing'; row.furInv = invNo; await env.ORDERS.put('index:orders', JSON.stringify(idx)); }
+    }
+  } catch (e) {}
+  return jsonResp({ ok: true }, 200, CORS);
+}
+
 async function adminOrderDetails(request, env, id) {
   const auth = await requireAuth(request, env);
   if (!auth) return jsonResp({ error: 'unauthorized' }, 401);
@@ -463,6 +508,25 @@ export default {
     if (match && m === 'POST') return adminOrderStatus(request, env, match[1]);
     match = p.match(/^\/api\/admin\/order\/([a-z0-9]{3,12})\/delete$/);
     if (match && m === 'POST') return adminOrderDelete(request, env, match[1]);
+
+    // Furniture-invoicing cross-origin access (key auth, CORS enabled)
+    if (p === '/api/fur/orders') {
+      if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+      if (m === 'GET') return furOrdersList(request, env, url);
+      return jsonResp({ error: 'method not allowed' }, 405, CORS);
+    }
+    match = p.match(/^\/api\/fur\/order\/([a-z0-9]{3,12})$/);
+    if (match) {
+      if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+      if (m === 'GET') return furOrderDetails(request, env, url, match[1]);
+      return jsonResp({ error: 'method not allowed' }, 405, CORS);
+    }
+    match = p.match(/^\/api\/fur\/order\/([a-z0-9]{3,12})\/mark$/);
+    if (match) {
+      if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+      if (m === 'POST') return furOrderMark(request, env, url, match[1]);
+      return jsonResp({ error: 'method not allowed' }, 405, CORS);
+    }
 
     // Public order page /o/:id
     match = p.match(/^\/o\/([a-z0-9]{3,12})\/?$/);

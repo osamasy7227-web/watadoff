@@ -271,6 +271,9 @@ p{margin:0}
 /* footer */
 .foot{background:#2a2622;padding:60px 0 26px;border-top:1px solid rgba(60,55,45,.1);color:#e5ddc9}
 .fgrid{display:grid;grid-template-columns:1.2fr 1.6fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.fgrid > div:first-child{text-align:center}
+.fgrid > div:first-child .logo{justify-content:center}
+.fgrid > div:first-child p{max-width:280px;margin-inline:auto}
 .foot p{color:#c7bea9;margin-top:14px;font-size:15px}
 .foot h3{color:var(--gold2);font-size:15px;margin-bottom:14px}
 .flinks{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:15px;color:#c7bea9}

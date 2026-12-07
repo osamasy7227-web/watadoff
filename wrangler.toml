@@ -3,6 +3,12 @@ main = "src/worker.js"
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
 
+# Custom domains (the user owns watadlux.com via Cloudflare Registrar)
+routes = [
+  { pattern = "watadlux.com", custom_domain = true },
+  { pattern = "www.watadlux.com", custom_domain = true }
+]
+
 # Static assets served from project root
 [assets]
 directory = "."

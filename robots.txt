@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://watadlux.com/sitemap.xml
+Sitemap: https://watadlux.com/sitemap-images.xml

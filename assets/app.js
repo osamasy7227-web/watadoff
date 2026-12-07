@@ -3,6 +3,14 @@ const UI = window.UI || {}, P = window.P || [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const waLink = t => 'https://wa.me/' + UI.wa + '?text=' + encodeURIComponent(t);
 
+// image protection: block right-click, drag, and long-press on product images
+document.addEventListener('contextmenu', e => {
+  if (e.target.tagName === 'IMG') e.preventDefault();
+}, { capture: true });
+document.addEventListener('dragstart', e => {
+  if (e.target.tagName === 'IMG') e.preventDefault();
+}, { capture: true });
+
 // mobile menu
 const bg = document.querySelector('.burger'), nav = document.getElementById('nav');
 if (bg && nav) bg.addEventListener('click', () => { const o = nav.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });

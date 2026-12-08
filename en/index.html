@@ -114,14 +114,36 @@ html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to left,rgba(10,
 .blog-section .card .read{color:#b8945a;text-decoration:none;font-weight:600;font-size:14px}
 
 @media (max-width:720px){
-  .hero-new{min-height:70vh}
-  .hero-new .content{padding:60px 20px}
-  .hero-new h1{font-size:30px}
-  .trust-bar{padding:28px 20px}
-  .best-section,.blog-section{padding:48px 20px}
-  .best-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .best-card .info{padding:12px}
-  .best-card .name{font-size:13px}
+  /* Hero: shorter, bottom-anchored text, gradient from bottom only */
+  .hero-new{min-height:56vh;align-items:flex-end}
+  .hero-new .bg::after,html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to top,rgba(10,8,5,.88) 0%,rgba(10,8,5,.45) 55%,rgba(10,8,5,.1) 100%)}
+  .hero-new .content{padding:32px 20px 28px;text-align:center}
+  .hero-new .sub{font-size:11px;letter-spacing:2px;margin-bottom:10px}
+  .hero-new h1{font-size:26px;line-height:1.25;margin-bottom:10px;max-width:100%}
+  .hero-new .desc{font-size:14px;line-height:1.55;margin-bottom:20px;max-width:100%}
+  .hero-new .ctas{justify-content:center;gap:8px}
+  .hero-new .btn-primary,.hero-new .btn-secondary{padding:12px 20px;font-size:14px;flex:1;justify-content:center;max-width:220px}
+  /* Trust bar: 2-col grid, centered items */
+  .trust-bar{padding:24px 16px}
+  .trust-bar .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .trust-bar .item{flex-direction:column;align-items:center;text-align:center;gap:8px}
+  .trust-bar .ic{width:38px;height:38px;font-size:18px}
+  .trust-bar .t{font-size:13px}
+  .trust-bar .s{font-size:11px;line-height:1.4}
+  /* Sections: tighter */
+  .best-section,.blog-section{padding:40px 16px}
+  .best-section .head,.blog-section .head{margin-bottom:20px;padding-bottom:12px}
+  .best-section .head h2,.blog-section .head h2{font-size:22px}
+  .best-section .head .sub{font-size:13px}
+  .best-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .best-card{border-radius:10px}
+  .best-card .info{padding:10px}
+  .best-card .code-badge{padding:3px 7px;font-size:10px}
+  .best-card .cat{font-size:10px;letter-spacing:.5px}
+  .best-card .name{font-size:12px;line-height:1.4}
+  .best-card .view{font-size:12px;margin-top:6px}
+  .blog-section .grid{grid-template-columns:1fr;gap:14px}
+  .blog-section .card h3{font-size:16px}
 }
 </style>
 <section class="hero-new">

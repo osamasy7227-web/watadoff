@@ -18,8 +18,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WA_PHONE = "905314532317"
 
-# Hero product image (big dramatic furniture scene)
-HERO_IMG = "img/p/wdt-003-1.webp"
+# Hero slideshow — 5 wide landscape furniture scenes
+HERO_SLIDES = [
+    "img/hero/hero-1.webp",
+    "img/hero/hero-2.webp",
+    "img/hero/hero-3.webp",
+    "img/hero/hero-4.webp",
+    "img/hero/hero-5.webp",
+]
 
 # Bestsellers: 8 curated products
 BESTSELLERS = ["WDT-003", "WDT-001", "WCN-001", "WCN-003", "WST-002", "WTV-001", "WTB1-017", "WCH-001"]
@@ -167,10 +173,15 @@ PRODUCT_LABELS_BY_LANG = {
 NEW_STYLES = '''<style>
 /* ---------- Home page redesign ---------- */
 .hero-new{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden}
-.hero-new .bg{position:absolute;inset:0;z-index:0}
-.hero-new .bg img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-new .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,8,5,.78) 0%,rgba(10,8,5,.45) 60%,rgba(10,8,5,.15) 100%)}
-html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to left,rgba(10,8,5,.78) 0%,rgba(10,8,5,.45) 60%,rgba(10,8,5,.15) 100%)}
+.hero-new .slides{position:absolute;inset:0;z-index:0}
+.hero-new .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease-in-out}
+.hero-new .slide.active{opacity:1}
+.hero-new .slide img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-new .slides::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to right,rgba(10,8,5,.78) 0%,rgba(10,8,5,.45) 60%,rgba(10,8,5,.15) 100%)}
+html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba(10,8,5,.78) 0%,rgba(10,8,5,.45) 60%,rgba(10,8,5,.15) 100%)}
+.hero-new .dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px}
+.hero-new .dot{width:28px;height:3px;background:rgba(255,255,255,.4);border:0;border-radius:2px;cursor:pointer;padding:0;transition:background .3s}
+.hero-new .dot.on{background:#d4a855}
 .hero-new .content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:80px 24px;width:100%;color:#fff}
 .hero-new .sub{display:inline-block;text-transform:uppercase;letter-spacing:3px;font-size:13px;color:#d4a855;font-weight:600;margin-bottom:16px}
 .hero-new h1{font-size:clamp(32px,5vw,56px);line-height:1.15;margin:0 0 20px;font-weight:700;max-width:720px}
@@ -223,7 +234,9 @@ html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to left,rgba(10,
 @media (max-width:720px){
   /* Hero: shorter, bottom-anchored text, gradient from bottom only */
   .hero-new{min-height:56vh;align-items:flex-end}
-  .hero-new .bg::after,html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to top,rgba(10,8,5,.88) 0%,rgba(10,8,5,.45) 55%,rgba(10,8,5,.1) 100%)}
+  .hero-new .slides::after,html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to top,rgba(10,8,5,.88) 0%,rgba(10,8,5,.45) 55%,rgba(10,8,5,.1) 100%)}
+  .hero-new .dots{bottom:12px}
+  .hero-new .dot{width:20px}
   .hero-new .content{padding:32px 20px 28px;text-align:center}
   .hero-new .sub{font-size:11px;letter-spacing:2px;margin-bottom:10px}
   .hero-new h1{font-size:26px;line-height:1.25;margin-bottom:10px;max-width:100%}
@@ -260,8 +273,18 @@ def build_hero(lang, L):
     collections_href = f"collections.html"
     wa_url = f"https://wa.me/{WA_PHONE}?text={urllib.parse.quote(L['wa_prefill'])}"
 
+    slides_html = ""
+    dots_html = ""
+    for i, src in enumerate(HERO_SLIDES):
+        active = " active" if i == 0 else ""
+        on = " on" if i == 0 else ""
+        loading = "eager" if i == 0 else "lazy"
+        slides_html += f'<div class="slide{active}"><img src="{url_prefix}{src}" alt="WATAD luxury scene {i+1}" loading="{loading}"></div>'
+        dots_html += f'<button class="dot{on}" data-i="{i}" aria-label="slide {i+1}"></button>'
+
     return f'''<section class="hero-new">
-<div class="bg"><img src="{url_prefix}{HERO_IMG}" alt="WATAD luxury dining"></div>
+<div class="slides" id="heroSlides">{slides_html}</div>
+<div class="dots" id="heroDots">{dots_html}</div>
 <div class="content">
 <span class="sub">{L['hero_sub']}</span>
 <h1>{L['hero_h1']}</h1>
@@ -271,6 +294,7 @@ def build_hero(lang, L):
 <a class="btn-secondary" href="{wa_url}">💬 {L['cta_wa']}</a>
 </div>
 </div>
+<script>(function(){{var s=document.querySelectorAll('#heroSlides .slide'),d=document.querySelectorAll('#heroDots .dot'),i=0,t;function go(n){{s[i].classList.remove('active');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('active');d[i].classList.add('on');}}function next(){{go(i+1);}}function reset(){{clearInterval(t);t=setInterval(next,5500);}}d.forEach(function(b){{b.addEventListener('click',function(){{go(+b.dataset.i);reset();}});}});reset();}})();</script>
 </section>'''
 
 

@@ -60,10 +60,15 @@ document.addEventListener('DOMContentLoaded',function(){
 </div></header><main><style>
 /* ---------- Home page redesign ---------- */
 .hero-new{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden}
-.hero-new .bg{position:absolute;inset:0;z-index:0}
-.hero-new .bg img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-new .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,8,5,.78) 0%,rgba(10,8,5,.45) 60%,rgba(10,8,5,.15) 100%)}
-html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to left,rgba(10,8,5,.78) 0%,rgba(10,8,5,.45) 60%,rgba(10,8,5,.15) 100%)}
+.hero-new .slides{position:absolute;inset:0;z-index:0}
+.hero-new .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease-in-out}
+.hero-new .slide.active{opacity:1}
+.hero-new .slide img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-new .slides::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to right,rgba(10,8,5,.78) 0%,rgba(10,8,5,.45) 60%,rgba(10,8,5,.15) 100%)}
+html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba(10,8,5,.78) 0%,rgba(10,8,5,.45) 60%,rgba(10,8,5,.15) 100%)}
+.hero-new .dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px}
+.hero-new .dot{width:28px;height:3px;background:rgba(255,255,255,.4);border:0;border-radius:2px;cursor:pointer;padding:0;transition:background .3s}
+.hero-new .dot.on{background:#d4a855}
 .hero-new .content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:80px 24px;width:100%;color:#fff}
 .hero-new .sub{display:inline-block;text-transform:uppercase;letter-spacing:3px;font-size:13px;color:#d4a855;font-weight:600;margin-bottom:16px}
 .hero-new h1{font-size:clamp(32px,5vw,56px);line-height:1.15;margin:0 0 20px;font-weight:700;max-width:720px}
@@ -116,7 +121,9 @@ html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to left,rgba(10,
 @media (max-width:720px){
   /* Hero: shorter, bottom-anchored text, gradient from bottom only */
   .hero-new{min-height:56vh;align-items:flex-end}
-  .hero-new .bg::after,html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to top,rgba(10,8,5,.88) 0%,rgba(10,8,5,.45) 55%,rgba(10,8,5,.1) 100%)}
+  .hero-new .slides::after,html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to top,rgba(10,8,5,.88) 0%,rgba(10,8,5,.45) 55%,rgba(10,8,5,.1) 100%)}
+  .hero-new .dots{bottom:12px}
+  .hero-new .dot{width:20px}
   .hero-new .content{padding:32px 20px 28px;text-align:center}
   .hero-new .sub{font-size:11px;letter-spacing:2px;margin-bottom:10px}
   .hero-new h1{font-size:26px;line-height:1.25;margin-bottom:10px;max-width:100%}
@@ -147,7 +154,8 @@ html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to left,rgba(10,
 }
 </style>
 <section class="hero-new">
-<div class="bg"><img src="img/p/wdt-003-1.webp" alt="WATAD luxury dining"></div>
+<div class="slides" id="heroSlides"><div class="slide active"><img src="img/hero/hero-1.webp" alt="WATAD luxury scene 1" loading="eager"></div><div class="slide"><img src="img/hero/hero-2.webp" alt="WATAD luxury scene 2" loading="lazy"></div><div class="slide"><img src="img/hero/hero-3.webp" alt="WATAD luxury scene 3" loading="lazy"></div><div class="slide"><img src="img/hero/hero-4.webp" alt="WATAD luxury scene 4" loading="lazy"></div><div class="slide"><img src="img/hero/hero-5.webp" alt="WATAD luxury scene 5" loading="lazy"></div></div>
+<div class="dots" id="heroDots"><button class="dot on" data-i="0" aria-label="slide 1"></button><button class="dot" data-i="1" aria-label="slide 2"></button><button class="dot" data-i="2" aria-label="slide 3"></button><button class="dot" data-i="3" aria-label="slide 4"></button><button class="dot" data-i="4" aria-label="slide 5"></button></div>
 <div class="content">
 <span class="sub">أثاث معدني فاخر من إسطنبول</span>
 <h1>لمسة ذهبية تحوّل بيتك لتحفة</h1>
@@ -157,6 +165,7 @@ html[dir="rtl"] .hero-new .bg::after{background:linear-gradient(to left,rgba(10,
 <a class="btn-secondary" href="https://wa.me/905314532317?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%AA%D8%AF%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%82%D8%B7%D8%B9%D8%A9">💬 استفسر على واتساب</a>
 </div>
 </div>
+<script>(function(){var s=document.querySelectorAll('#heroSlides .slide'),d=document.querySelectorAll('#heroDots .dot'),i=0,t;function go(n){s[i].classList.remove('active');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('active');d[i].classList.add('on');}function next(){go(i+1);}function reset(){clearInterval(t);t=setInterval(next,5500);}d.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i);reset();});});reset();})();</script>
 </section>
 <section class="trust-bar">
 <div class="grid">

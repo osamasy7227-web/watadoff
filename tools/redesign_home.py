@@ -256,6 +256,7 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
   .best-section .head h2,.blog-section .head h2{font-size:22px}
   .best-section .head .sub{font-size:13px}
   .best-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .best-grid .best-card:nth-child(n+7){display:none}
   .best-card{border-radius:10px}
   .best-card .info{padding:10px}
   .best-card .code-badge{padding:3px 7px;font-size:10px}
@@ -263,6 +264,7 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
   .best-card .name{font-size:12px;line-height:1.4}
   .best-card .view{font-size:12px;margin-top:6px}
   .blog-section .grid{grid-template-columns:1fr;gap:14px}
+  .blog-section .grid .card:nth-child(n+3){display:none}
   .blog-section .card h3{font-size:16px}
 }
 </style>'''

@@ -295,20 +295,21 @@ p{margin:0}
  .pdg{grid-template-columns:1fr}
 }
 @media (max-width:860px){
- .nav{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:var(--g);padding:10px max(5vw,18px) 24px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s;z-index:99;max-height:calc(100vh - 72px);overflow-y:auto;align-items:stretch}
- .nav>a,.nav .dropdown-trigger{padding:14px 0;font-size:18px;border-bottom:1px solid rgba(60,55,45,.12);width:100%;justify-content:space-between;color:var(--ink)}
+ .nav{position:fixed;inset:52px 0 auto;flex-direction:column;gap:0;background:var(--g);padding:4px max(4vw,14px) 10px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s;z-index:99;max-height:calc(100vh - 52px);overflow-y:auto;align-items:stretch}
+ .nav>a,.nav .dropdown-trigger{padding:9px 0;font-size:14px;border-bottom:1px solid rgba(60,55,45,.1);width:100%;justify-content:space-between;color:var(--ink)}
  .nav.open{transform:none}
  .nav-ddwrap{width:100%}
  .nav-dd{position:static;top:auto;background:transparent;color:inherit;box-shadow:none;border:0;max-height:0;overflow:hidden;transition:max-height .35s;opacity:1 !important;visibility:visible !important;transform:none !important}
- .nav-ddwrap.open .nav-dd{max-height:3000px;padding:0 0 10px}
+ .nav-ddwrap.open .nav-dd{max-height:3000px;padding:0 0 4px}
  .nav-dd-inner{padding:0;min-height:0}
- .nav-dd-grid{grid-template-columns:1fr;gap:4px}
- .dcat{background:transparent;color:var(--ink);padding:14px 0;font-size:15px;border-radius:0;border:0;border-bottom:1px solid rgba(60,55,45,.1)}
+ .nav-dd-grid{grid-template-columns:1fr;gap:2px}
+ .dcat{background:transparent;color:var(--ink);padding:8px 10px;font-size:13px;border-radius:0;border:0;border-bottom:1px solid rgba(60,55,45,.08)}
  .dcat:hover{background:transparent;color:var(--gold);border-color:rgba(60,55,45,.1)}
- .nav-dd-back{color:var(--gold)}
+ .nav-dd-back{color:var(--gold);padding:4px 8px;font-size:13px;margin-bottom:6px}
+ .nav-dd-sub h3{font-size:16px;margin-bottom:8px}
  .nav-dd-sub h3,.nav-dd-sub h3 a{color:var(--ink)}
  .nav-dd-sub .plist{grid-template-columns:1fr;gap:0}
- .nav-dd-sub .plist a{color:#5a5750;font-size:14px;padding:10px 0;border:0;border-bottom:1px solid rgba(60,55,45,.08)}
+ .nav-dd-sub .plist a{color:#5a5750;font-size:12px;padding:6px 10px;border:0;border-bottom:1px solid rgba(60,55,45,.06)}
  .nav-dd-sub .plist a:hover{color:var(--gold);border-color:rgba(60,55,45,.2)}
  .nav-dd-sub .plist a.all{color:var(--gold)}
  .burger{display:flex}

@@ -69,11 +69,11 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
 .hero-new .dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px}
 .hero-new .dot{width:28px;height:3px;background:rgba(255,255,255,.4);border:0;border-radius:2px;cursor:pointer;padding:0;transition:background .3s}
 .hero-new .dot.on{background:#d4a855}
-.hero-new .text{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:80px 24px 20px;width:100%;color:#fff}
+.hero-new .content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:80px 24px;width:100%;color:#fff}
 .hero-new .sub{display:inline-block;text-transform:uppercase;letter-spacing:3px;font-size:13px;color:#d4a855;font-weight:600;margin-bottom:16px}
-.hero-new h1{font-size:clamp(32px,5vw,56px);line-height:1.15;margin:0 0 20px;font-weight:700;max-width:720px;color:#fff}
-.hero-new .desc{font-size:clamp(15px,1.8vw,18px);line-height:1.6;max-width:580px;margin:0 0 0;color:#e8e2d5;opacity:.95}
-.hero-new .ctas{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px 80px;display:flex;gap:12px;flex-wrap:wrap}
+.hero-new h1{font-size:clamp(32px,5vw,56px);line-height:1.15;margin:0 0 20px;font-weight:700;max-width:720px}
+.hero-new .desc{font-size:clamp(15px,1.8vw,18px);line-height:1.6;max-width:580px;margin:0 0 32px;color:#e8e2d5;opacity:.95}
+.hero-new .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero-new .btn-primary{background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%);color:#1a1510;padding:16px 32px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(212,168,85,.35);transition:transform .2s,box-shadow .2s}
 .hero-new .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(212,168,85,.45)}
 .hero-new .btn-secondary{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);color:#fff;padding:16px 28px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;gap:8px}
@@ -119,18 +119,17 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
 .blog-section .card .read{color:#b8945a;text-decoration:none;font-weight:600;font-size:14px}
 
 @media (max-width:720px){
-  /* Hero: split into 3 stacked rows → text (top, right-aligned) / slider / buttons (bottom) */
-  .hero-new{display:flex;flex-direction:column;min-height:auto;align-items:stretch}
-  .hero-new .text{order:1;padding:20px 18px 14px;max-width:100%;background:#1a1510;color:#fff}
-  .hero-new .text .sub{font-size:10px;letter-spacing:1.5px;margin-bottom:6px}
-  .hero-new h1{font-size:22px;line-height:1.3;margin:0 0 8px;max-width:100%;text-align:start}
-  .hero-new .desc{font-size:13px;line-height:1.55;margin:0;max-width:100%;text-align:start}
-  .hero-new .slides{order:2;position:relative;inset:auto;height:42vh;min-height:280px}
-  .hero-new .slides::after,html[dir="rtl"] .hero-new .slides::after{display:none}
-  .hero-new .dots{bottom:10px}
-  .hero-new .dot{width:18px;height:2px}
-  .hero-new .ctas{order:3;padding:16px 18px 20px;background:#1a1510;justify-content:stretch;gap:8px}
-  .hero-new .btn-primary,.hero-new .btn-secondary{padding:11px 16px;font-size:13px;flex:1;justify-content:center;max-width:none;box-shadow:none}
+  /* Hero: shorter, bottom-anchored text, gradient from bottom only */
+  .hero-new{min-height:56vh;align-items:flex-end}
+  .hero-new .slides::after,html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to top,rgba(10,8,5,.88) 0%,rgba(10,8,5,.45) 55%,rgba(10,8,5,.1) 100%)}
+  .hero-new .dots{bottom:12px}
+  .hero-new .dot{width:20px}
+  .hero-new .content{padding:32px 20px 28px;text-align:center}
+  .hero-new .sub{font-size:11px;letter-spacing:2px;margin-bottom:10px}
+  .hero-new h1{font-size:26px;line-height:1.25;margin-bottom:10px;max-width:100%}
+  .hero-new .desc{font-size:14px;line-height:1.55;margin-bottom:20px;max-width:100%}
+  .hero-new .ctas{justify-content:center;gap:8px}
+  .hero-new .btn-primary,.hero-new .btn-secondary{padding:12px 20px;font-size:14px;flex:1;justify-content:center;max-width:220px}
   /* Trust bar: 2-col grid, centered items */
   .trust-bar{padding:24px 16px}
   .trust-bar .grid{grid-template-columns:repeat(2,1fr);gap:16px}
@@ -157,14 +156,14 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
 <section class="hero-new">
 <div class="slides" id="heroSlides"><div class="slide active"><img src="../img/hero/hero-1.webp" alt="WATAD luxury scene 1" loading="eager"></div><div class="slide"><img src="../img/hero/hero-2.webp" alt="WATAD luxury scene 2" loading="lazy"></div><div class="slide"><img src="../img/hero/hero-3.webp" alt="WATAD luxury scene 3" loading="lazy"></div><div class="slide"><img src="../img/hero/hero-4.webp" alt="WATAD luxury scene 4" loading="lazy"></div><div class="slide"><img src="../img/hero/hero-5.webp" alt="WATAD luxury scene 5" loading="lazy"></div></div>
 <div class="dots" id="heroDots"><button class="dot on" data-i="0" aria-label="slide 1"></button><button class="dot" data-i="1" aria-label="slide 2"></button><button class="dot" data-i="2" aria-label="slide 3"></button><button class="dot" data-i="3" aria-label="slide 4"></button><button class="dot" data-i="4" aria-label="slide 5"></button></div>
-<div class="text">
+<div class="content">
 <span class="sub">Luxury metal furniture from Istanbul</span>
 <h1>A golden touch that turns your home into a masterpiece</h1>
 <p class="desc">Exclusive designs with coated steel frames, handcrafted in Istanbul and shipped across Europe.</p>
-</div>
 <div class="ctas">
 <a class="btn-primary" href="collections.html">Browse the catalog →</a>
 <a class="btn-secondary" href="https://wa.me/905314532317?text=Hi%20WATAD%2C%20I%27d%20like%20to%20ask%20about">💬 Ask on WhatsApp</a>
+</div>
 </div>
 <script>(function(){var s=document.querySelectorAll('#heroSlides .slide'),d=document.querySelectorAll('#heroDots .dot'),i=0,t;function go(n){s[i].classList.remove('active');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('active');d[i].classList.add('on');}function next(){go(i+1);}function reset(){clearInterval(t);t=setInterval(next,5500);}d.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i);reset();});});reset();})();</script>
 </section>

@@ -325,8 +325,14 @@ p{margin:0}
  .feat .card:first-child{grid-column:span 2;grid-row:auto}.feat .card:first-child .pic{aspect-ratio:1;height:auto}
  .card .meta{flex-direction:column;gap:2px;padding:10px 12px 12px}
  .card h3{font-size:14px}
- .bar{gap:10px;height:64px}.logo .a{display:none}.langs a{padding:7px 7px;min-width:32px}
- .nav-dd{top:64px;max-height:calc(100vh - 64px)}
+ .bar{gap:6px;height:52px}.logo .a{display:none}.langs a{padding:5px 7px;min-width:28px;font-size:12px}
+ .burger{width:34px;height:34px;padding:7px;gap:4px}
+ .burger span{height:1.5px}
+ .wa-btn{width:32px;height:32px}
+ .wa-btn svg{width:16px}
+ .qbtn{padding:7px 12px;font-size:12px}
+ .logo-img{height:30px!important}
+ .nav-dd{top:52px;max-height:calc(100vh - 52px)}
  .pinfo{padding:26px 22px}
  .sz{grid-template-columns:1fr 1fr 1fr}
  .row2{grid-template-columns:1fr}

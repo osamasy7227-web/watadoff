@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PIXEL_ID = "1466770268388851"
+PIXEL_ID = "1678755086978155"
 
 MARK_BEGIN = "<!-- meta-pixel:start -->"
 MARK_END = "<!-- meta-pixel:end -->"

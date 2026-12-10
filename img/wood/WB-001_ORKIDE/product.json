@@ -8,6 +8,7 @@
     "tr": "ORKİDE Yatak Odası",
     "en": "ORKIDE Bedroom Set"
   },
+  "category": "غرف نوم",
   "dimensions": [
     {
       "key": "wardrobe",
@@ -56,12 +57,15 @@
   "gallery": [
     "hero.jpg",
     "bed.jpg",
-    "wardrobe.jpg",
-    "wardrobe_interior.jpg",
-    "nightstand.jpg",
     "dresser.jpg",
-    "pouf.jpg",
-    "detail.jpg"
+    "mirror.jpg",
+    "nightstand.jpg",
+    "piece_01.jpg",
+    "piece_02.jpg",
+    "piece_03.jpg",
+    "piece_04.jpg",
+    "wardrobe.jpg",
+    "wardrobe_interior.jpg"
   ],
   "cover": "hero.jpg"
 }

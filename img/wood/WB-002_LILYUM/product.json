@@ -8,11 +8,7 @@
     "tr": "LİLYUM Yatak Odası",
     "en": "LILYUM Bedroom Set"
   },
-  "color": {
-    "ar": "كريمي رملي",
-    "tr": "Kumbeji",
-    "en": "Sand Beige"
-  },
+  "category": "غرف نوم",
   "dimensions": [
     {
       "key": "wardrobe",
@@ -32,7 +28,7 @@
         "tr": "Şifonyer",
         "en": "Dresser"
       },
-      "w": 122,
+      "w": 120,
       "d": 42,
       "h": "82+80"
     },
@@ -60,14 +56,9 @@
   ],
   "gallery": [
     "hero.jpg",
-    "bed.jpg",
-    "wardrobe.jpg",
-    "wardrobe_interior.jpg",
-    "nightstand.jpg",
-    "dresser.jpg",
-    "mirror.jpg",
-    "pouf.jpg",
-    "detail.jpg"
+    "piece_01.jpg",
+    "piece_02.jpg",
+    "piece_03.jpg"
   ],
   "cover": "hero.jpg"
 }

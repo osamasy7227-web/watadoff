@@ -1,0 +1,64 @@
+{
+  "code": "WLB-001",
+  "slug": "hira",
+  "series": "luxury",
+  "type": "lux_bedroom",
+  "name": {
+    "ar": "غرفة نوم حراء — فاخرة",
+    "tr": "HİRA Yatak Odası",
+    "en": "HIRA Bedroom Set — Luxury"
+  },
+  "category": "غرف نوم فاخرة",
+  "dimensions": [
+    {
+      "key": "wardrobe",
+      "label": {
+        "ar": "الدولاب",
+        "tr": "Dolap",
+        "en": "Wardrobe"
+      },
+      "w": 241,
+      "d": 57,
+      "h": 217
+    },
+    {
+      "key": "dresser",
+      "label": {
+        "ar": "الشوفونير",
+        "tr": "Şifonyer",
+        "en": "Dresser"
+      },
+      "w": 130,
+      "d": 42,
+      "h": "82+70"
+    },
+    {
+      "key": "nightstand",
+      "label": {
+        "ar": "الكومودينو",
+        "tr": "Komodin",
+        "en": "Nightstand"
+      },
+      "w": 58,
+      "d": 43,
+      "h": 50
+    },
+    {
+      "key": "headboard",
+      "label": {
+        "ar": "رأس السرير",
+        "tr": "Başlık",
+        "en": "Headboard"
+      },
+      "w": 170,
+      "h": 158
+    }
+  ],
+  "gallery": [
+    "hero.jpg",
+    "piece_01.jpg",
+    "piece_02.jpg",
+    "piece_03.jpg"
+  ],
+  "cover": "hero.jpg"
+}

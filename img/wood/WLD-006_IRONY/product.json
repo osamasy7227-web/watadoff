@@ -1,0 +1,44 @@
+{
+  "code": "WLD-006",
+  "slug": "irony",
+  "series": "luxury",
+  "type": "lux_dining",
+  "name": {
+    "ar": "سفرة أيروني — فاخرة",
+    "tr": "İRONY Yemek Odası",
+    "en": "IRONY Dining Set — Luxury"
+  },
+  "category": "غرف طعام فاخرة",
+  "dimensions": [
+    {
+      "key": "table",
+      "label": {
+        "ar": "طاولة الطعام",
+        "tr": "Yemek Masası",
+        "en": "Dining Table"
+      },
+      "w": 200,
+      "d": 110,
+      "h": 77
+    },
+    {
+      "key": "buffet",
+      "label": {
+        "ar": "البوفيه",
+        "tr": "Büfe",
+        "en": "Buffet"
+      },
+      "w": 220,
+      "d": 55,
+      "h": 95
+    }
+  ],
+  "gallery": [
+    "hero.jpg",
+    "piece_01.jpg",
+    "piece_02.jpg",
+    "piece_03.jpg",
+    "piece_04.jpg"
+  ],
+  "cover": "hero.jpg"
+}

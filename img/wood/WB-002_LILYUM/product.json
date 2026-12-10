@@ -1,0 +1,73 @@
+{
+  "code": "WB-002",
+  "slug": "lilyum",
+  "series": "doga",
+  "type": "bedroom",
+  "name": {
+    "ar": "غرفة نوم ليليوم",
+    "tr": "LİLYUM Yatak Odası",
+    "en": "LILYUM Bedroom Set"
+  },
+  "color": {
+    "ar": "كريمي رملي",
+    "tr": "Kumbeji",
+    "en": "Sand Beige"
+  },
+  "dimensions": [
+    {
+      "key": "wardrobe",
+      "label": {
+        "ar": "الدولاب (6 أبواب)",
+        "tr": "Dolap (6 Kapılı)",
+        "en": "Wardrobe (6-door)"
+      },
+      "w": 240,
+      "d": 56.5,
+      "h": 217
+    },
+    {
+      "key": "dresser",
+      "label": {
+        "ar": "الشوفونير",
+        "tr": "Şifonyer",
+        "en": "Dresser"
+      },
+      "w": 122,
+      "d": 42,
+      "h": "82+80"
+    },
+    {
+      "key": "nightstand",
+      "label": {
+        "ar": "الكومودينو",
+        "tr": "Komodin",
+        "en": "Nightstand"
+      },
+      "w": 58,
+      "d": 42,
+      "h": 53
+    },
+    {
+      "key": "headboard",
+      "label": {
+        "ar": "رأس السرير",
+        "tr": "Başlık",
+        "en": "Headboard"
+      },
+      "w": 170,
+      "h": 130
+    }
+  ],
+  "gallery": [
+    "hero.jpg",
+    "bed.jpg",
+    "wardrobe.jpg",
+    "wardrobe_interior.jpg",
+    "nightstand.jpg",
+    "dresser.jpg",
+    "mirror.jpg",
+    "pouf.jpg",
+    "detail.jpg"
+  ],
+  "cover": "hero.jpg"
+}

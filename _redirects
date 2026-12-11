@@ -1,6 +1,0 @@
-# Maintenance mode - redirect all traffic to maintenance.html
-# Will be removed when site update is complete
-/img/*          /img/:splat         200
-/assets/*       /assets/:splat      200
-/maintenance.html                   /maintenance.html   200
-/*              /maintenance.html   302

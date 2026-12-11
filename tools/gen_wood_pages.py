@@ -115,7 +115,7 @@ def product_page(p, lang):
             specs_header = "<tr><th>Parça</th><th>Boyutlar (G × D × Y)</th></tr>"
         else:
             specs_header = "<tr><th>Piece</th><th>Dimensions (W × D × H)</th></tr>"
-        specs_rows = "".join(f'<tr><td>{p}</td><td dir="ltr">{d}</td></tr>' for p, d in specs)
+        specs_rows = "".join(f'<tr><td>{p}</td><td><span dir="ltr">{d}</span></td></tr>' for p, d in specs)
         specs_html = f'<table class="spec-tbl"><thead>{specs_header}</thead><tbody>{specs_rows}</tbody></table>'
     else:
         specs_html = ""
@@ -221,14 +221,13 @@ document.addEventListener('DOMContentLoaded',function(){{
 .pdet .cta-add.added{{background:#2e7d32;color:#fff}}
 .pdet .cta-wa{{flex:1;min-width:180px;display:inline-flex;align-items:center;justify-content:center;background:#25D366;color:#fff;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;transition:background .15s}}
 .pdet .cta-wa:hover{{background:#1ebe57}}
-.pdet .spec-tbl{{width:100%;border-collapse:collapse;margin:12px 0;background:#faf7f0;border-radius:8px;overflow:hidden}}
-.pdet .spec-tbl th,.pdet .spec-tbl td{{text-align:start;padding:12px 16px;border-bottom:1px solid #eee}}
-.pdet .spec-tbl thead th{{background:#b8945a;color:#fff;font-weight:600;letter-spacing:.3px}}
-.pdet .spec-tbl tbody td:first-child{{font-weight:600;color:#1a1510;width:40%}}
-.pdet .spec-tbl tbody td:last-child{{font-family:monospace;font-size:14px;color:#3d3a34}}
+.pdet .spec-tbl{{width:100%;max-width:560px;border-collapse:collapse;margin:12px 0;background:#faf7f0;border-radius:10px;overflow:hidden}}
+.pdet .spec-tbl th,.pdet .spec-tbl td{{text-align:start;padding:12px 16px;border-bottom:1px solid #eee;vertical-align:middle}}
+.pdet .spec-tbl thead th{{background:#b8945a;color:#fff;font-weight:600;font-size:13px;letter-spacing:.2px}}
+.pdet .spec-tbl tbody td:first-child{{font-weight:600;color:#1a1510;width:55%}}
+.pdet .spec-tbl tbody td:last-child{{font-size:14px;color:#3d3a34;text-align:end;white-space:nowrap}}
 .pdet .spec-tbl tbody tr:last-child td{{border-bottom:none}}
-.pdet .spec-tbl tbody tr:hover{{background:rgba(184,148,90,.05)}}
-.pdet .spec-note{{font-size:12px;color:#7a7268;margin-top:8px;font-style:italic}}
+.pdet .spec-tbl tbody tr:hover{{background:rgba(184,148,90,.06)}}
 </style>
 </head>'''
 

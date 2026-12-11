@@ -51,14 +51,13 @@ document.addEventListener('DOMContentLoaded',function(){
 .pdet .cta-add.added{background:#2e7d32;color:#fff}
 .pdet .cta-wa{flex:1;min-width:180px;display:inline-flex;align-items:center;justify-content:center;background:#25D366;color:#fff;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;transition:background .15s}
 .pdet .cta-wa:hover{background:#1ebe57}
-.pdet .spec-tbl{width:100%;border-collapse:collapse;margin:12px 0;background:#faf7f0;border-radius:8px;overflow:hidden}
-.pdet .spec-tbl th,.pdet .spec-tbl td{text-align:start;padding:12px 16px;border-bottom:1px solid #eee}
-.pdet .spec-tbl thead th{background:#b8945a;color:#fff;font-weight:600;letter-spacing:.3px}
-.pdet .spec-tbl tbody td:first-child{font-weight:600;color:#1a1510;width:40%}
-.pdet .spec-tbl tbody td:last-child{font-family:monospace;font-size:14px;color:#3d3a34}
+.pdet .spec-tbl{width:100%;max-width:560px;border-collapse:collapse;margin:12px 0;background:#faf7f0;border-radius:10px;overflow:hidden}
+.pdet .spec-tbl th,.pdet .spec-tbl td{text-align:start;padding:12px 16px;border-bottom:1px solid #eee;vertical-align:middle}
+.pdet .spec-tbl thead th{background:#b8945a;color:#fff;font-weight:600;font-size:13px;letter-spacing:.2px}
+.pdet .spec-tbl tbody td:first-child{font-weight:600;color:#1a1510;width:55%}
+.pdet .spec-tbl tbody td:last-child{font-size:14px;color:#3d3a34;text-align:end;white-space:nowrap}
 .pdet .spec-tbl tbody tr:last-child td{border-bottom:none}
-.pdet .spec-tbl tbody tr:hover{background:rgba(184,148,90,.05)}
-.pdet .spec-note{font-size:12px;color:#7a7268;margin-top:8px;font-style:italic}
+.pdet .spec-tbl tbody tr:hover{background:rgba(184,148,90,.06)}
 </style>
 </head>
 <body><header class="top"><div class="wrap bar">
@@ -90,7 +89,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <h2>Açıklama</h2>
 <p class="intro">İRONY Lüks Yemek Odası — 2026 kataloğundan, şık Türk tasarımı. WATAD lüks ahşap Lüks Yemek Odaları koleksiyonundan. İstanbul'un seçkin atölyelerinde en yüksek kalite standartlarında üretildi. Üstün lak panel kaplamalar, zarif detaylar ve geniş odalar için uygun ölçüler.</p>
 <h2>Özellikler</h2>
-<table class="spec-tbl"><thead><tr><th>Parça</th><th>Boyutlar (G × D × Y)</th></tr></thead><tbody><tr><td>Konsol</td><td dir="ltr">180 × 42.5 × 90 cm</td></tr><tr><td>TV Ünitesi</td><td dir="ltr">180 × 42.5 × 82+80 cm</td></tr><tr><td>Yemek Masası</td><td dir="ltr">150+35 × 52 × 77 cm</td></tr></tbody></table>
+<table class="spec-tbl"><thead><tr><th>Parça</th><th>Boyutlar (G × D × Y)</th></tr></thead><tbody><tr><td>Konsol</td><td><span dir="ltr">180 × 42.5 × 90 cm</span></td></tr><tr><td>TV Ünitesi</td><td><span dir="ltr">180 × 42.5 × 82+80 cm</span></td></tr><tr><td>Yemek Masası</td><td><span dir="ltr">150+35 × 52 × 77 cm</span></td></tr></tbody></table>
 <ul class="feats"><li>Kategori: Lüks Yemek Odaları</li><li>Renk / Kaplama: Lak Panel İrony</li><li>Türkçe İsim: İRONY Lüks Yemek Odası</li><li>Türkiye'de üretildi — İstanbul</li></ul>
 <div class="cta-row">
 <button class="cta-add" type="button" data-addopts="WLD-004">Siparişe Ekle +</button>

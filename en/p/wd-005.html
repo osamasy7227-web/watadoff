@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261211w3">
+<link rel="stylesheet" href="../assets/style.css?v=20261211w">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://watadlux.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Wood Furniture", "item": "https://watadlux.com/en/wood.html"}, {"@type": "ListItem", "position": 3, "name": "Dining Rooms", "item": "https://watadlux.com/en/wood.html#WD"}, {"@type": "ListItem", "position": 4, "name": "MENEKSE Dining Room", "item": "https://watadlux.com/en/p/wd-005.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "MENEKSE Dining Room", "sku": "WD-005", "image": ["https://watadlux.com/img/wood/WD-005_MENEKSE/WD-005_MENEKSE_p23.jpg", "https://watadlux.com/img/wood/WD-005_MENEKSE/WD-005_MENEKSE_p24.jpg"], "description": "MENEKSE Dining Room — from the 2026 catalog, a refined Turkish design. Part of the WATAD luxury wood dining rooms collection. Crafted in Istanbul's finest workshops to the highest quality standards.", "brand": {"@type": "Brand", "name": "WATAD"}, "category": "Dining Rooms", "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "0", "availability": "https://schema.org/InStock", "url": "https://watadlux.com/en/p/wd-005.html", "seller": {"@type": "Organization", "name": "WATAD"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "USD", "valueAddedTaxIncluded": false}}}</script>
 <style>
@@ -45,7 +45,11 @@ document.addEventListener('DOMContentLoaded',function(){
 .pdet h2{font-size:20px;margin:28px 0 12px}
 .pdet p.intro{line-height:1.7;font-size:16px;color:#333;white-space:pre-wrap}
 .pdet .feats{padding-left:20px;line-height:1.9}
-.pdet .cta-wa{display:inline-block;background:#25D366;color:#fff;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;margin-top:24px}
+.pdet .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pdet .cta-add{flex:1;min-width:180px;background:linear-gradient(135deg,#d4a855,#b8945a);color:#1a1510;padding:14px 28px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(184,148,90,.3);transition:transform .15s,box-shadow .15s}
+.pdet .cta-add:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(184,148,90,.42)}
+.pdet .cta-add.added{background:#2e7d32;color:#fff}
+.pdet .cta-wa{flex:1;min-width:180px;display:inline-flex;align-items:center;justify-content:center;background:#25D366;color:#fff;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;transition:background .15s}
 .pdet .cta-wa:hover{background:#1ebe57}
 .pdet .spec-tbl{width:100%;border-collapse:collapse;margin:12px 0;background:#faf7f0;border-radius:8px;overflow:hidden}
 .pdet .spec-tbl th,.pdet .spec-tbl td{text-align:start;padding:12px 16px;border-bottom:1px solid #eee}
@@ -88,16 +92,24 @@ document.addEventListener('DOMContentLoaded',function(){
 <h2>Specifications</h2>
 <table class="spec-tbl"><thead><tr><th>Piece</th><th>Dimensions (W × D × H)</th></tr></thead><tbody><tr><td>Sideboard</td><td dir="ltr">180 × 41.5 × 90 cm</td></tr><tr><td>TV Unit</td><td dir="ltr">180 × 41.5 × 60 cm</td></tr><tr><td>Dining Table</td><td dir="ltr">150+35 × 80+80 × 77 cm</td></tr></tbody></table>
 <ul class="feats"><li>Category: Dining Rooms</li><li>Color / Finish: Kumbeji</li><li>Turkish Name: MENEKŞE Yemek Odası</li><li>Made in Turkey — Istanbul</li></ul>
+<div class="cta-row">
+<button class="cta-add" type="button" data-addopts="WD-005">Add to Order +</button>
 <a class="cta-wa" href="https://wa.me/905314532317?text=Hi%20Watad%2C%20I%27d%20like%20to%20ask%20about%20this%20piece%20WD-005%20%E2%80%94%20MENEKSE%20Dining%20Room">Inquire via WhatsApp</a>
+</div>
 </section>
 </main>
 <footer class="foot"><div class="wrap fgrid">
 <div><a class="logo" href="../index.html"><img src="../img/brand/watad-logo.webp" alt="WATAD — وتد" class="logo-img"></a><p>Luxury furniture from Istanbul — metal and wood.</p></div>
-<div><h3>Metal Furniture</h3><div class="flinks"><a href="../collections.html">Metal Furniture</a><a href="../wood.html">Wood Furniture</a></div></div><div><h3>Wood Furniture</h3><div class="flinks"><a href="../../wood.html#WB">Bedrooms</a><a href="../../wood.html#WD">Dining Rooms</a><a href="../../wood.html#WLB">Luxury Bedrooms</a><a href="../../wood.html#WLD">Luxury Dining Rooms</a></div></div>
+<div><h3>Our Collections</h3><div class="flinks"><a href="../collections.html">Metal Furniture</a><a href="../wood.html">Wood Furniture</a></div></div>
 <div><h3>Our Policies</h3><div class="flinks one"><a href="../policy.html">Cancellation & Return Policy</a></div></div>
 <div><h3>Contact</h3><p dir="ltr" class="ph"><a href="https://wa.me/905314532317?text=Hi%20Watad%2C%20I%27d%20like%20to%20ask%20about%20this%20piece">+90 531 453 23 17</a></p><p>Istanbul, Turkey</p></div>
 </div><div class="wrap small">© 2026 WATAD · All rights reserved</div></footer>
+<dialog id="pd" class="pd"></dialog>
+<button id="cartbtn" class="cartbtn" type="button" aria-label="سلة المشتريات"><svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg><span class="ct"></span><b id="cartn">0</b></button>
+<dialog id="cart" class="cart"></dialog>
 <script>
+window.UI={"photo_n": "Photo", "close": "Close", "wa_hi": "Hi Watad, I'd like to inquire about this item", "none": "No results.", "add": "Add to Order", "added": "Added", "my_order": "My Order", "empty_cart": "Your cart is empty.", "qty": "Qty", "remove": "Remove", "o_note": "Note (optional)", "o_name": "Name", "o_city": "City and Country", "o_send": "Send Order via WhatsApp", "o_clear": "Clear Cart", "o_head": "New Order from Watad Site", "ask": "Ask about this product", "o_need_info": "Please enter your name and country before sending", "o_dup": "This order was sent moments ago.", "o_clear_confirm": "Clear the entire cart?", "o_sending": "Sending...", "o_send_fail": "Failed to send order.", "wa": "905314532317", "pol_agree": "By sending, I agree to the", "pol_t": "Cancellation & Return Policy", "pol_href": "../policy.html"};
+window.P=[{"code": "WD-005", "cat": "Dining Rooms", "name": "MENEKSE Dining Room", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/wood/WD-005_MENEKSE/WD-005_MENEKSE_p23.jpg", "../img/wood/WD-005_MENEKSE/WD-005_MENEKSE_p24.jpg"], "specs": [], "desc": {"intro": "MENEKSE Dining Room — from the 2026 catalog, a refined Turkish design. Part of the WATAD luxury wood dining rooms collection. Crafted in Istanbul's finest workshops to the highest quality standards.", "feats": ["Category: Dining Rooms", "Color / Finish: Kumbeji", "Turkish Name: MENEKŞE Yemek Odası", "Made in Turkey — Istanbul"]}, "variants": null}];
 document.addEventListener('DOMContentLoaded',function(){
   // Burger menu
   var burger=document.querySelector('.burger');
@@ -108,7 +120,7 @@ document.addEventListener('DOMContentLoaded',function(){
       burger.setAttribute('aria-expanded',isOpen);
     });
   }
-  // Dropdown triggers (hover + click for mobile)
+  // Dropdown triggers
   document.querySelectorAll('.nav-ddwrap').forEach(function(wrap){
     var trigger=wrap.querySelector('.dropdown-trigger');
     if(!trigger) return;
@@ -119,7 +131,16 @@ document.addEventListener('DOMContentLoaded',function(){
       }
     });
   });
+  // Add-to-order button feedback
+  document.querySelector('.cta-add')?.addEventListener('click',function(){
+    var btn=this;
+    var original=btn.textContent;
+    btn.textContent=(window.UI&&window.UI.added?window.UI.added:'Added')+' ✓';
+    btn.classList.add('added');
+    setTimeout(function(){btn.textContent=original;btn.classList.remove('added');},1400);
+  });
 });
 </script>
+<script src="../assets/app.js?v=20261211w3" defer></script>
 </body>
 </html>

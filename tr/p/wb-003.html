@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261211w3">
+<link rel="stylesheet" href="../assets/style.css?v=20261211w">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": "https://watadlux.com/tr/"}, {"@type": "ListItem", "position": 2, "name": "Ahşap Mobilya", "item": "https://watadlux.com/tr/wood.html"}, {"@type": "ListItem", "position": 3, "name": "Yatak Odaları", "item": "https://watadlux.com/tr/wood.html#WB"}, {"@type": "ListItem", "position": 4, "name": "PAPATYA Yatak Odası", "item": "https://watadlux.com/tr/p/wb-003.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "PAPATYA Yatak Odası", "sku": "WB-003", "image": ["https://watadlux.com/img/wood/WB-003_PAPATYA/WB-003_PAPATYA_p12.jpg", "https://watadlux.com/img/wood/WB-003_PAPATYA/WB-003_PAPATYA_p13.jpg"], "description": "PAPATYA Yatak Odası — 2026 kataloğundan, şık Türk tasarımı. WATAD lüks ahşap Yatak Odaları koleksiyonundan. İstanbul'un seçkin atölyelerinde en yüksek kalite standartlarında üretildi.", "brand": {"@type": "Brand", "name": "WATAD"}, "category": "Yatak Odaları", "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "0", "availability": "https://schema.org/InStock", "url": "https://watadlux.com/tr/p/wb-003.html", "seller": {"@type": "Organization", "name": "WATAD"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "USD", "valueAddedTaxIncluded": false}}}</script>
 <style>
@@ -45,7 +45,11 @@ document.addEventListener('DOMContentLoaded',function(){
 .pdet h2{font-size:20px;margin:28px 0 12px}
 .pdet p.intro{line-height:1.7;font-size:16px;color:#333;white-space:pre-wrap}
 .pdet .feats{padding-left:20px;line-height:1.9}
-.pdet .cta-wa{display:inline-block;background:#25D366;color:#fff;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;margin-top:24px}
+.pdet .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pdet .cta-add{flex:1;min-width:180px;background:linear-gradient(135deg,#d4a855,#b8945a);color:#1a1510;padding:14px 28px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(184,148,90,.3);transition:transform .15s,box-shadow .15s}
+.pdet .cta-add:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(184,148,90,.42)}
+.pdet .cta-add.added{background:#2e7d32;color:#fff}
+.pdet .cta-wa{flex:1;min-width:180px;display:inline-flex;align-items:center;justify-content:center;background:#25D366;color:#fff;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;transition:background .15s}
 .pdet .cta-wa:hover{background:#1ebe57}
 .pdet .spec-tbl{width:100%;border-collapse:collapse;margin:12px 0;background:#faf7f0;border-radius:8px;overflow:hidden}
 .pdet .spec-tbl th,.pdet .spec-tbl td{text-align:start;padding:12px 16px;border-bottom:1px solid #eee}
@@ -88,16 +92,24 @@ document.addEventListener('DOMContentLoaded',function(){
 <h2>Özellikler</h2>
 <table class="spec-tbl"><thead><tr><th>Parça</th><th>Boyutlar (G × D × Y)</th></tr></thead><tbody><tr><td>6 Kapılı Dolap</td><td dir="ltr">240 × 56.5 × 217 cm</td></tr><tr><td>Şifonyer</td><td dir="ltr">120 × 42 × 82+80 cm</td></tr><tr><td>Komodin</td><td dir="ltr">58 × 42 × 53 cm</td></tr><tr><td>Başlık</td><td dir="ltr">170 × 130 cm</td></tr></tbody></table>
 <ul class="feats"><li>Kategori: Yatak Odaları</li><li>Renk / Kaplama: Aytaşı</li><li>Türkçe İsim: PAPATYA Yatak Odası</li><li>Türkiye'de üretildi — İstanbul</li></ul>
+<div class="cta-row">
+<button class="cta-add" type="button" data-addopts="WB-003">Siparişe Ekle +</button>
 <a class="cta-wa" href="https://wa.me/905314532317?text=Merhaba%20Watad%2C%20%C3%BCr%C3%BCn%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum%20WB-003%20%E2%80%94%20PAPATYA%20Yatak%20Odas%C4%B1">WhatsApp'tan Sor</a>
+</div>
 </section>
 </main>
 <footer class="foot"><div class="wrap fgrid">
 <div><a class="logo" href="../index.html"><img src="../img/brand/watad-logo.webp" alt="WATAD — وتد" class="logo-img"></a><p>İstanbul'dan lüks mobilya — metal ve ahşap.</p></div>
-<div><h3>Metal Mobilya</h3><div class="flinks"><a href="../collections.html">Metal Mobilya</a><a href="../wood.html">Ahşap Mobilya</a></div></div><div><h3>Ahşap Mobilya</h3><div class="flinks"><a href="../../wood.html#WB">Yatak Odaları</a><a href="../../wood.html#WD">Yemek Odaları</a><a href="../../wood.html#WLB">Lüks Yatak Odaları</a><a href="../../wood.html#WLD">Lüks Yemek Odaları</a></div></div>
+<div><h3>Koleksiyonlarımız</h3><div class="flinks"><a href="../collections.html">Metal Mobilya</a><a href="../wood.html">Ahşap Mobilya</a></div></div>
 <div><h3>Politikalarımız</h3><div class="flinks one"><a href="../policy.html">İptal ve İade Politikası</a></div></div>
 <div><h3>İletişim</h3><p dir="ltr" class="ph"><a href="https://wa.me/905314532317?text=Merhaba%20Watad%2C%20%C3%BCr%C3%BCn%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum">+90 531 453 23 17</a></p><p>İstanbul, Türkiye</p></div>
 </div><div class="wrap small">© 2026 WATAD · Tüm hakları saklıdır</div></footer>
+<dialog id="pd" class="pd"></dialog>
+<button id="cartbtn" class="cartbtn" type="button" aria-label="سلة المشتريات"><svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg><span class="ct"></span><b id="cartn">0</b></button>
+<dialog id="cart" class="cart"></dialog>
 <script>
+window.UI={"photo_n": "Fotoğraf", "close": "Kapat", "wa_hi": "Merhaba Watad, bu ürün hakkında bilgi almak istiyorum", "none": "Arama sonucu bulunamadı.", "add": "Siparişe Ekle", "added": "Eklendi", "my_order": "Siparişim", "empty_cart": "Sepetinizde henüz ürün yok.", "qty": "Miktar", "remove": "Kaldır", "o_note": "Not (isteğe bağlı)", "o_name": "Ad Soyad", "o_city": "Şehir ve Ülke", "o_send": "WhatsApp ile Sipariş Gönder", "o_clear": "Sepeti Temizle", "o_head": "Watad Sitesinden Yeni Sipariş", "ask": "Ürün Hakkında Soru Sor", "o_need_info": "Göndermeden önce ad ve ülke bilgisini doldurun", "o_dup": "Bu sipariş az önce gönderildi.", "o_clear_confirm": "Sepeti tamamen temizlemek istiyor musunuz?", "o_sending": "Gönderiliyor...", "o_send_fail": "Sipariş gönderilemedi.", "wa": "905314532317", "pol_agree": "Sipariş göndererek kabul ediyorum", "pol_t": "İptal ve İade Politikası", "pol_href": "../policy.html"};
+window.P=[{"code": "WB-003", "cat": "Yatak Odaları", "name": "PAPATYA Yatak Odası", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/wood/WB-003_PAPATYA/WB-003_PAPATYA_p12.jpg", "../img/wood/WB-003_PAPATYA/WB-003_PAPATYA_p13.jpg"], "specs": [], "desc": {"intro": "PAPATYA Yatak Odası — 2026 kataloğundan, şık Türk tasarımı. WATAD lüks ahşap Yatak Odaları koleksiyonundan. İstanbul'un seçkin atölyelerinde en yüksek kalite standartlarında üretildi.", "feats": ["Kategori: Yatak Odaları", "Renk / Kaplama: Aytaşı", "Türkçe İsim: PAPATYA Yatak Odası", "Türkiye'de üretildi — İstanbul"]}, "variants": null}];
 document.addEventListener('DOMContentLoaded',function(){
   // Burger menu
   var burger=document.querySelector('.burger');
@@ -108,7 +120,7 @@ document.addEventListener('DOMContentLoaded',function(){
       burger.setAttribute('aria-expanded',isOpen);
     });
   }
-  // Dropdown triggers (hover + click for mobile)
+  // Dropdown triggers
   document.querySelectorAll('.nav-ddwrap').forEach(function(wrap){
     var trigger=wrap.querySelector('.dropdown-trigger');
     if(!trigger) return;
@@ -119,7 +131,16 @@ document.addEventListener('DOMContentLoaded',function(){
       }
     });
   });
+  // Add-to-order button feedback
+  document.querySelector('.cta-add')?.addEventListener('click',function(){
+    var btn=this;
+    var original=btn.textContent;
+    btn.textContent=(window.UI&&window.UI.added?window.UI.added:'Added')+' ✓';
+    btn.classList.add('added');
+    setTimeout(function(){btn.textContent=original;btn.classList.remove('added');},1400);
+  });
 });
 </script>
+<script src="../assets/app.js?v=20261211w3" defer></script>
 </body>
 </html>

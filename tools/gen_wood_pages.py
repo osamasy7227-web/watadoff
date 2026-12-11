@@ -215,7 +215,11 @@ document.addEventListener('DOMContentLoaded',function(){{
 .pdet h2{{font-size:20px;margin:28px 0 12px}}
 .pdet p.intro{{line-height:1.7;font-size:16px;color:#333;white-space:pre-wrap}}
 .pdet .feats{{padding-{'right' if lang=='ar' else 'left'}:20px;line-height:1.9}}
-.pdet .cta-wa{{display:inline-block;background:#25D366;color:#fff;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;margin-top:24px}}
+.pdet .cta-row{{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}}
+.pdet .cta-add{{flex:1;min-width:180px;background:linear-gradient(135deg,#d4a855,#b8945a);color:#1a1510;padding:14px 28px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(184,148,90,.3);transition:transform .15s,box-shadow .15s}}
+.pdet .cta-add:hover{{transform:translateY(-1px);box-shadow:0 8px 20px rgba(184,148,90,.42)}}
+.pdet .cta-add.added{{background:#2e7d32;color:#fff}}
+.pdet .cta-wa{{flex:1;min-width:180px;display:inline-flex;align-items:center;justify-content:center;background:#25D366;color:#fff;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;transition:background .15s}}
 .pdet .cta-wa:hover{{background:#1ebe57}}
 .pdet .spec-tbl{{width:100%;border-collapse:collapse;margin:12px 0;background:#faf7f0;border-radius:8px;overflow:hidden}}
 .pdet .spec-tbl th,.pdet .spec-tbl td{{text-align:start;padding:12px 16px;border-bottom:1px solid #eee}}
@@ -232,6 +236,41 @@ document.addEventListener('DOMContentLoaded',function(){{
     # Use header_block but for product pages, it expects path_prefix one level up
     header = header_block(lang, "wood", path_prefix="../")
 
+    # Localized add-to-order button label
+    if lang == "ar":
+        add_label = "أضف للطلب +"
+    elif lang == "tr":
+        add_label = "Siparişe Ekle +"
+    else:
+        add_label = "Add to Order +"
+
+    # UI strings for cart system
+    if lang == "ar":
+        ui_js = '{"photo_n": "صورة", "close": "إغلاق", "wa_hi": "مرحباً وتد، بدي استفسر عن القطعة", "none": "ما في نتائج لهالبحث.", "add": "أضف للطلب", "added": "انضافت", "my_order": "طلبي", "empty_cart": "ما في قطع بطلبك لسا. كبس «أضف للطلب» على أي قطعة.", "qty": "الكمية", "remove": "حذف", "o_note": "ملاحظة (اختياري)", "o_name": "الاسم", "o_city": "المدينة والبلد", "o_send": "إرسال الطلب عبر واتساب", "o_clear": "تفريغ الطلب", "o_head": "طلب جديد من موقع وتد", "ask": "اسأل عن القطعة", "o_need_info": "يرجى كتابة الاسم والبلد قبل الإرسال", "o_dup": "هذا الطلب تم إرساله قبل قليل. عدّل شي قبل الإرسال مرة ثانية.", "o_clear_confirm": "تفريغ السلة بالكامل؟", "o_sending": "جاري الإرسال...", "o_send_fail": "تعذّر إرسال الطلب. حاول مرة أخرى.", "wa": "905314532317", "pol_agree": "بإرسال الطلب أوافق على", "pol_t": "سياسة الإلغاء والاسترجاع", "pol_href": "../policy.html"}'
+    elif lang == "tr":
+        ui_js = '{"photo_n": "Fotoğraf", "close": "Kapat", "wa_hi": "Merhaba Watad, bu ürün hakkında bilgi almak istiyorum", "none": "Arama sonucu bulunamadı.", "add": "Siparişe Ekle", "added": "Eklendi", "my_order": "Siparişim", "empty_cart": "Sepetinizde henüz ürün yok.", "qty": "Miktar", "remove": "Kaldır", "o_note": "Not (isteğe bağlı)", "o_name": "Ad Soyad", "o_city": "Şehir ve Ülke", "o_send": "WhatsApp ile Sipariş Gönder", "o_clear": "Sepeti Temizle", "o_head": "Watad Sitesinden Yeni Sipariş", "ask": "Ürün Hakkında Soru Sor", "o_need_info": "Göndermeden önce ad ve ülke bilgisini doldurun", "o_dup": "Bu sipariş az önce gönderildi.", "o_clear_confirm": "Sepeti tamamen temizlemek istiyor musunuz?", "o_sending": "Gönderiliyor...", "o_send_fail": "Sipariş gönderilemedi.", "wa": "905314532317", "pol_agree": "Sipariş göndererek kabul ediyorum", "pol_t": "İptal ve İade Politikası", "pol_href": "../policy.html"}'
+    else:
+        ui_js = '{"photo_n": "Photo", "close": "Close", "wa_hi": "Hi Watad, I\'d like to inquire about this item", "none": "No results.", "add": "Add to Order", "added": "Added", "my_order": "My Order", "empty_cart": "Your cart is empty.", "qty": "Qty", "remove": "Remove", "o_note": "Note (optional)", "o_name": "Name", "o_city": "City and Country", "o_send": "Send Order via WhatsApp", "o_clear": "Clear Cart", "o_head": "New Order from Watad Site", "ask": "Ask about this product", "o_need_info": "Please enter your name and country before sending", "o_dup": "This order was sent moments ago.", "o_clear_confirm": "Clear the entire cart?", "o_sending": "Sending...", "o_send_fail": "Failed to send order.", "wa": "905314532317", "pol_agree": "By sending, I agree to the", "pol_t": "Cancellation & Return Policy", "pol_href": "../policy.html"}'
+
+    # Product data for cart (minimal)
+    import json
+    p_data = [{
+        "code": code,
+        "cat": back_cat,
+        "name": name,
+        "set": "",
+        "frame": False,
+        "tops": [],
+        "fabric": False,
+        "surfaces": [],
+        "img_descs": [],
+        "imgs": imgs,
+        "specs": [],
+        "desc": {"intro": intro, "feats": feats_list},
+        "variants": None,
+    }]
+    p_json = json.dumps(p_data, ensure_ascii=False)
+
     body = f'''<main>
 <section class="pdet">
 <a class="back" href="{back_href}">{back_label}</a>
@@ -243,11 +282,19 @@ document.addEventListener('DOMContentLoaded',function(){{
 <h2>{ui["spec_table"]}</h2>
 {specs_html}
 <ul class="feats">{feats_html}</ul>
+<div class="cta-row">
+<button class="cta-add" type="button" data-addopts="{code}">{add_label}</button>
 <a class="cta-wa" href="{wa_href}">{ui["whatsapp_inquire"]}</a>
+</div>
 </section>
 </main>
 {footer_block(lang, path_prefix="../")}
+<dialog id="pd" class="pd"></dialog>
+<button id="cartbtn" class="cartbtn" type="button" aria-label="سلة المشتريات"><svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg><span class="ct"></span><b id="cartn">0</b></button>
+<dialog id="cart" class="cart"></dialog>
 <script>
+window.UI={ui_js};
+window.P={p_json};
 document.addEventListener('DOMContentLoaded',function(){{
   // Burger menu
   var burger=document.querySelector('.burger');
@@ -258,7 +305,7 @@ document.addEventListener('DOMContentLoaded',function(){{
       burger.setAttribute('aria-expanded',isOpen);
     }});
   }}
-  // Dropdown triggers (hover + click for mobile)
+  // Dropdown triggers
   document.querySelectorAll('.nav-ddwrap').forEach(function(wrap){{
     var trigger=wrap.querySelector('.dropdown-trigger');
     if(!trigger) return;
@@ -269,8 +316,17 @@ document.addEventListener('DOMContentLoaded',function(){{
       }}
     }});
   }});
+  // Add-to-order button feedback
+  document.querySelector('.cta-add')?.addEventListener('click',function(){{
+    var btn=this;
+    var original=btn.textContent;
+    btn.textContent=(window.UI&&window.UI.added?window.UI.added:'Added')+' ✓';
+    btn.classList.add('added');
+    setTimeout(function(){{btn.textContent=original;btn.classList.remove('added');}},1400);
+  }});
 }});
 </script>
+<script src="../assets/app.js?v=20261211w3" defer></script>
 </body>
 </html>'''
 

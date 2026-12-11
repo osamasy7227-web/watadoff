@@ -216,8 +216,9 @@ const nmOf = i => (P.find(x => x.code === i.code) || i).name;
 const count = () => cart.reduce((n, i) => n + i.qty, 0);
 function badge() {
   if (!cbtn) return;
-  const n = count(); cbtn.hidden = n === 0;
-  cbtn.querySelector('.ct').textContent = UI.my_order; document.getElementById('cartn').textContent = n;
+  const n = count();
+  cbtn.dataset.empty = n === 0 ? 'true' : 'false';
+  document.getElementById('cartn').textContent = n;
 }
 
 // ---- Card "+" button: add product directly to cart (first photo) ----

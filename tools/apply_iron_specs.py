@@ -219,11 +219,24 @@ def update_page(path: Path, code: str, rows, lang: str):
         '', html
     )
 
-    # 4. If product has dims from the Excel, insert the NEW spec table BEFORE <ul class="feats">
+    # 4. If product has dims from the Excel, insert the NEW spec table AFTER </ul> (feats)
+    #    with its own section header "المقاسات" so it's visually distinct.
     if rows:
         spec = build_spec_html(code, rows, lang)
-        if '<ul class="feats">' in html:
-            html = html.replace('<ul class="feats">', spec + '<ul class="feats">', 1)
+        if lang == 'ar':
+            header = '<h2>المقاسات</h2>'
+        elif lang == 'tr':
+            header = '<h2>Ölçüler</h2>'
+        else:
+            header = '<h2>Dimensions</h2>'
+        block = header + spec
+        # Insert after the closing </ul> of feats (first occurrence of </ul> following <ul class="feats">)
+        # Use regex to be safe: match <ul class="feats">...</ul> and append block after.
+        html = re.sub(
+            r'(<ul class="feats">.*?</ul>)',
+            r'\1\n' + block,
+            html, count=1, flags=re.DOTALL
+        )
 
     if html != original:
         path.write_text(html, encoding='utf-8')

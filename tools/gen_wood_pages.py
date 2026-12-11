@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from wood_data import PRODUCTS, CATS, UI, WHATSAPP
+from wood_specs import get_specs
 from gen_wood import header_block, footer_block, wa_url
 
 ROOT = Path(__file__).parent.parent
@@ -105,6 +106,20 @@ def product_page(p, lang):
     # Feats HTML
     feats_html = "".join(f'<li>{f}</li>' for f in feats_list)
 
+    # Specs table (dimensions)
+    specs = get_specs(code, lang)
+    if specs:
+        if lang == "ar":
+            specs_header = "<tr><th>القطعة</th><th>الأبعاد (العرض × العمق × الارتفاع)</th></tr>"
+        elif lang == "tr":
+            specs_header = "<tr><th>Parça</th><th>Boyutlar (G × D × Y)</th></tr>"
+        else:
+            specs_header = "<tr><th>Piece</th><th>Dimensions (W × D × H)</th></tr>"
+        specs_rows = "".join(f'<tr><td>{p}</td><td dir="ltr">{d}</td></tr>' for p, d in specs)
+        specs_html = f'<table class="spec-tbl"><thead>{specs_header}</thead><tbody>{specs_rows}</tbody></table>'
+    else:
+        specs_html = ""
+
     # JSON-LD
     import json
     breadcrumb_items = []
@@ -202,6 +217,14 @@ document.addEventListener('DOMContentLoaded',function(){{
 .pdet .feats{{padding-{'right' if lang=='ar' else 'left'}:20px;line-height:1.9}}
 .pdet .cta-wa{{display:inline-block;background:#25D366;color:#fff;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;margin-top:24px}}
 .pdet .cta-wa:hover{{background:#1ebe57}}
+.pdet .spec-tbl{{width:100%;border-collapse:collapse;margin:12px 0;background:#faf7f0;border-radius:8px;overflow:hidden}}
+.pdet .spec-tbl th,.pdet .spec-tbl td{{text-align:start;padding:12px 16px;border-bottom:1px solid #eee}}
+.pdet .spec-tbl thead th{{background:#b8945a;color:#fff;font-weight:600;letter-spacing:.3px}}
+.pdet .spec-tbl tbody td:first-child{{font-weight:600;color:#1a1510;width:40%}}
+.pdet .spec-tbl tbody td:last-child{{font-family:monospace;font-size:14px;color:#3d3a34}}
+.pdet .spec-tbl tbody tr:last-child td{{border-bottom:none}}
+.pdet .spec-tbl tbody tr:hover{{background:rgba(184,148,90,.05)}}
+.pdet .spec-note{{font-size:12px;color:#7a7268;margin-top:8px;font-style:italic}}
 </style>
 </head>'''
 
@@ -218,6 +241,7 @@ document.addEventListener('DOMContentLoaded',function(){{
 <h2>{ui["description"]}</h2>
 <p class="intro">{intro}</p>
 <h2>{ui["spec_table"]}</h2>
+{specs_html}
 <ul class="feats">{feats_html}</ul>
 <a class="cta-wa" href="{wa_href}">{ui["whatsapp_inquire"]}</a>
 </section>

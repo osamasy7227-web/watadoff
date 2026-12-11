@@ -36,8 +36,8 @@ if (bg && nav) bg.addEventListener('click', () => { const o = nav.classList.togg
 
 // Mega dropdown: hover to open on desktop, click on mobile. Horizontal cat grid.
 // Click on plain cat = navigate. Click on cat with sub-sections = switch to sub-view.
-const ddwrap = document.getElementById('ddwrap');
-if (ddwrap) {
+// Works on ALL .nav-ddwrap elements (metal AND wood dropdowns).
+document.querySelectorAll('.nav-ddwrap').forEach(ddwrap => {
   const trigger = ddwrap.querySelector('.dropdown-trigger');
   const inner = ddwrap.querySelector('.nav-dd-inner');
   const subBtns = ddwrap.querySelectorAll('[data-ddsub]');
@@ -60,8 +60,8 @@ if (ddwrap) {
     hoverTimer = setTimeout(closeDd, 180);
   });
 
-  // Mobile: tap the "Collections" trigger toggles the inline panel
-  trigger.addEventListener('click', e => {
+  // Mobile: tap the trigger toggles the inline panel
+  if (trigger) trigger.addEventListener('click', e => {
     if (!isMobile()) return;  // on desktop let the link navigate
     e.preventDefault();
     ddwrap.classList.toggle('open');
@@ -89,7 +89,7 @@ if (ddwrap) {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && ddwrap.classList.contains('open')) closeDd();
   });
-}
+});
 
 // close mobile burger menu on outside click
 document.addEventListener('click', e => {

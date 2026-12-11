@@ -1,0 +1,273 @@
+# -*- coding: utf-8 -*-
+"""Generate individual product pages for wood products in AR/TR/EN."""
+import os, sys, urllib.parse
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from wood_data import PRODUCTS, CATS, UI, WHATSAPP
+from gen_wood import header_block, footer_block, wa_url
+
+ROOT = Path(__file__).parent.parent
+
+
+def product_page(p, lang):
+    """Generate a single product page."""
+    ui = UI[lang]
+    code = p["code"]
+    code_lower = code.lower()
+    name = p[f"name_{lang}"]
+    finish = p[f"finish_{lang}"]
+    cat = p["cat"]
+    cat_name = CATS[cat][lang]
+
+    # Paths
+    # Product pages live in /p/ (ar) or /tr/p/ or /en/p/
+    img_base = "../img"  # Product pages are always one level deep
+
+    # Image list
+    imgs = [f"{img_base}/wood/{p['folder']}/{p['folder']}_{pg}.jpg" for pg in p["pages"]]
+    img_urls_abs = [f"https://watadlux.com/img/wood/{p['folder']}/{p['folder']}_{pg}.jpg" for pg in p["pages"]]
+
+    # Canonical
+    if lang == "ar":
+        canonical = f"https://watadlux.com/p/{code_lower}.html"
+    else:
+        canonical = f"https://watadlux.com/{lang}/p/{code_lower}.html"
+
+    # Alternates
+    alt_ar = f"https://watadlux.com/p/{code_lower}.html"
+    alt_tr = f"https://watadlux.com/tr/p/{code_lower}.html"
+    alt_en = f"https://watadlux.com/en/p/{code_lower}.html"
+
+    # Localized descriptions
+    if lang == "ar":
+        back_cat = {"WB": "غرف نوم", "WD": "غرف طعام", "WLB": "غرف نوم فاخرة", "WLD": "غرف طعام فاخرة"}[cat]
+        back_href = f"../wood.html#{cat}"
+        intro = f'{name} — من كتالوج 2026، تصميم تركي راقٍ. من مجموعة {back_cat} الخشبية الفاخرة من WATAD. مصنوعة في أعرق معامل إسطنبول بأعلى معايير الجودة.'
+        if "فاخرة" in name:
+            intro += f' تشطيبات لك بانيل ممتازة، تفاصيل راقية، ومقاسات مناسبة للغرف الفسيحة.'
+        feats_list = [
+            f"الفئة: {back_cat}",
+            f"اللون / الطلاء: {finish}",
+            f"الاسم التركي: {p['name_tr']}",
+            ui["designed_in"],
+        ]
+        desc_long = f"{intro}"
+        back_label = f"← رجوع إلى {back_cat}"
+        hero_alt_template = f'{name} {code} – WATAD'
+        title = f"{name} ({code}) | WATAD"
+        meta_desc = f"{name} — طقم خشبي تركي فاخر من مجموعة WATAD 2026. تصميم {p['name_tr']} بتشطيب {finish}. مصنوع في إسطنبول."
+    elif lang == "tr":
+        back_cat = {"WB": "Yatak Odaları", "WD": "Yemek Odaları", "WLB": "Lüks Yatak Odaları", "WLD": "Lüks Yemek Odaları"}[cat]
+        back_href = f"../wood.html#{cat}"
+        intro = f'{name} — 2026 kataloğundan, şık Türk tasarımı. WATAD lüks ahşap {back_cat} koleksiyonundan. İstanbul\'un seçkin atölyelerinde en yüksek kalite standartlarında üretildi.'
+        if "Lüks" in name:
+            intro += f' Üstün lak panel kaplamalar, zarif detaylar ve geniş odalar için uygun ölçüler.'
+        feats_list = [
+            f"Kategori: {back_cat}",
+            f"Renk / Kaplama: {finish}",
+            f"Türkçe İsim: {p['name_tr']}",
+            ui["designed_in"],
+        ]
+        back_label = f"← {back_cat}'ye Dön"
+        hero_alt_template = f'{name} {code} – WATAD'
+        title = f"{name} ({code}) | WATAD"
+        meta_desc = f"{name} — WATAD 2026 koleksiyonundan lüks Türk ahşap takım. {p['name_tr']} tasarımı, {finish} kaplama. İstanbul üretimi."
+    else:
+        back_cat = {"WB": "Bedrooms", "WD": "Dining Rooms", "WLB": "Luxury Bedrooms", "WLD": "Luxury Dining Rooms"}[cat]
+        back_href = f"../wood.html#{cat}"
+        intro = f'{name} — from the 2026 catalog, a refined Turkish design. Part of the WATAD luxury wood {back_cat.lower()} collection. Crafted in Istanbul\'s finest workshops to the highest quality standards.'
+        if "Luxury" in name:
+            intro += f' Premium lacquer panel finishes, refined detailing, and sizes suited to spacious rooms.'
+        feats_list = [
+            f"Category: {back_cat}",
+            f"Color / Finish: {finish}",
+            f"Turkish Name: {p['name_tr']}",
+            ui["designed_in"],
+        ]
+        back_label = f"← Back to {back_cat}"
+        hero_alt_template = f'{name} {code} – WATAD'
+        title = f"{name} ({code}) | WATAD"
+        meta_desc = f"{name} — luxury Turkish wood set from WATAD 2026 collection. {p['name_tr']} design in {finish} finish. Made in Istanbul."
+
+    # WhatsApp link
+    wa_text = f'{ui["wa_hi"]} {code} — {name}'
+    wa_href = wa_url(wa_text)
+    wa_hi_href = wa_url(ui["wa_hi"])
+
+    # Gallery HTML
+    gallery = []
+    for i, img in enumerate(imgs, 1):
+        alt = f'{name} {code} - {i}'
+        gallery.append(f'<figure class="pgal-item"><img src="{img}" alt="{alt}" loading="lazy" width="1600" height="900"></figure>')
+    gallery_html = "".join(gallery)
+
+    # Feats HTML
+    feats_html = "".join(f'<li>{f}</li>' for f in feats_list)
+
+    # JSON-LD
+    import json
+    breadcrumb_items = []
+    if lang == "ar":
+        breadcrumb_items = [
+            {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://watadlux.com/"},
+            {"@type": "ListItem", "position": 2, "name": "موبيليا الأخشاب", "item": "https://watadlux.com/wood.html"},
+            {"@type": "ListItem", "position": 3, "name": back_cat, "item": f"https://watadlux.com/wood.html#{cat}"},
+            {"@type": "ListItem", "position": 4, "name": name, "item": canonical},
+        ]
+    elif lang == "tr":
+        breadcrumb_items = [
+            {"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": "https://watadlux.com/tr/"},
+            {"@type": "ListItem", "position": 2, "name": "Ahşap Mobilya", "item": "https://watadlux.com/tr/wood.html"},
+            {"@type": "ListItem", "position": 3, "name": back_cat, "item": f"https://watadlux.com/tr/wood.html#{cat}"},
+            {"@type": "ListItem", "position": 4, "name": name, "item": canonical},
+        ]
+    else:
+        breadcrumb_items = [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://watadlux.com/en/"},
+            {"@type": "ListItem", "position": 2, "name": "Wood Furniture", "item": "https://watadlux.com/en/wood.html"},
+            {"@type": "ListItem", "position": 3, "name": back_cat, "item": f"https://watadlux.com/en/wood.html#{cat}"},
+            {"@type": "ListItem", "position": 4, "name": name, "item": canonical},
+        ]
+
+    breadcrumb_json = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": breadcrumb_items}, ensure_ascii=False)
+
+    product_json = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": name,
+        "sku": code,
+        "image": img_urls_abs,
+        "description": intro,
+        "brand": {"@type": "Brand", "name": "WATAD"},
+        "category": back_cat,
+        "offers": {
+            "@type": "Offer",
+            "priceCurrency": "USD",
+            "price": "0",
+            "availability": "https://schema.org/InStock",
+            "url": canonical,
+            "seller": {"@type": "Organization", "name": "WATAD"},
+            "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "USD", "valueAddedTaxIncluded": False}
+        }
+    }, ensure_ascii=False)
+
+    # Build head
+    head = f'''<!DOCTYPE html>
+<html lang="{lang}" dir="{'rtl' if lang=='ar' else 'ltr'}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><!-- meta-pixel:start --><script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1678755086978155');fbq('track','PageView');
+document.addEventListener('DOMContentLoaded',function(){{
+  document.querySelectorAll('a[href*="wa.me/"],a[href*="whatsapp.com/"]').forEach(function(a){{
+    a.addEventListener('click',function(){{try{{fbq('track','Contact');fbq('track','Lead');}}catch(e){{}}}});
+  }});
+  var m=location.pathname.match(/\\/p\\/([a-z0-9-]+)\\.html$/i);
+  if(m){{try{{fbq('track','ViewContent',{{content_ids:[m[1].toUpperCase()],content_type:'product'}});}}catch(e){{}}}}
+}});</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1678755086978155&ev=PageView&noscript=1"/></noscript><!-- meta-pixel:end -->
+<title>{title}</title>
+<meta name="description" content="{meta_desc}">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="ar" href="{alt_ar}">
+<link rel="alternate" hreflang="tr" href="{alt_tr}">
+<link rel="alternate" hreflang="en" href="{alt_en}">
+<link rel="alternate" hreflang="x-default" href="{alt_ar}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="WATAD">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{meta_desc}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{img_urls_abs[0]}">
+<meta property="og:locale" content="{lang}_{'AR' if lang=='ar' else lang.upper()}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="icon" href="../img/brand/watad-icon-256.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="../img/brand/watad-icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261211w">
+<script type="application/ld+json">{breadcrumb_json}</script>
+<script type="application/ld+json">{product_json}</script>
+<style>
+.pdet{{max-width:1200px;margin:0 auto;padding:24px 20px 64px}}
+.pdet .back{{display:inline-block;margin-bottom:16px;color:#b8945a;text-decoration:none;font-weight:500}}
+.pdet h1{{font-size:28px;margin:8px 0 6px}}
+.pdet .pcode{{opacity:.6;font-size:14px;letter-spacing:.5px;margin-bottom:24px;font-family:monospace}}
+.pdet .pgal{{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:12px;margin:16px 0}}
+.pdet .pgal-item{{margin:0;border-radius:12px;overflow:hidden;background:#f5f1e8}}
+.pdet .pgal-item img{{width:100%;height:auto;display:block}}
+.pdet h2{{font-size:20px;margin:28px 0 12px}}
+.pdet p.intro{{line-height:1.7;font-size:16px;color:#333;white-space:pre-wrap}}
+.pdet .feats{{padding-{'right' if lang=='ar' else 'left'}:20px;line-height:1.9}}
+.pdet .cta-wa{{display:inline-block;background:#25D366;color:#fff;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;margin-top:24px}}
+.pdet .cta-wa:hover{{background:#1ebe57}}
+</style>
+</head>'''
+
+    # Header (for product pages, we're in /p/ so path_prefix is "../" and this page isn't 'wood' or 'metal' specifically)
+    # Use header_block but for product pages, it expects path_prefix one level up
+    header = header_block(lang, "wood", path_prefix="../")
+
+    body = f'''<main>
+<section class="pdet">
+<a class="back" href="{back_href}">{back_label}</a>
+<h1>{name}</h1>
+<div class="pcode" dir="ltr">{code}</div>
+<div class="pgal">{gallery_html}</div>
+<h2>{ui["description"]}</h2>
+<p class="intro">{intro}</p>
+<h2>{ui["spec_table"]}</h2>
+<ul class="feats">{feats_html}</ul>
+<a class="cta-wa" href="{wa_href}">{ui["whatsapp_inquire"]}</a>
+</section>
+</main>
+{footer_block(lang, path_prefix="../")}
+<script>
+document.addEventListener('DOMContentLoaded',function(){{
+  // Burger menu
+  var burger=document.querySelector('.burger');
+  var nav=document.getElementById('nav');
+  if(burger&&nav){{
+    burger.addEventListener('click',function(){{
+      var isOpen=nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded',isOpen);
+    }});
+  }}
+  // Dropdown triggers (hover + click for mobile)
+  document.querySelectorAll('.nav-ddwrap').forEach(function(wrap){{
+    var trigger=wrap.querySelector('.dropdown-trigger');
+    if(!trigger) return;
+    trigger.addEventListener('click',function(e){{
+      if(window.innerWidth<900){{
+        e.preventDefault();
+        wrap.classList.toggle('open');
+      }}
+    }});
+  }});
+}});
+</script>
+</body>
+</html>'''
+
+    return head + "\n" + header + body
+
+
+def main():
+    count = 0
+    for p in PRODUCTS:
+        for lang in ["ar", "tr", "en"]:
+            html = product_page(p, lang)
+            if lang == "ar":
+                path = ROOT / "p" / f"{p['code'].lower()}.html"
+            else:
+                path = ROOT / lang / "p" / f"{p['code'].lower()}.html"
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(html)
+            count += 1
+    print(f"✅ {count} product pages generated ({len(PRODUCTS)} products × 3 languages)")
+
+
+if __name__ == "__main__":
+    main()

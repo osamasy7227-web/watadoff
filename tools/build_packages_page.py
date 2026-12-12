@@ -32,7 +32,7 @@ T = {
         'why_1': 'وفر حتى 17.6% من السعر الفردي',
         'why_2': 'تنسيق متكامل بين قطع مصممة لتكون معاً',
         'why_3': 'شحن موحد وتغليف احترافي',
-        'ship_note': 'التغليف شامل · الشحن حسب الدولة',
+        'ship_note': '',
         'added': 'تمت الإضافة',
     },
     'en': {
@@ -56,7 +56,7 @@ T = {
         'why_1': 'Save up to 17.6% vs separate',
         'why_2': 'Perfectly coordinated pieces',
         'why_3': 'Unified shipping & premium packaging',
-        'ship_note': 'Packaging included · Shipping per country',
+        'ship_note': '',
         'added': 'Added',
     },
     'tr': {
@@ -80,7 +80,7 @@ T = {
         'why_1': "Ayrı almaya göre %17.6'ya kadar tasarruf",
         'why_2': 'Mükemmel uyumlu parçalar',
         'why_3': 'Birleşik nakliye ve lüks paketleme',
-        'ship_note': 'Ambalaj dahil · Nakliye ülkeye göre',
+        'ship_note': '',
         'added': 'Eklendi',
     },
 }
@@ -270,10 +270,6 @@ def build_for_lang(lang):
 {cards}
     </div>
   </div>
-</section>
-
-<section class="pkg-foot-note">
-  <p>🚚 <strong>{t['ship_note']}</strong></p>
 </section>
 
 <dialog class="pkg-modal" id="pkgModal">

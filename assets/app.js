@@ -114,17 +114,17 @@ function buildPriceHtml(p) {
   const isFlex = sub.flex === true;
   const lang = document.documentElement.lang || 'ar';
   const L = {
-    ar: {from:'يبدأ من', full:'الطقم الكامل', excl:'التغليف شامل · الشحن حسب الدولة',
+    ar: {from:'يبدأ من', full:'الطقم الكامل', excl:'',
          pkg_note:'خصم 17.6% عند السلة ≥ $900',
          pkg_price:'سعر الباكيج',
          big:{WDT:'الطاولة لحالها', WCN:'الكونسول لحاله', 'WTB1-3':'طاولة الوسط لحالها'},
          small:{WCN:'المرآة لحالها', 'WTB1-3':'الـ3 جانبيات'}, chair:'الكرسي الواحد'},
-    tr: {from:'Başlangıç', full:'Komple Set', excl:'Ambalaj dahil · Nakliye ülkeye göre',
+    tr: {from:'Başlangıç', full:'Komple Set', excl:'',
          pkg_note:'Sepet ≥ $900 olduğunda %17.6 indirim',
          pkg_price:'Paket fiyatı',
          big:{WDT:'Sadece masa', WCN:'Sadece konsol', 'WTB1-3':'Sadece orta sehpa'},
          small:{WCN:'Sadece ayna', 'WTB1-3':'3 yan sehpa'}, chair:'Tek sandalye'},
-    en: {from:'From', full:'Full set', excl:'Packaging included · Shipping per country',
+    en: {from:'From', full:'Full set', excl:'',
          pkg_note:'17.6% off when cart ≥ $900',
          pkg_price:'Package price',
          big:{WDT:'Table only', WCN:'Console only', 'WTB1-3':'Center only'},
@@ -424,11 +424,13 @@ function render() {
   <p id="o-send-msg" class="o-send-msg" hidden></p>
   <button type="button" class="linkb" data-clear>${esc(UI.o_clear)}</button></div>` : `<p class="cempty">${esc(UI.empty_cart)}</p>`}`;
 }
-if (cbtn) cbtn.addEventListener('click', () => {
-  // Re-read cart from localStorage so items added by external scripts (e.g. packages page) show up
-  try { cart = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { cart = []; }
-  cart = cart.filter(i => i && i.code).map(i => { const n = { code: i.code, name: i.name, img: i.img, photo: i.photo || 0, qty: i.qty || 1, note: i.note || '' }; return n; });
-  render(); cdlg.showModal();
+if (cbtn) cbtn.addEventListener('click', (ev) => {
+  // Navigate to the standalone cart page instead of opening a dialog
+  ev.preventDefault();
+  // Determine lang prefix from current path
+  const p = location.pathname;
+  const prefix = p.startsWith('/tr/') ? '/tr/' : (p.startsWith('/en/') ? '/en/' : '/');
+  location.href = prefix + 'cart.html';
 });
 
 async function submitOrder(btn) {

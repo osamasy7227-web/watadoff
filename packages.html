@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><!-- meta-pixel:start --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1678755086978155');fbq('track','PageView');
+// Auto-track WhatsApp clicks as Contact + Lead events
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('a[href*="wa.me/"],a[href*="whatsapp.com/"]').forEach(function(a){
+    a.addEventListener('click',function(){try{fbq('track','Contact');fbq('track','Lead');}catch(e){}});
+  });
+  // Auto-track product page views (any /p/<code>.html)
+  var m=location.pathname.match(/\/p\/([a-z0-9-]+)\.html$/i);
+  if(m){try{fbq('track','ViewContent',{content_ids:[m[1].toUpperCase()],content_type:'product'});}catch(e){}}
+  // Auto-track add-to-cart / order-submit buttons
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-addopts],[data-add],.add-btn');
+    if(t){try{fbq('track','AddToCart');}catch(err){}}
+    var o=e.target.closest('[data-o-send],button.o-send,.cta-submit-order');
+    if(o){try{fbq('track','InitiateCheckout');}catch(err){}}
+  });
+});</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1678755086978155&ev=PageView&noscript=1"/></noscript><!-- meta-pixel:end --><!-- gtm:start --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P4BJZT27"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-P4BJZT27');</script><!-- gtm:end -->
+<title>الباكيجات الفاخرة | وتد — Watad</title>
+<meta name="description" content="اكتشف 12 باكيج موبيليا فاخر من وتد. وفّر حتى 17.6% عند اختيار باكيج كامل.">
+<meta name="keywords" content="أثاث منزلي, أثاث حديد, طاولات حديد, طاولات وسط, كونسول, مرايا, أثاث إسطنبول, أثاث تركي, موبيليا حديد, طاولات ذهبي">
+<link rel="canonical" href="https://watadlux.com/packages.html">
+<link rel="alternate" hreflang="ar" href="https://watadlux.com/packages.html"><link rel="alternate" hreflang="tr" href="https://watadlux.com/tr/packages.html"><link rel="alternate" hreflang="en" href="https://watadlux.com/en/packages.html"><link rel="alternate" hreflang="x-default" href="https://watadlux.com/packages.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WATAD">
+<meta property="og:title" content="وتد | أثاث منزلي فاخر من إسطنبول – طاولات وكونسول ومرايا">
+<meta property="og:description" content="وتد WATAD: طاولات وسط، كونسول، مرايا، كراسي وديكور من الحديد المطلي. تصنيع في إسطنبول، اطلب عبر واتساب.">
+<meta property="og:url" content="https://watadlux.com/index.html">
+<meta property="og:image" content="https://watadlux.com/img/og.jpg">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="icon" href="img/favicon.ico" sizes="any"><link rel="icon" href="img/brand/watad-icon-256.png" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="img/brand/watad-icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261212w5">
+<!-- seo-enhance:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://watadlux.com/"}]}</script><!-- seo-enhance:end -->
+<style>
+/* Packages page */
+.pkg-hero{position:relative;min-height:60vh;display:flex;align-items:center;background:linear-gradient(135deg,#1a1510 0%,#2a2117 100%);color:#fff;overflow:hidden}
+.pkg-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(212,168,85,.15) 0%,transparent 50%)}
+.pkg-hero .content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:80px 24px;width:100%;text-align:center}
+.pkg-hero .sub{display:inline-block;text-transform:uppercase;letter-spacing:4px;font-size:13px;color:#d4a855;font-weight:600;margin-bottom:20px}
+.pkg-hero h1{font-size:clamp(36px,6vw,64px);line-height:1.1;margin:0 0 16px;font-weight:800;background:linear-gradient(135deg,#d4a855 0%,#f5d892 50%,#b8945a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pkg-hero .lead{font-size:clamp(16px,2vw,19px);line-height:1.6;max-width:720px;margin:0 auto 32px;color:#d8d0c0}
+.pkg-hero .ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.pkg-hero .cta-primary{background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%);color:#1a1510;padding:16px 36px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 30px rgba(212,168,85,.4)}
+.pkg-hero .cta-secondary{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);color:#fff;padding:16px 32px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}
+
+.pkg-why{padding:48px 24px;background:#faf7f0}
+.pkg-why .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.pkg-why h2{font-size:28px;margin:0 0 32px;text-align:center;color:#2a2117}
+.pkg-why .cell{text-align:center;padding:20px}
+.pkg-why .ic{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#d4a855,#b8945a);display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:14px;color:#fff}
+.pkg-why .cell p{margin:0;color:#5a5346;font-size:15px;line-height:1.6}
+
+.pkg-grid-wrap{padding:60px 24px;background:#fff}
+.pkg-grid-wrap .inner{max-width:1200px;margin:0 auto}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+.pkg-card{position:relative;background:#fff;border:1px solid #efe9db;border-radius:18px;overflow:hidden;transition:all .3s;display:flex;flex-direction:column}
+.pkg-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(212,168,85,.2);border-color:#d4a855}
+.pkg-card .pic{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#faf7f0,#f0e9d5);position:relative}
+.pkg-card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pkg-card:hover .pic img{transform:scale(1.08)}
+.pkg-card .save-badge{position:absolute;top:16px;right:16px;background:#2a7a23;color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(42,122,35,.4)}
+html[dir="rtl"] .pkg-card .save-badge{right:auto;left:16px}
+.pkg-card .info{padding:24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.pkg-card h3{margin:0;font-size:22px;font-weight:700;color:#2a2117;line-height:1.3}
+.pkg-card .tag{color:#8a7b60;font-size:14px;margin:0;line-height:1.5}
+.pkg-card .items{background:#faf7f0;border-radius:10px;padding:12px 14px;margin:4px 0}
+.pkg-card .items .lbl{font-size:12px;color:#8a7b60;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;font-weight:600}
+.pkg-card .items .list{font-size:13px;color:#4a4036;line-height:1.7}
+.pkg-card .prices{margin-top:auto;padding-top:14px;border-top:1px solid #efe9db}
+.pkg-card .prices .old{font-size:13px;color:#999;text-decoration:line-through}
+.pkg-card .prices .new{font-size:28px;font-weight:800;color:#b8945a;letter-spacing:.5px;display:block}
+.pkg-card .prices .label{font-size:12px;color:#8a7b60;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600}
+.pkg-card .add-btn{margin-top:14px;background:linear-gradient(135deg,#d4a855,#b8945a);color:#fff;border:0;padding:14px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(212,168,85,.3)}
+.pkg-card .add-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(212,168,85,.45)}
+.pkg-card.custom{background:linear-gradient(135deg,#faf7f0 0%,#f0e9d5 100%);border:2px dashed #d4a855}
+.pkg-card.custom .pic{background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%);display:flex;align-items:center;justify-content:center}
+.pkg-card.custom .pic::before{content:"🧩";font-size:80px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15))}
+.pkg-card.custom .pic img{display:none}
+.pkg-card.custom .add-btn{background:#2a2117;color:#d4a855}
+
+.pkg-foot-note{background:#2a2117;color:#d8d0c0;padding:40px 24px;text-align:center}
+.pkg-foot-note p{margin:0 auto;max-width:720px;font-size:15px;line-height:1.7}
+.pkg-foot-note strong{color:#d4a855}
+
+@media (max-width:600px){
+  .pkg-grid{grid-template-columns:1fr;gap:20px}
+  .pkg-card .info{padding:20px}
+}
+</style>
+</head>
+<body><header class="top"><div class="wrap bar">
+<a class="logo" href="index.html" aria-label="WATAD"><img src="img/brand/watad-logo.webp" alt="WATAD — وتد" class="logo-img"></a>
+<nav class="nav" id="nav">
+<a href="index.html" aria-current=page>الرئيسية</a>
+<div class="nav-ddwrap" id="ddwrap"><a class="dropdown-trigger" href="collections.html" aria-haspopup="true">موبيليا ميتال<span class="caret">▾</span></a>
+<div class="nav-dd" id="megadd"><div class="nav-dd-inner">
+<div class="nav-dd-grid"><a class="dcat" href="c/dining-tables.html"><span>طاولات طعام</span><span class="arr">←</span></a><button type="button" class="dcat" data-ddsub="WTB"><span>طاولات وسط وجانبية</span><span class="arr">←</span></button><a class="dcat" href="c/consoles.html"><span>كونسول ومرايا</span><span class="arr">←</span></a><a class="dcat" href="c/seating-sets.html"><span>أطقم جلوس</span><span class="arr">←</span></a><a class="dcat" href="c/chairs.html"><span>كراسي</span><span class="arr">←</span></a><a class="dcat" href="c/mirrors.html"><span>مرايا</span><span class="arr">←</span></a><a class="dcat" href="c/clocks.html"><span>ساعات</span><span class="arr">←</span></a><a class="dcat" href="c/lighting.html"><span>إضاءة</span><span class="arr">←</span></a><a class="dcat" href="c/shelves.html"><span>مكتبات ورفوف</span><span class="arr">←</span></a><a class="dcat" href="c/decor.html"><span>إكسسوارات وديكور</span><span class="arr">←</span></a><a class="dcat" href="c/tv-units.html"><span>طاولات شاشة</span><span class="arr">←</span></a><a class="dcat" href="c/swings.html"><span>مراجيح</span><span class="arr">←</span></a><a class="dcat" href="c/trolleys.html"><span>عربات تقديم</span><span class="arr">←</span></a></div>
+<div class="nav-dd-sub">
+<button type="button" class="nav-dd-back" data-ddback>→ رجوع</button>
+<div class="nav-dd-sub-panel" data-ddsv="WTB"><h3><a href="c/coffee-side-tables.html">طاولات وسط وجانبية</a></h3><div class="plist"><a class="all" href="c/coffee-side-tables/all.html">عرض الكل ←</a><a href="c/coffee-side-tables/center-only.html">طاولة وسط فقط</a><a href="c/coffee-side-tables/set-of-2.html">طقم 2 جانبية</a><a href="c/coffee-side-tables/set-of-3.html">طقم 3 جانبية</a><a href="c/coffee-side-tables/single-tall-side.html">طاولة جانبية فردية طويلة</a><a href="c/coffee-side-tables/one-plus-one.html">وسط + 1 جانبية</a><a href="c/coffee-side-tables/one-plus-two.html">وسط + 2 جانبية</a><a href="c/coffee-side-tables/one-plus-three.html">وسط + 3 جانبية</a><a href="c/coffee-side-tables/one-plus-four.html">وسط + 4 جانبية</a></div></div>
+</div>
+</div></div>
+</div><div class="nav-ddwrap"><a class="dropdown-trigger" href="wood.html" aria-haspopup="true">موبيليا أخشاب<span class="caret">▾</span></a><div class="nav-dd"><div class="nav-dd-inner"><div class="nav-dd-grid"><a class="dcat" href="wood.html#WB"><span>غرف نوم</span><span class="arr">←</span></a><a class="dcat" href="wood.html#WD"><span>غرف طعام</span><span class="arr">←</span></a><a class="dcat" href="wood.html#WLB"><span>غرف نوم فاخرة</span><span class="arr">←</span></a><a class="dcat" href="wood.html#WLD"><span>غرف طعام فاخرة</span><span class="arr">←</span></a></div></div></div></div>
+<a href="packages.html">الباكيجات ✨</a><a href="blog/index.html">المدونة</a><a href="about.html">من نحن</a>
+<a href="contact.html">تواصل</a>
+</nav>
+<div class="tools"><a class="qbtn" href="https://wa.me/905314532317?text=%D8%A7%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%E2%80%93%20WATAD">اطلب عرض سعر</a><div class="langs"><a href="index.html" lang="ar" aria-current=true>AR</a><a href="tr/index.html" lang="tr">TR</a><a href="en/index.html" lang="en">EN</a></div>
+<a class="wa-btn" href="https://wa.me/905314532317?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%AA%D8%AF%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%82%D8%B7%D8%B9%D8%A9" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg></a>
+<button class="burger" aria-label="menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</div></header><main>
+<section class="pkg-hero">
+  <div class="content">
+    <span class="sub">✨ أثاث متكامل بأسعار منافسة</span>
+    <h1>الباكيجات الذهبية</h1>
+    <p class="lead">اختر باكيج جاهز أو ابنِ باكيجك. عند مجموع $900 فأكثر، تحصل على خصم 17.6% تلقائياً على كل القطع.</p>
+    <div class="ctas">
+      <a href="#packages" class="cta-primary">تصفح الباكيجات ↓</a>
+      <a href="collections.html" class="cta-secondary">ابنِ باكيجك</a>
+    </div>
+  </div>
+</section>
+
+<section class="pkg-why">
+  <div class="grid">
+    <div class="cell"><div class="ic">💎</div><p>توفير حتى 17.6% من السعر</p></div>
+    <div class="cell"><div class="ic">🎨</div><p>تنسيق كامل بين قطع صممت لتكون معاً</p></div>
+    <div class="cell"><div class="ic">📦</div><p>شحن موحد وتغليف احترافي</p></div>
+  </div>
+</section>
+
+<section class="pkg-grid-wrap" id="packages">
+  <div class="inner">
+    <div class="pkg-grid">
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wst-013-1.webp" alt="صالون كلاسيكي" loading="lazy">
+    <span class="save-badge">وفر $196</span>
+  </div>
+  <div class="info">
+    <h3>صالون كلاسيكي</h3>
+    <p class="tag">طقم صالون كامل بالذهبي</p>
+    <div class="items">
+      <div class="lbl">المحتويات (6 قطع)</div>
+      <div class="list" dir="ltr">WST-013 · WTB1-3-001 · WMR-002 · WCL-004 · WLM-001 · WSH-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$1107</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$911</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-01' data-items='["WST-013", "WTB1-3-001", "WMR-002", "WCL-004", "WLM-001", "WSH-001"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wst-013-2.webp" alt="صالون فاخر" loading="lazy">
+    <span class="save-badge">وفر $223</span>
+  </div>
+  <div class="info">
+    <h3>صالون فاخر</h3>
+    <p class="tag">الراحة الفخمة بتفاصيل فنية</p>
+    <div class="items">
+      <div class="lbl">المحتويات (5 قطع)</div>
+      <div class="list" dir="ltr">WST-013 · WTB1-3-028 · WMR-013 · WCL-009 · WLM-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$1263</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$1040</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-02' data-items='["WST-013", "WTB1-3-028", "WMR-013", "WCL-009", "WLM-001"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wst-013-1.webp" alt="صالون + طعام" loading="lazy">
+    <span class="save-badge">وفر $239</span>
+  </div>
+  <div class="info">
+    <h3>صالون + طعام</h3>
+    <p class="tag">الطقمين الأساسيين لبيتك</p>
+    <div class="items">
+      <div class="lbl">المحتويات (4 قطع)</div>
+      <div class="list" dir="ltr">WST-013 · WDT-001 · WMR-002 · WCL-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$1352</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$1113</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-03' data-items='["WST-013", "WDT-001", "WMR-002", "WCL-001"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wdt-001-1.webp" alt="طعام كامل 7 قطع" loading="lazy">
+    <span class="save-badge">وفر $214</span>
+  </div>
+  <div class="info">
+    <h3>طعام كامل 7 قطع</h3>
+    <p class="tag">طاولة طعام فاخرة + 6 كراسي</p>
+    <div class="items">
+      <div class="lbl">المحتويات (5 قطع)</div>
+      <div class="list" dir="ltr">WDT-001 · WCN-004 · WMR-002 · WCL-001 · WLM-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$1214</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$1000</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-04' data-items='["WDT-001", "WCN-004", "WMR-002", "WCL-001", "WLM-001"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wdt-009-1.webp" alt="طعام فاخر 9 قطع" loading="lazy">
+    <span class="save-badge">وفر $297</span>
+  </div>
+  <div class="info">
+    <h3>طعام فاخر 9 قطع</h3>
+    <p class="tag">لعائلتك الكبيرة بفخامة ملكية</p>
+    <div class="items">
+      <div class="lbl">المحتويات (4 قطع)</div>
+      <div class="list" dir="ltr">WDT-009 · WCN-004 · WMR-013 · WCL-009</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$1683</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$1386</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-05' data-items='["WDT-009", "WCN-004", "WMR-013", "WCL-009"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wtv-013-1.webp" alt="ركن التلفزيون" loading="lazy">
+    <span class="save-badge">وفر $209</span>
+  </div>
+  <div class="info">
+    <h3>ركن التلفزيون</h3>
+    <p class="tag">طاولة TV + طاولات + ديكور</p>
+    <div class="items">
+      <div class="lbl">المحتويات (6 قطع)</div>
+      <div class="list" dir="ltr">WTV-013 · WTB1-3-028 · WMR-013 · WCL-009 · WSH-004 · WLM-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$1183</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$974</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-06' data-items='["WTV-013", "WTB1-3-028", "WMR-013", "WCL-009", "WSH-004", "WLM-001"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wcn-004-1.webp" alt="استقبال فاخر" loading="lazy">
+    <span class="save-badge">وفر $195</span>
+  </div>
+  <div class="info">
+    <h3>استقبال فاخر</h3>
+    <p class="tag">أول انطباع لضيوفك</p>
+    <div class="items">
+      <div class="lbl">المحتويات (7 قطع)</div>
+      <div class="list" dir="ltr">WCN-004 · WMR-013 · WCL-009 · WLM-001 · WSH-004 · WTB1-005 · WDC-006</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$1108</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$913</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-07' data-items='["WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSH-004", "WTB1-005", "WDC-006"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wsw-008-1.webp" alt="بلكونة كاملة" loading="lazy">
+    <span class="save-badge">وفر $193</span>
+  </div>
+  <div class="info">
+    <h3>بلكونة كاملة</h3>
+    <p class="tag">متعة الهواء الطلق بأناقة</p>
+    <div class="items">
+      <div class="lbl">المحتويات (7 قطع)</div>
+      <div class="list" dir="ltr">WSW-008 · WSW-008 · WCH-006 · WCH-006 · WCH-006 · WTR-001 · WTB4-006</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$1093</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$900</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-08' data-items='["WSW-008", "WSW-008", "WCH-006", "WCH-006", "WCH-006", "WTR-001", "WTB4-006"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wtv-013-2.webp" alt="تلفزيون + استقبال" loading="lazy">
+    <span class="save-badge">وفر $211</span>
+  </div>
+  <div class="info">
+    <h3>تلفزيون + استقبال</h3>
+    <p class="tag">جمع بين الوظيفة والفخامة</p>
+    <div class="items">
+      <div class="lbl">المحتويات (6 قطع)</div>
+      <div class="list" dir="ltr">WTV-013 · WCN-004 · WMR-013 · WCL-009 · WSH-004 · WDC-006</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$1198</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$987</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-09' data-items='["WTV-013", "WCN-004", "WMR-013", "WCL-009", "WSH-004", "WDC-006"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wst-013-1.webp" alt="العروسين الذهبي" loading="lazy">
+    <span class="save-badge">وفر $379</span>
+  </div>
+  <div class="info">
+    <h3>العروسين الذهبي</h3>
+    <p class="tag">بداية حياة مكتملة</p>
+    <div class="items">
+      <div class="lbl">المحتويات (6 قطع)</div>
+      <div class="list" dir="ltr">WST-013 · WDT-001 · WTV-013 · WCN-004 · WMR-013 · WCL-009</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$2144</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$1765</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-10' data-items='["WST-013", "WDT-001", "WTV-013", "WCN-004", "WMR-013", "WCL-009"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="img/p/wdt-009-1.webp" alt="العروسين الفاخر" loading="lazy">
+    <span class="save-badge">وفر $500</span>
+  </div>
+  <div class="info">
+    <h3>العروسين الفاخر</h3>
+    <p class="tag">الفخامة بأعلى مستوى</p>
+    <div class="items">
+      <div class="lbl">المحتويات (8 قطع)</div>
+      <div class="list" dir="ltr">WST-013 · WDT-009 · WTV-013 · WCN-004 · WMR-013 · WCL-009 · WLM-001 · WSW-008</div>
+    </div>
+    <div class="prices">
+      <div class="label">بالقطع: <span class="old" dir="ltr">$2834</span></div>
+      <div class="label" style="margin-top:6px">سعر الباكيج</div>
+      <span class="new" dir="ltr">$2334</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-11' data-items='["WST-013", "WDT-009", "WTV-013", "WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSW-008"]'>أضف الباكيج للسلة +</button>
+  </div>
+</article>
+
+<article class="pkg-card custom">
+  <div class="pic"></div>
+  <div class="info">
+    <h3>ابن باكيجك</h3>
+    <p class="tag">اختر قطعك وحقق خصم 17.6% عند $900</p>
+    <div style="margin-top:auto">
+      <a href="collections.html" class="add-btn" style="text-decoration:none;display:block;text-align:center">ابنِ باكيجك →</a>
+    </div>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="pkg-foot-note">
+  <p>🚚 <strong>التغليف شامل · الشحن حسب الدولة</strong></p>
+</section>
+</main><footer class="foot"><div class="wrap fgrid">
+<div><a class="logo" href="index.html"><img src="img/brand/watad-logo.webp" alt="WATAD — وتد" class="logo-img"></a><p>أثاث منزلي فاخر من إسطنبول.</p></div>
+<div><h3>موبيليا ميتال</h3><div class="flinks"><a href="c/dining-tables.html">طاولات طعام</a><a href="c/coffee-side-tables.html">طاولات وسط وجانبية</a><a href="c/consoles.html">كونسول ومرايا</a><a href="c/seating-sets.html">أطقم جلوس</a><a href="c/chairs.html">كراسي</a><a href="c/mirrors.html">مرايا</a><a href="c/clocks.html">ساعات</a><a href="c/lighting.html">إضاءة</a><a href="c/shelves.html">مكتبات ورفوف</a><a href="c/decor.html">إكسسوارات وديكور</a><a href="c/tv-units.html">طاولات شاشة</a><a href="c/swings.html">مراجيح</a><a href="c/trolleys.html">عربات تقديم</a></div></div><div><h3>موبيليا أخشاب</h3><div class="flinks"><a href="wood.html#WB">غرف نوم</a><a href="wood.html#WD">غرف طعام</a><a href="wood.html#WLB">غرف نوم فاخرة</a><a href="wood.html#WLD">غرف طعام فاخرة</a></div></div>
+<div><h3>سياساتنا</h3><div class="flinks one"><a href="policy.html">سياسة الإلغاء والاسترجاع</a></div></div>
+<div><h3>تواصل</h3><p dir="ltr" class="ph"><a href="https://wa.me/905314532317?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%AA%D8%AF%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%82%D8%B7%D8%B9%D8%A9">+90 531 453 23 17</a></p><p>إسطنبول، تركيا</p></div>
+</div><div class="wrap small">© 2026 WATAD · جميع الحقوق محفوظة</div></footer><dialog id="pd" class="pd"></dialog><button id="cartbtn" class="cartbtn" type="button" aria-label="سلة المشتريات"><svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg><span class="ct"></span><b id="cartn">0</b></button><dialog id="cart" class="cart"></dialog><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "name": "WATAD – وتد", "url": "https://watadlux.com/index.html", "logo": "https://watadlux.com/img/favicon.svg", "image": "https://watadlux.com/img/og.jpg", "telephone": "+905314532317", "address": {"@type": "PostalAddress", "addressLocality": "Istanbul", "addressCountry": "TR"}, "areaServed": ["TR", "Middle East"]}</script><script>window.UI={"photo_n": "صورة", "pick_photo": "كبس على الصورة باللون اللي بدك ياه", "top": "سطح الطاولة", "fabric_l": "القماش", "fabric_v": "Baby face – اللون حسب الصورة", "color_photo": "اللون: حسب الصورة رقم", "set": "عدد القطع", "base": "القاعدة", "base_v": "حديد مطلي", "close": "إغلاق", "wa_hi": "مرحباً وتد، بدي استفسر عن القطعة", "none": "ما في نتائج لهالبحث.", "add": "أضف للطلب", "added": "انضافت", "my_order": "طلبي", "empty_cart": "ما في قطع بطلبك لسا. كبس «أضف للطلب» على أي قطعة.", "qty": "الكمية", "frame": "لون الهيكل", "gold": "ذهبي", "silver": "فضي", "remove": "حذف", "o_note": "ملاحظة (اختياري)", "o_name": "الاسم", "o_city": "المدينة والبلد", "o_send": "إرسال الطلب عبر واتساب", "o_clear": "تفريغ الطلب", "o_head": "طلب جديد من موقع وتد", "frame_note": "الهيكل متوفر بالذهبي أو الفضي.", "ask": "اسأل عن القطعة", "o_need_info": "يرجى كتابة الاسم والبلد قبل الإرسال", "o_dup": "هذا الطلب تم إرساله قبل قليل. عدّل شي قبل الإرسال مرة ثانية.", "o_clear_confirm": "تفريغ السلة بالكامل؟", "o_sending": "جاري الإرسال...", "o_send_fail": "تعذّر إرسال الطلب. حاول مرة أخرى.", "wa": "905314532317", "pol_agree": "بإرسال الطلب أوافق على", "pol_t": "سياسة الإلغاء والاسترجاع", "pol_href": "policy.html"};window.P=[{"code": "WDT-001", "cat": "طاولات طعام", "name": "طقم طاولة طعام بيضاوية HKC + 6 كراسي، قاعدة ذهبية أنبوبية", "set": "7", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wdt-001-1.webp", "img/p/wdt-001-2.webp"], "specs": [{"s": "", "l": "الطول", "v": "180 سم"}, {"s": "", "l": "العرض", "v": "90 سم"}, {"s": "", "l": "الارتفاع", "v": "75 سم"}], "desc": {"intro": "طقم طاولة طعام فاخر (طاولة + **6 كراسي مخمل**) بتصميم أوروبي كلاسيكي. **الطاولة**: سطح HKC بيضاوي يستوعب 6 أشخاص، على قاعدة ذهبية فنية من أنابيب معدنية متدلية (orgue / أنابيب الأرغن). **الكراسي**: 6 كراسي مخمل بظهر مرتفع، لون القماش حسب الطلب. متوفّر بخيارين HKC فاخرين: أبيض بعروق **سوداء** أو أبيض بعروق **ذهبية**.", "feats": ["يُباع كطقم كامل: طاولة + 6 كراسي مخمل", "سطح HKC بيضاوي فاخر", "قاعدة ذهبية فنية من أنابيب معدنية متدلية (orgue)", "6 كراسي مخمل بظهر مرتفع، لون القماش حسب الطلب", "مقاس الطاولة: 180 × 90 × 75 سم", "متوفر بخيارين HKC ", "هيكل معدني متين عالي الجودة"]}, "variants": null, "priceUsd": 687, "priceSubUsd": {"big": 238, "small": null, "chair": 75, "flex": true}, "priceUsdPkg": 566, "priceSubUsdPkg": {"big": 196, "small": null, "chair": 62}}, {"code": "WCN-001", "cat": "كونسول ومرايا", "name": "كونسول فازة", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wcn-001-1.webp", "img/p/wcn-001-2.webp", "img/p/wcn-001-3.webp"], "specs": [], "desc": {"intro": "كونسول فازة — كونسول عصري فاخر من قالب ثابت بتصميم أنيق يملأ الحائط ويخطف الأنظار. مثالي للمداخل والصالونات.", "feats": ["هيكل معدني بإطار ذهبي أو فضي (حسب الطلب)", "مقاسات ثابتة من قوالب جاهزة", "جودة صناعة عالية", "لمسات نهائية أنيقة"]}, "variants": null, "priceUsd": 280, "priceSubUsd": {"big": 221, "small": 60, "chair": null, "flex": true}, "priceUsdPkg": 231, "priceSubUsdPkg": {"big": 182, "small": 49, "chair": null}}, {"code": "WST-002", "cat": "أطقم جلوس", "name": "طقم جلوس صدفي مخمل + طاولة قهوة ذهبية (كنبة + 2 كرسي)", "set": "4", "frame": false, "tops": [], "fabric": true, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wst-002-1.webp", "img/p/wst-002-2.webp", "img/p/wst-002-3.webp", "img/p/wst-002-4.webp"], "specs": [{"s": "", "l": "الطول", "v": "150 سم"}, {"s": "", "l": "العمق", "v": "75 سم"}, {"s": "", "l": "الارتفاع", "v": "85 سم"}], "desc": {"intro": "طقم جلوس فاخر بتصميم **صدفي (scallop)** أنيق — كنبة 2-seater + كرسيين + طاولة قهوة ذهبية بسطح زجاج. **التصميم**: ظهر مموّج على شكل بتلات صدفة مع خطوط ذهبية بارزة بين الأضلاع، مخمل ناعم، أرجل ذهبية رفيعة مخروطية. **الطاولة**: ذهبية بقضبان عمودية وسطح زجاجي أنيق. متوفر بـ2 ألوان: **بنفسجي فاخر** أو **أزرق رمادي داكن**. يناسب الصالونات الراقية والكافيهات العصرية والصالات الفخمة.", "feats": ["طقم كامل: كنبة 2-seater + 2 كرسي + طاولة قهوة ذهبية", "تصميم صدفي (scallop) مميز مع خطوط ذهبية", "مخمل ناعم عالي الجودة", "أرجل ذهبية مخروطية رفيعة أنيقة", "طاولة قهوة ذهبية بسطح زجاج", "متوفر بلونين (بنفسجي / أزرق رمادي)", "مناسب للصالونات والكافيهات والصالات"]}, "variants": null, "priceUsd": 416, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 343, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSW-001", "cat": "مراجيح", "name": "مرجوحة", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wsw-001-1.webp"], "specs": [{"s": "", "l": "الأبعاد", "v": "115 × 80 سم"}, {"s": "", "l": "الارتفاع", "v": "190 سم"}], "desc": {"intro": "مرجيحة فردية فاخرة بتصميم دائري جريء من أنابيب معدنية براقة. القاعدة المنحنية ثابتة وقوية، والكرسي المعلّق بزنبرك يسمح بتأرجح هادئ وسلس. وسائد مريحة للجلوس والظهر. مثالية للتراسات الفاخرة، الحدائق المتوسطية، وركن الاسترخاء على البلكونة.", "feats": ["هيكل معدني براق مقاوم للصدأ", "قاعدة دائرية ثقيلة متوازنة", "زنبرك علوي لتأرجح سلس وهادئ", "وسائد مريحة قابلة للإزالة", "مناسبة للخارج (تراس، حديقة، بلكونة)", "تتحمل حتى 150 كغ"]}, "variants": null, "priceUsd": 245, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 202, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTV-001", "cat": "طاولات شاشة", "name": "طاولة شاشة فاخرة بشاشة LED بشكل مدفأة + قضبان ذهبية ومرايا دائرية", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wtv-001-1.webp", "img/p/wtv-001-2.webp"], "specs": [{"s": "", "l": "الطول", "v": "200 سم"}, {"s": "", "l": "العمق", "v": "40 سم"}, {"s": "", "l": "الارتفاع", "v": "55 سم"}], "desc": {"intro": "طاولة شاشة فاخرة بتصميم عصري أنيق مع **شاشة LED بصرية تحاكي شكل المدفأة** (لهب وجمر افتراضي) — عنصر ديكوري فقط، بدون حرارة ولا نار حقيقية. **التصميم**: هيكل من **قضبان معدنية ذهبية** بترتيب عمودي كثيف، مع **2 مرآة دائرية** على الجوانب تضيف عمق وانعكاس. **السطح العلوي**: زجاج ضد الكسر أسود لامع. **الوسط**: شاشة LED عرض 90 سم تعرض مشهد المدفأة بصرياً فقط — تعمل على كهرباء 220V، آمنة تماماً. مثالية للصالونات العصرية والشقق الراقية.", "feats": ["شاشة LED بصرية بشكل مدفأة (لهب وجمر افتراضي)", "ديكورية فقط — بدون نار ولا حرارة", "تعمل على كهرباء 220V", "هيكل قضبان معدنية ذهبية", "سطح علوي زجاج ضد الكسر أسود", "2 مرآة دائرية على الجوانب", "لون الهيكل: ذهبي", "مقاس: 200 × 40 × 55 سم", "مثالي للصالونات العصرية والأجواء الشتوية"]}, "variants": null, "priceUsd": 221, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 182, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WCN-012", "cat": "كونسول ومرايا", "name": "كونسول خطوط", "set": "1+1", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wcn-012-1.webp"], "specs": [{"s": "", "l": "الشكل", "v": "مستطيلة"}, {"s": "", "l": "الأبعاد", "v": "96×35 سم"}, {"s": "", "l": "الارتفاع", "v": "80 سم"}], "desc": {"intro": "كونسول خطوط — كونسول عصري فاخر من قالب ثابت بتصميم أنيق يملأ الحائط ويخطف الأنظار. مثالي للمداخل والصالونات.", "feats": ["هيكل معدني بإطار ذهبي أو فضي (حسب الطلب)", "مقاسات ثابتة من قوالب جاهزة", "جودة صناعة عالية", "لمسات نهائية أنيقة"]}, "variants": null, "priceUsd": 85, "priceSubUsd": {"big": 85, "small": null, "chair": null, "flex": true}, "priceUsdPkg": 70, "priceSubUsdPkg": {"big": 70, "small": null, "chair": null}}, {"code": "WSW-002", "cat": "مراجيح", "name": "مرجوحة", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wsw-002-1.webp"], "specs": [{"s": "", "l": "الأبعاد", "v": "95 × 75 سم"}, {"s": "", "l": "الارتفاع", "v": "195 سم"}], "desc": {"intro": "مرجيحة فردية بتصميم قطرة الماء (teardrop) الكلاسيكي الأنيق — من أكثر تصاميم المراجيح طلباً وتفضيلاً. هيكل معدني بأضلاع رشيقة تنحني لتشكّل شكل قطرة، مع كرسي عميق مليء بالوسائد المنفوخة. قاعدة ثقيلة متوازنة وزنبرك علوي لتأرجح سلس. مثالية لكل من داخل البيت وخارجه.", "feats": ["تصميم قطرة (teardrop) كلاسيكي", "هيكل معدني بأضلاع رشيقة", "كرسي عميق بوسائد منفوخة", "قاعدة ثقيلة متوازنة", "زنبرك علوي لتأرجح سلس", "مناسبة للداخل والخارج", "تتحمل حتى 150 كغ"]}, "variants": null, "priceUsd": 245, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 202, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WDT-007", "cat": "طاولات طعام", "name": "طقم طاولة طعام بيضاوية HKC كريمي + 8 كراسي مخمل بني، قاعدة ذهبية أنبوبية", "set": "9", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wdt-007-1.webp", "img/p/wdt-007-2.webp"], "specs": [{"s": "", "l": "الطول", "v": "200 سم"}, {"s": "", "l": "العرض", "v": "110 سم"}, {"s": "", "l": "الارتفاع", "v": "75 سم"}], "desc": {"intro": "طقم طاولة طعام كبير وفاخر (طاولة + **8 كراسي مخمل**) بتصميم أوروبي دافئ متناسق. **الطاولة**: سطح HKC **كريمي-بيج طبيعي بيضاوي** بعروق ناعمة، على قاعدة ذهبية فنية من أنابيب معدنية متدلية (orgue / أنابيب الأرغن). **الكراسي**: 8 كراسي مخمل **بني-ترابي** بظهر عالي بتصميم **channel-tufting** عمودي، على أرجل ذهبية أنبوبية متدلية متناسقة مع قاعدة الطاولة. طقم متكامل بإحساس أرضي دافئ، مثالي للعزائم والعائلات الكبيرة.", "feats": ["يُباع كطقم كامل: طاولة + 8 كراسي مخمل", "سطح HKC كريمي-بيج طبيعي بيضاوي", "قاعدة ذهبية من أنابيب متدلية (orgue)", "8 كراسي مخمل بني بظهر channel-tufting عمودي", "أرجل ذهبية أنبوبية متدلية متناسقة مع الطاولة", "مقاس الطاولة: 200 × 110 × 75 سم", "يستوعب 8 أشخاص بأريحية", "لون قماش الكراسي حسب الطلب"]}, "variants": null, "priceUsd": 721, "priceSubUsd": {"big": 272, "small": null, "chair": 75, "flex": true}, "priceUsdPkg": 594, "priceSubUsdPkg": {"big": 224, "small": null, "chair": 62}}, {"code": "WMR-001", "cat": "مرايا", "name": "مرآة", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wmr-001-1.webp", "img/p/wmr-001-2.webp", "img/p/wmr-001-3.webp", "img/p/wmr-001-4.webp"], "specs": [{"s": "", "l": "الشكل", "v": "دائرية"}, {"s": "", "l": "القطر", "v": "90 سم"}], "desc": {"intro": "مرآة — مرآة حائط فاخرة بتصميم عصري، تضيف عمقاً ولمعاناً للمساحة. مثالية للمداخل وصالات المعيشة.", "feats": ["إطار معدني فاخر ذهبي أو فضي", "زجاج مرآة عالي الجودة", "جاهزة للتعليق على الحائط", "تصميم مودرن أنيق"]}, "variants": null, "priceUsd": 60, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 49, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WDT-002", "cat": "طاولات طعام", "name": "طقم طاولة طعام بيضاوية HKC أسود + 6 كراسي، قاعدة ذهبية أنبوبية", "set": "7", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wdt-002-1.webp"], "specs": [{"s": "", "l": "الطول", "v": "180 سم"}, {"s": "", "l": "العرض", "v": "90 سم"}, {"s": "", "l": "الارتفاع", "v": "75 سم"}], "desc": {"intro": "طقم طاولة طعام فاخر (طاولة + **6 كراسي مخمل**) بإحساس درامي كلاسيكي. **الطاولة**: سطح HKC أسود طبيعي بيضاوي بعروق بيضاء ناعمة، على قاعدة ذهبية فنية من أنابيب معدنية متدلية (orgue). **الكراسي**: 6 كراسي مخمل بظهر مرتفع، لون القماش حسب الطلب. اللون الأسود يعطي إحساس الفخامة الكلاسيكية الراقية.", "feats": ["يُباع كطقم كامل: طاولة + 6 كراسي مخمل", "سطح HKC أسود طبيعي", "قاعدة ذهبية فنية من أنابيب معدنية متدلية (orgue)", "6 كراسي مخمل بظهر مرتفع، لون القماش حسب الطلب", "مقاس الطاولة: 180 × 90 × 75 سم", "لون أسود يعطي إحساس الفخامة الكلاسيكية", "هيكل معدني متين عالي الجودة"]}, "variants": null, "priceUsd": 687, "priceSubUsd": {"big": 238, "small": null, "chair": 75, "flex": true}, "priceUsdPkg": 566, "priceSubUsdPkg": {"big": 196, "small": null, "chair": 62}}, {"code": "WTB1-001", "cat": "طاولات وسط وجانبية", "name": "طاولة وسط دائرية بإطار حلقات متشابكة", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wtb1-001-1.webp", "img/p/wtb1-001-2.webp"], "specs": [{"s": "", "l": "الشكل", "v": "دائرية"}, {"s": "", "l": "القطر", "v": "80 سم"}, {"s": "", "l": "الارتفاع", "v": "45 سم"}], "desc": {"intro": "**طاولة وسط دائرية مميزة** بتصميم فني جريء — **إطار معدني بحلقات متشابكة** (interwoven rings) تشكّل شكل كرة مفتوحة ديناميكية. **سطح متوفر بخيارين**: HKC (سيراميك مضغوط عالي الجودة) أو زجاج برونزي ضد الكسر. **لون الهيكل حسب اختيار الزبون**: ذهبي، فضي كروم، أو أبيض. قطعة فنية مميزة للصالونات العصرية.", "feats": ["تصميم إطار حلقات متشابكة فني (interwoven rings)", "شكل كرة مفتوحة ديناميكية", "خياران للسطح: HKC أو زجاج برونزي ضد الكسر", "لون سطح HKC حسب الاختيار (أبيض، رمادي، أسود، بيج، إلخ)", "لون الهيكل حسب اختيار الزبون: ذهبي، فضي كروم، أو أبيض", "قطعة فنية مميزة للصالونات العصرية"]}, "variants": null, "priceUsd": 102, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 84, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTB1-002", "cat": "طاولات وسط وجانبية", "name": "طاولة وسط مستطيلة بإطار معدني بأعمدة رأسية مدرّجة", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wtb1-002-1.webp"], "specs": [{"s": "", "l": "الشكل", "v": "مستطيلة"}, {"s": "", "l": "الأبعاد", "v": "96×70 سم"}, {"s": "", "l": "الارتفاع", "v": "45 سم"}], "desc": {"intro": "**طاولة وسط مستطيلة** بتصميم عصري فاخر — **سطح زجاج برونزي ضد الكسر** لامع على **إطار معدني بأعمدة رأسية مدرّجة** (stepped vertical rods) بارتفاعات مختلفة تعطي إيقاع بصري مميز + **رف سفلي من زجاج برونزي** للتخزين والديكور. **لون الهيكل حسب اختيار الزبون**: ذهبي، فضي كروم، أو أبيض. مناسبة للصالونات العصرية الفاخرة.", "feats": ["تصميم أعمدة رأسية مدرّجة (stepped vertical rods)", "سطح زجاج برونزي ضد الكسر لامع", "رف سفلي من زجاج برونزي", "إطار معدني متين", "لون الهيكل حسب اختيار الزبون: ذهبي، فضي كروم، أو أبيض", "مناسبة للصالونات العصرية الفاخرة"]}, "variants": null, "priceUsd": 128, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 105, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTB1-003", "cat": "طاولات وسط وجانبية", "name": "طاولة وسط مستطيلة بإطار معدني بأقواس منحنية فنية", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wtb1-003-1.webp"], "specs": [{"s": "", "l": "الشكل", "v": "مربعة"}, {"s": "", "l": "الأبعاد", "v": "80×80 سم"}, {"s": "", "l": "الارتفاع", "v": "45 سم"}], "desc": {"intro": "**طاولة وسط مستطيلة** بتصميم فني مميز — **سطح زجاج برونزي ضد الكسر** لامع على **إطار معدني بأقواس منحنية** متتالية تخلق حركة ديناميكية جميلة. **لون الهيكل حسب اختيار الزبون**: ذهبي، فضي كروم، أو أبيض. قطعة فنية مميزة للصالونات الفاخرة.", "feats": ["تصميم أقواس منحنية فنية متتالية", "سطح زجاج برونزي ضد الكسر لامع", "إطار معدني متين", "حركة ديناميكية بصرية", "لون الهيكل حسب اختيار الزبون: ذهبي، فضي كروم، أو أبيض", "قطعة فنية مميزة"]}, "variants": null, "priceUsd": 102, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 84, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WCN-002", "cat": "كونسول ومرايا", "name": "كونسول شمس", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wcn-002-1.webp", "img/p/wcn-002-2.webp"], "specs": [], "desc": {"intro": "كونسول شمس — كونسول عصري فاخر من قالب ثابت بتصميم أنيق يملأ الحائط ويخطف الأنظار. مثالي للمداخل والصالونات.", "feats": ["هيكل معدني بإطار ذهبي أو فضي (حسب الطلب)", "مقاسات ثابتة من قوالب جاهزة", "جودة صناعة عالية", "لمسات نهائية أنيقة"]}, "variants": null, "priceUsd": 255, "priceSubUsd": {"big": 196, "small": 60, "chair": null, "flex": true}, "priceUsdPkg": 210, "priceSubUsdPkg": {"big": 161, "small": 49, "chair": null}}, {"code": "WCN-003", "cat": "كونسول ومرايا", "name": "كونسول شلال", "set": "1+1", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wcn-003-1.webp"], "specs": [{"s": "", "l": "الكونسول", "v": "120×37 × ارتفاع 80 سم"}, {"s": "", "l": "المرآة", "v": "90 سم"}], "desc": {"intro": "كونسول شلال — كونسول عصري فاخر من قالب ثابت بتصميم أنيق يملأ الحائط ويخطف الأنظار. مثالي للمداخل والصالونات.", "feats": ["هيكل معدني بإطار ذهبي أو فضي (حسب الطلب)", "مقاسات ثابتة من قوالب جاهزة", "جودة صناعة عالية", "لمسات نهائية أنيقة"]}, "variants": null, "priceUsd": 168, "priceSubUsd": {"big": 109, "small": 60, "chair": null, "flex": true}, "priceUsdPkg": 139, "priceSubUsdPkg": {"big": 90, "small": 49, "chair": null}}, {"code": "WST-001", "cat": "أطقم جلوس", "name": "طقم جلوس منفوخ منسوج مخمل بإطار ذهبي (كنبة + 2 كرسي)", "set": "3", "frame": false, "tops": [], "fabric": true, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wst-001-1.webp", "img/p/wst-001-2.webp", "img/p/wst-001-3.webp", "img/p/wst-001-4.webp", "img/p/wst-001-5.webp", "img/p/wst-001-6.webp"], "specs": [{"s": "", "l": "الكنبة الثنائية", "v": "130×60 × ارتفاع 85 سم"}, {"s": "", "l": "الكراسي", "v": "65×65 × ارتفاع 85 سم"}], "desc": {"intro": "طقم جلوس فاخر بتصميم **منسوج منفوخ (woven puffy)** مميز — كنبة 2-seater + كرسيين. **التصميم**: ظهر ومقعد مبطّن بمخمل منفوخ بشكل وسائد منسوجة ومتداخلة، مع **إطار ذهبي** بارز حول المحيط، أرجل ذهبية رفيعة مخروطية. إحساس ناعم وفاخر. متوفر بـ**6 ألوان** فاخرة: أحمر، كحلي، رمادي، وردي، أسود، كريمي. يناسب الصالونات العصرية والكافيهات الراقية.", "feats": ["طقم كامل: كنبة 2-seater + 2 كرسي", "تصميم منسوج منفوخ (woven puffy) فريد", "مخمل ناعم منفوخ عالي الجودة", "إطار ذهبي بارز حول المحيط", "أرجل ذهبية مخروطية رفيعة", "متوفر بـ6 ألوان فاخرة", "مناسب للصالونات والكافيهات"]}, "variants": null, "priceUsd": 264, "priceSubUsd": {"big": 97, "small": null, "chair": 83, "flex": true}, "priceUsdPkg": 217, "priceSubUsdPkg": {"big": 80, "small": null, "chair": 69}}, {"code": "WCH-002", "cat": "كراسي", "name": "كرسي أسلاك ذهبي بظهر عالي", "set": "2", "frame": false, "tops": [], "fabric": true, "surfaces": [], "img_descs": [], "imgs": ["img/p/wch-002-1.webp", "img/p/wch-002-2.webp", "img/p/wch-002-3.webp"], "specs": [{"s": "", "l": "العرض", "v": "50 سم"}, {"s": "", "l": "العمق", "v": "55 سم"}, {"s": "", "l": "الارتفاع", "v": "90 سم"}], "desc": {"intro": "كرسي طعام عصري فني بظهر عالي من الأسلاك المعدنية الذهبية. متوفّر بشكلين: ظهر مثلثي (شراع) بأسلاك عمودية، أو ظهر شبكي (grid) بأسلاك متقاطعة. المقعد مغطّى بمخمل ناعم، والقاعدة ذهبية انسيابية أو أرجل Eiffel متقاطعة. تصميم مينيمال-صناعي يناسب الصالات العصرية والمكاتب الفنية. يُباع كزوج.", "feats": ["ظهر عالي من الأسلاك الذهبية", "متوفر بتصميم مثلثي أو شبكي", "مقعد مخملي ناعم", "قاعدة ذهبية متوازنة", "تصميم مينيمال-صناعي عصري", "يُباع كزوج (2 كرسي)"]}, "variants": null, "priceUsd": 75, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 62, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WCH-003", "cat": "كراسي", "name": "كرسي ذهبي كلاسيكي", "set": "2", "frame": false, "tops": [], "fabric": true, "surfaces": [], "img_descs": [], "imgs": ["img/p/wch-003-1.webp", "img/p/wch-003-2.webp"], "specs": [{"s": "", "l": "العرض", "v": "55 سم"}, {"s": "", "l": "العمق", "v": "55 سم"}, {"s": "", "l": "الارتفاع", "v": "80 سم"}], "desc": {"intro": "كرسي طعام ذهبي كلاسيكي بموديلين فنيين مختلفين. الإطار ذهبي بذراعين منحنيتين تحتضنان مقعد وظهر مخمل مقوّس، مع أسلاك ذهبية رفيعة خلفية تضيف لمسة فنية. متوفّر بموديلين جريئين: زوج أزرق تركواز سماوي، أو كرسي أسود مفرد بذراعين. يناسب صالات الطعام الملوّنة والصالونات الفاخرة.", "feats": ["إطار ذهبي كلاسيكي بذراعين منحنيتين", "ظهر ومقعد مخمل مقوّس", "أسلاك ذهبية خلفية رفيعة فنية", "موديلين لونيين جريئين للاختيار", "تصميم كلاسيكي-عصري"]}, "variants": null, "priceUsd": 90, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 74, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WMR-002", "cat": "مرايا", "name": "مرآة", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wmr-002-1.webp", "img/p/wmr-002-2.webp"], "specs": [{"s": "", "l": "الشكل", "v": "مستطيلة"}, {"s": "", "l": "الأبعاد", "v": "95×55 سم"}], "desc": {"intro": "مرآة — مرآة حائط فاخرة بتصميم عصري، تضيف عمقاً ولمعاناً للمساحة. مثالية للمداخل وصالات المعيشة.", "feats": ["إطار معدني فاخر ذهبي أو فضي", "زجاج مرآة عالي الجودة", "جاهزة للتعليق على الحائط", "تصميم مودرن أنيق"]}, "variants": null, "priceUsd": 44, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 36, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WMR-003", "cat": "مرايا", "name": "مرآة", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wmr-003-1.webp", "img/p/wmr-003-2.webp"], "specs": [{"s": "", "l": "الأبعاد", "v": "100 × 70 سم"}], "desc": {"intro": "مرآة — مرآة حائط فاخرة بتصميم عصري، تضيف عمقاً ولمعاناً للمساحة. مثالية للمداخل وصالات المعيشة.", "feats": ["إطار معدني فاخر ذهبي أو فضي", "زجاج مرآة عالي الجودة", "جاهزة للتعليق على الحائط", "تصميم مودرن أنيق"]}, "variants": null, "priceUsd": 51, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 42, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WLM-001", "cat": "إضاءة", "name": "إضاءة", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wlm-001-1.webp"], "specs": [{"s": "", "l": "الشكل", "v": "دائرية"}, {"s": "", "l": "القطر", "v": "38 سم"}, {"s": "", "l": "الارتفاع", "v": "140 سم"}], "desc": {"intro": "إضاءة — لمبة أرضية عصرية بتصميم فاخر توفّر إضاءة دافئة ومنتشرة. مثالية لزاوية القراءة والصالونات.", "feats": ["إضاءة LED دافئة", "تصميم فاخر بإطار معدني ذهبي أو فضي", "قاعدة ثابتة متوازنة", "مفتاح تشغيل جانبي"]}, "variants": null, "priceUsd": 95, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 78, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WLM-002", "cat": "إضاءة", "name": "إضاءة", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wlm-002-1.webp"], "specs": [{"s": "", "l": "الشكل", "v": "دائرية"}, {"s": "", "l": "القطر", "v": "38 سم"}, {"s": "", "l": "الارتفاع", "v": "140 سم"}], "desc": {"intro": "إضاءة — لمبة أرضية عصرية بتصميم فاخر توفّر إضاءة دافئة ومنتشرة. مثالية لزاوية القراءة والصالونات.", "feats": ["إضاءة LED دافئة", "تصميم فاخر بإطار معدني ذهبي أو فضي", "قاعدة ثابتة متوازنة", "مفتاح تشغيل جانبي"]}, "variants": null, "priceUsd": 95, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 78, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTV-002", "cat": "طاولات شاشة", "name": "طاولة شاشة ذهبية بقضبان عمودية متفاوتة + رف سفلي زجاج برونزي", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wtv-002-1.webp", "img/p/wtv-002-2.webp"], "specs": [{"s": "", "l": "الطول", "v": "180 سم"}, {"s": "", "l": "العمق", "v": "40 سم"}, {"s": "", "l": "الارتفاع", "v": "50 سم"}], "desc": {"intro": "طاولة شاشة فاخرة بتصميم عصري أنيق — هيكل من **قضبان ذهبية عمودية بأطوال متفاوتة** (تصميم موسيقي/organ pipes) على جوانب الطاولة، مع **سطح علوي ورف سفلي من الزجاج الأسود ضد الكسر**. **التصميم**: القضبان الذهبية الكثيفة على اليمين واليسار تعطي إحساس فخم وحركة بصرية، والرف السفلي يضيف مساحة تخزين/عرض. مثالية للصالونات العصرية والشقق الراقية. **لون الهيكل**: ذهبي.", "feats": ["قضبان ذهبية عمودية بأطوال متفاوتة على الجانبين", "تصميم organ pipes فنّي مميز", "سطح علوي زجاج ضد الكسر أسود", "رف سفلي زجاج ضد الكسر أسود", "مساحة تخزين/عرض سفلية", "لون الهيكل: ذهبي", "مقاس: 180 × 40 × 50 سم", "مثالي للصالونات العصرية"]}, "variants": null, "priceUsd": 170, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 140, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTV-003", "cat": "طاولات شاشة", "name": "طاولة شاشة ذهبية بشاشة LED عريضة بشكل مدفأة + أرفف عرض جانبية مفتوحة", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["زجاج عادي", "زجاج ضد الكسر", "دف خشب", "خشب HKC"], "img_descs": [], "imgs": ["img/p/wtv-003-1.webp", "img/p/wtv-003-2.webp"], "specs": [{"s": "", "l": "الطول", "v": "200 سم"}, {"s": "", "l": "العمق", "v": "40 سم"}, {"s": "", "l": "الارتفاع", "v": "55 سم"}], "desc": {"intro": "طاولة شاشة فاخرة بتصميم عصري مع **شاشة LED عريضة تحاكي شكل المدفأة** (لهب وجمر افتراضي) — عنصر ديكوري فقط، بدون حرارة ولا نار حقيقية. **التصميم**: هيكل من **قضبان ذهبية عمودية** بترتيب كثيف على الجوانب، مع **سطح علوي زجاج ضد الكسر أسود**. **الشاشة**: عريضة 130 سم تعرض مشهد المدفأة بصرياً فقط — 220V، آمنة تماماً بدون نار. **الجانبين**: أرفف عرض **مفتوحة** لوضع الديكور والإكسسوارات. مثالية للصالونات الفخمة والشقق الراقية.", "feats": ["شاشة LED عريضة (130 سم) تحاكي شكل المدفأة بصرياً", "ديكورية فقط — بدون نار ولا حرارة", "تعمل على كهرباء 220V", "هيكل قضبان ذهبية عمودية كثيفة", "سطح علوي زجاج ضد الكسر أسود", "أرفف عرض جانبية مفتوحة للديكور", "لون الهيكل: ذهبي", "مقاس: 200 × 40 × 55 سم", "مثالي للصالونات الفخمة والأجواء الشتوية"]}, "variants": null, "priceUsd": 221, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 182, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSW-003", "cat": "مراجيح", "name": "مرجوحة", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wsw-003-1.webp"], "specs": [{"s": "", "l": "الأبعاد", "v": "100 × 85 سم"}, {"s": "", "l": "الارتفاع", "v": "200 سم"}], "desc": {"intro": "مرجيحة فردية بتصميم قفص الطيور (قبة) الفاخر — أكثر تصاميم المراجيح تميزاً وملكية. القبة المعدنية بقضبان عمودية ذهبية تحيط بالجالس وتعطي إحساس بالخصوصية والفخامة، مع وسائد منفوخة للراحة. قاعدة ثقيلة متوازنة وزنبرك علوي لتأرجح سلس. قطعة فنية أكثر من كونها أثاث.", "feats": ["تصميم قفص طيور (قبة) فاخر", "قضبان عمودية ذهبية تحيط بالجالس", "وسائد منفوخة مريحة", "قاعدة ثقيلة متوازنة", "زنبرك علوي لتأرجح سلس", "قطعة فنية مميزة", "تتحمل حتى 150 كغ"]}, "variants": null, "priceUsd": 245, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 202, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WCL-001", "cat": "ساعات", "name": "ساعة شمس شظايا", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wcl-001-1.webp", "img/p/wcl-001-2.webp", "img/p/wcl-001-3.webp"], "specs": [{"s": "", "l": "الشكل", "v": "دائرية"}, {"s": "", "l": "الأقطار المتوفرة", "v": "80 / 70 / 60 / 50 سم"}], "desc": {"intro": "ساعة حائط فاخرة بتصميم سنبرست كلاسيكي (أشعة شمس متفجّرة) تجمع بين أناقة الخط التقليدي وبهاء الحضور. إطارها مكوّن من شظايا معدنية مستقيمة متدرّجة الطول تلتف حول واجهة مستديرة بأرقام رومانية واضحة.", "feats": ["هيكل معدني ثقيل متين", "أشعة سنبرست bevel براقة", "أرقام رومانية بارزة", "آلية كوارتز صامتة", "علاقة خلفية جاهزة للتركيب"]}, "variants": null, "priceUsd": 56, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 46, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSH-001", "cat": "مكتبات ورفوف", "name": "مكتبة عجلة", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wsh-001-1.webp", "img/p/wsh-001-2.webp", "img/p/wsh-001-3.webp"], "specs": [{"s": "", "l": "الطول", "v": "100 سم"}, {"s": "", "l": "الارتفاع", "v": "113 سم"}, {"s": "", "l": "العمق", "v": "30 سم"}], "desc": {"intro": "مكتبة عجلة — مكتبة عصرية متينة بتصميم مودرن أنيق تجمع الأناقة والعملية في قطعة واحدة. مثالية للصالونات والمكاتب.", "feats": ["هيكل معدني متين ذهبي أو فضي", "رفوف من مواد عالية الجودة", "تصميم عملي يستوعب كتب وديكورات", "لمسات نهائية أنيقة"]}, "variants": null, "priceUsd": 119, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 98, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSH-002", "cat": "مكتبات ورفوف", "name": "مكتبة X كلاسيك", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wsh-002-1.webp"], "specs": [{"s": "", "l": "الطول", "v": "80 سم"}, {"s": "", "l": "الارتفاع", "v": "180 سم"}, {"s": "", "l": "العمق", "v": "30 سم"}], "desc": {"intro": "مكتبة X كلاسيك — مكتبة عصرية متينة بتصميم مودرن أنيق تجمع الأناقة والعملية في قطعة واحدة. مثالية للصالونات والمكاتب.", "feats": ["هيكل معدني متين ذهبي أو فضي", "رفوف من مواد عالية الجودة", "تصميم عملي يستوعب كتب وديكورات", "لمسات نهائية أنيقة"]}, "variants": null, "priceUsd": 119, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 98, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSH-003", "cat": "مكتبات ورفوف", "name": "مكتبة مكتب", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wsh-003-1.webp"], "specs": [{"s": "", "l": "الطول", "v": "84 سم"}, {"s": "", "l": "الارتفاع", "v": "180 سم"}, {"s": "", "l": "العمق", "v": "50 سم"}], "desc": {"intro": "مكتبة مكتب — مكتبة عصرية متينة بتصميم مودرن أنيق تجمع الأناقة والعملية في قطعة واحدة. مثالية للصالونات والمكاتب.", "feats": ["هيكل معدني متين ذهبي أو فضي", "رفوف من مواد عالية الجودة", "تصميم عملي يستوعب كتب وديكورات", "لمسات نهائية أنيقة"]}, "variants": null, "priceUsd": 153, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 126, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTR-001", "cat": "عربات تقديم", "name": "عربة تقديم كلاسيك", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wtr-001-1.webp"], "specs": [{"s": "", "l": "الشكل", "v": "مستطيلة"}, {"s": "", "l": "الأبعاد", "v": "96×35 سم"}, {"s": "", "l": "الارتفاع", "v": "80 سم"}], "desc": {"intro": "عربة تقديم كلاسيك — عربة تقديم عصرية بعجلات، تجمع بين الأناقة والعملية. مثالية لصالونات الطعام والضيافة.", "feats": ["هيكل معدني بإطار ذهبي أو فضي", "عجلات صامتة سلسلة الحركة", "رفوف متعددة للتقديم", "جودة صناعة عالية"]}, "variants": null, "priceUsd": 110, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 91, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTR-002", "cat": "عربات تقديم", "name": "عربة أوفال", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wtr-002-1.webp"], "specs": [], "desc": {"intro": "عربة أوفال — عربة تقديم عصرية بعجلات، تجمع بين الأناقة والعملية. مثالية لصالونات الطعام والضيافة.", "feats": ["هيكل معدني بإطار ذهبي أو فضي", "عجلات صامتة سلسلة الحركة", "رفوف متعددة للتقديم", "جودة صناعة عالية"]}, "variants": null, "priceUsd": 1870, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 1540, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTR-003", "cat": "عربات تقديم", "name": "عربة Z", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["img/p/wtr-003-1.webp"], "specs": [], "desc": {"intro": "عربة Z — عربة تقديم عصرية بعجلات، تجمع بين الأناقة والعملية. مثالية لصالونات الطعام والضيافة.", "feats": ["هيكل معدني بإطار ذهبي أو فضي", "عجلات صامتة سلسلة الحركة", "رفوف متعددة للتقديم", "جودة صناعة عالية"]}, "variants": null, "priceUsd": 153, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 126, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}];</script><script src="assets/app.js?v=20261212w1" defer></script><!-- carousel-js-added --><script>
+(function(){
+  document.querySelectorAll('[data-carousel]').forEach(function(car){
+    var track=car.querySelector('.track');
+    var prev=car.querySelector('.prev');
+    var next=car.querySelector('.next');
+    if(!track||!prev||!next) return;
+    function scrollBy(dir){
+      var item=track.querySelector('.item');
+      var w=item?item.offsetWidth+16:320;
+      track.scrollBy({left:dir*w*2,behavior:'smooth'});
+    }
+    prev.addEventListener('click',function(){
+      var rtl=document.documentElement.dir==='rtl';
+      scrollBy(rtl?1:-1);
+    });
+    next.addEventListener('click',function(){
+      var rtl=document.documentElement.dir==='rtl';
+      scrollBy(rtl?-1:1);
+    });
+  });
+})();
+</script>
+<script>
+window.PKGS = [{"id": "pkg-01", "name": {"ar": "صالون كلاسيكي", "en": "Classic Living Set", "tr": "Klasik Oturma Grubu"}, "tagline": {"ar": "طقم صالون كامل بالذهبي", "en": "Full gold-trimmed living set", "tr": "Altın detaylı tam oturma takımı"}, "hero_image": "wst-013-1.webp", "items": ["WST-013", "WTB1-3-001", "WMR-002", "WCL-004", "WLM-001", "WSH-001"], "wholesale_total": 651, "sale_unit_total": 1107, "sale_pkg_total": 911, "savings": 196}, {"id": "pkg-02", "name": {"ar": "صالون فاخر", "en": "Luxury Living Set", "tr": "Lüks Oturma Grubu"}, "tagline": {"ar": "الراحة الفخمة بتفاصيل فنية", "en": "Lavish comfort with artisanal details", "tr": "Sanatsal detaylarla lüks konfor"}, "hero_image": "wst-013-2.webp", "items": ["WST-013", "WTB1-3-028", "WMR-013", "WCL-009", "WLM-001"], "wholesale_total": 743, "sale_unit_total": 1263, "sale_pkg_total": 1040, "savings": 223}, {"id": "pkg-03", "name": {"ar": "صالون + طعام", "en": "Living + Dining", "tr": "Oturma + Yemek"}, "tagline": {"ar": "الطقمين الأساسيين لبيتك", "en": "Both essential sets for your home", "tr": "Eviniz için iki temel takım"}, "hero_image": "wst-013-1.webp", "items": ["WST-013", "WDT-001", "WMR-002", "WCL-001"], "wholesale_total": 795, "sale_unit_total": 1352, "sale_pkg_total": 1113, "savings": 239}, {"id": "pkg-04", "name": {"ar": "طعام كامل 7 قطع", "en": "Dining Set 7 pcs", "tr": "Yemek Takımı 7 parça"}, "tagline": {"ar": "طاولة طعام فاخرة + 6 كراسي", "en": "Luxury table + 6 chairs", "tr": "Lüks masa + 6 sandalye"}, "hero_image": "wdt-001-1.webp", "items": ["WDT-001", "WCN-004", "WMR-002", "WCL-001", "WLM-001"], "wholesale_total": 714, "sale_unit_total": 1214, "sale_pkg_total": 1000, "savings": 214}, {"id": "pkg-05", "name": {"ar": "طعام فاخر 9 قطع", "en": "Royal Dining 9 pcs", "tr": "Kraliyet Yemek 9 parça"}, "tagline": {"ar": "لعائلتك الكبيرة بفخامة ملكية", "en": "Royal elegance for large families", "tr": "Büyük aileler için kraliyet zarafeti"}, "hero_image": "wdt-009-1.webp", "items": ["WDT-009", "WCN-004", "WMR-013", "WCL-009"], "wholesale_total": 990, "sale_unit_total": 1683, "sale_pkg_total": 1386, "savings": 297}, {"id": "pkg-06", "name": {"ar": "ركن التلفزيون", "en": "TV Corner Set", "tr": "TV Köşesi Takımı"}, "tagline": {"ar": "طاولة TV + طاولات + ديكور", "en": "TV table + side tables + decor", "tr": "TV sehpası + yan sehpalar + dekor"}, "hero_image": "wtv-013-1.webp", "items": ["WTV-013", "WTB1-3-028", "WMR-013", "WCL-009", "WSH-004", "WLM-001"], "wholesale_total": 696, "sale_unit_total": 1183, "sale_pkg_total": 974, "savings": 209}, {"id": "pkg-07", "name": {"ar": "استقبال فاخر", "en": "Grand Entrance", "tr": "Lüks Giriş"}, "tagline": {"ar": "أول انطباع لضيوفك", "en": "First impression for your guests", "tr": "Misafirleriniz için ilk izlenim"}, "hero_image": "wcn-004-1.webp", "items": ["WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSH-004", "WTB1-005", "WDC-006"], "wholesale_total": 652, "sale_unit_total": 1108, "sale_pkg_total": 913, "savings": 195}, {"id": "pkg-08", "name": {"ar": "بلكونة كاملة", "en": "Full Balcony Set", "tr": "Tam Balkon Takımı"}, "tagline": {"ar": "متعة الهواء الطلق بأناقة", "en": "Outdoor elegance", "tr": "Dış mekan zarafeti"}, "hero_image": "wsw-008-1.webp", "items": ["WSW-008", "WSW-008", "WCH-006", "WCH-006", "WCH-006", "WTR-001", "WTB4-006"], "wholesale_total": 643, "sale_unit_total": 1093, "sale_pkg_total": 900, "savings": 193}, {"id": "pkg-09", "name": {"ar": "تلفزيون + استقبال", "en": "TV + Entrance", "tr": "TV + Giriş"}, "tagline": {"ar": "جمع بين الوظيفة والفخامة", "en": "Combining function and luxury", "tr": "İşlev ve lüks bir arada"}, "hero_image": "wtv-013-2.webp", "items": ["WTV-013", "WCN-004", "WMR-013", "WCL-009", "WSH-004", "WDC-006"], "wholesale_total": 705, "sale_unit_total": 1198, "sale_pkg_total": 987, "savings": 211}, {"id": "pkg-10", "name": {"ar": "العروسين الذهبي", "en": "Golden Newlyweds", "tr": "Altın Yeni Evliler"}, "tagline": {"ar": "بداية حياة مكتملة", "en": "A complete start to your life", "tr": "Hayatınıza tam bir başlangıç"}, "hero_image": "wst-013-1.webp", "items": ["WST-013", "WDT-001", "WTV-013", "WCN-004", "WMR-013", "WCL-009"], "wholesale_total": 1261, "sale_unit_total": 2144, "sale_pkg_total": 1765, "savings": 379}, {"id": "pkg-11", "name": {"ar": "العروسين الفاخر", "en": "Royal Newlyweds", "tr": "Kraliyet Yeni Evliler"}, "tagline": {"ar": "الفخامة بأعلى مستوى", "en": "Luxury at its finest", "tr": "En iyi lüks"}, "hero_image": "wdt-009-1.webp", "items": ["WST-013", "WDT-009", "WTV-013", "WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSW-008"], "wholesale_total": 1667, "sale_unit_total": 2834, "sale_pkg_total": 2334, "savings": 500}, {"id": "pkg-12", "name": {"ar": "ابن باكيجك", "en": "Build Your Own", "tr": "Kendi Takımını Oluştur"}, "tagline": {"ar": "اختر قطعك وحقق خصم 17.6% عند $900", "en": "Pick your pieces, unlock 17.6% off at $900", "tr": "Parçaları seç, $900'de %17.6 indirim"}, "hero_image": "custom.webp", "items": [], "custom": true, "wholesale_total": 0, "sale_unit_total": 0, "sale_pkg_total": 0, "savings": 0}];
+(function(){
+  // Resolve product to name+img from window.P (loaded by collections data) OR fallback to code
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-addpkg]');
+    if(!btn) return;
+    e.preventDefault();
+    var items = JSON.parse(btn.dataset.items || '[]');
+    var cart = [];
+    try{ cart = JSON.parse(localStorage.getItem('watad-order') || '[]'); } catch(_){}
+    items.forEach(function(code){
+      var ex = cart.find(function(x){ return x.code === code && x.photo === 0; });
+      if(ex){ ex.qty++; }
+      else{
+        var P = window.P || [];
+        var p = P.find(function(x){ return x.code === code; });
+        cart.push({
+          code: code,
+          name: p ? p.name : code,
+          img: p && p.imgs ? p.imgs[0] : '',
+          photo: 0,
+          qty: 1,
+          note: ''
+        });
+      }
+    });
+    try{ localStorage.setItem('watad-order', JSON.stringify(cart)); } catch(_){}
+    var n = cart.reduce(function(s,i){ return s + (i.qty||1); }, 0);
+    var cn = document.getElementById('cartn');
+    if(cn) cn.textContent = n;
+    var cb = document.getElementById('cartbtn');
+    if(cb){ cb.dataset.empty = 'false'; cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
+    var orig = btn.textContent;
+    btn.textContent = '✓';
+    btn.style.background = '#2a7a23';
+    setTimeout(function(){ btn.textContent = orig; btn.style.background = ''; }, 1500);
+  });
+})();
+</script>
+</body></html>

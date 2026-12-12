@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><!-- meta-pixel:start --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1678755086978155');fbq('track','PageView');
+// Auto-track WhatsApp clicks as Contact + Lead events
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('a[href*="wa.me/"],a[href*="whatsapp.com/"]').forEach(function(a){
+    a.addEventListener('click',function(){try{fbq('track','Contact');fbq('track','Lead');}catch(e){}});
+  });
+  // Auto-track product page views (any /p/<code>.html)
+  var m=location.pathname.match(/\/p\/([a-z0-9-]+)\.html$/i);
+  if(m){try{fbq('track','ViewContent',{content_ids:[m[1].toUpperCase()],content_type:'product'});}catch(e){}}
+  // Auto-track add-to-cart / order-submit buttons
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-addopts],[data-add],.add-btn');
+    if(t){try{fbq('track','AddToCart');}catch(err){}}
+    var o=e.target.closest('[data-o-send],button.o-send,.cta-submit-order');
+    if(o){try{fbq('track','InitiateCheckout');}catch(err){}}
+  });
+});</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1678755086978155&ev=PageView&noscript=1"/></noscript><!-- meta-pixel:end --><!-- gtm:start --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P4BJZT27"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-P4BJZT27');</script><!-- gtm:end -->
+<title>Altın Paketler | Watad — Lüks Mobilya</title>
+<meta name="description" content="Watad'ın 12 lüks mobilya paketini keşfedin. Tam setlerde %17.6'ya varan tasarruf.">
+<meta name="keywords" content="metal mobilya, metal sehpa, zigon sehpa, orta sehpa, dresuar, ayna, ferforje mobilya, İstanbul mobilya, gold sehpa">
+<link rel="canonical" href="https://watadlux.com/tr/packages.html">
+<link rel="alternate" hreflang="ar" href="https://watadlux.com/packages.html"><link rel="alternate" hreflang="tr" href="https://watadlux.com/tr/packages.html"><link rel="alternate" hreflang="en" href="https://watadlux.com/en/packages.html"><link rel="alternate" hreflang="x-default" href="https://watadlux.com/packages.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WATAD">
+<meta property="og:title" content="WATAD | İstanbul&#x27;dan Lüks Ev Mobilyaları – Sehpa, Dresuar, Ayna">
+<meta property="og:description" content="WATAD: metal zigon sehpa, orta sehpa, dresuar, ayna, sandalye ve dekorasyon. İstanbul üretimi, WhatsApp ile sipariş.">
+<meta property="og:url" content="https://watadlux.com/tr/index.html">
+<meta property="og:image" content="https://watadlux.com/img/og.jpg">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="icon" href="../img/favicon.ico" sizes="any"><link rel="icon" href="../img/brand/watad-icon-256.png" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="../img/brand/watad-icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261212w5">
+<!-- seo-enhance:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://watadlux.com/tr/"}]}</script><!-- seo-enhance:end -->
+<style>
+/* Packages page */
+.pkg-hero{position:relative;min-height:60vh;display:flex;align-items:center;background:linear-gradient(135deg,#1a1510 0%,#2a2117 100%);color:#fff;overflow:hidden}
+.pkg-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(212,168,85,.15) 0%,transparent 50%)}
+.pkg-hero .content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:80px 24px;width:100%;text-align:center}
+.pkg-hero .sub{display:inline-block;text-transform:uppercase;letter-spacing:4px;font-size:13px;color:#d4a855;font-weight:600;margin-bottom:20px}
+.pkg-hero h1{font-size:clamp(36px,6vw,64px);line-height:1.1;margin:0 0 16px;font-weight:800;background:linear-gradient(135deg,#d4a855 0%,#f5d892 50%,#b8945a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pkg-hero .lead{font-size:clamp(16px,2vw,19px);line-height:1.6;max-width:720px;margin:0 auto 32px;color:#d8d0c0}
+.pkg-hero .ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.pkg-hero .cta-primary{background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%);color:#1a1510;padding:16px 36px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 30px rgba(212,168,85,.4)}
+.pkg-hero .cta-secondary{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);color:#fff;padding:16px 32px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}
+
+.pkg-why{padding:48px 24px;background:#faf7f0}
+.pkg-why .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.pkg-why h2{font-size:28px;margin:0 0 32px;text-align:center;color:#2a2117}
+.pkg-why .cell{text-align:center;padding:20px}
+.pkg-why .ic{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#d4a855,#b8945a);display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:14px;color:#fff}
+.pkg-why .cell p{margin:0;color:#5a5346;font-size:15px;line-height:1.6}
+
+.pkg-grid-wrap{padding:60px 24px;background:#fff}
+.pkg-grid-wrap .inner{max-width:1200px;margin:0 auto}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+.pkg-card{position:relative;background:#fff;border:1px solid #efe9db;border-radius:18px;overflow:hidden;transition:all .3s;display:flex;flex-direction:column}
+.pkg-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(212,168,85,.2);border-color:#d4a855}
+.pkg-card .pic{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#faf7f0,#f0e9d5);position:relative}
+.pkg-card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pkg-card:hover .pic img{transform:scale(1.08)}
+.pkg-card .save-badge{position:absolute;top:16px;right:16px;background:#2a7a23;color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(42,122,35,.4)}
+html[dir="rtl"] .pkg-card .save-badge{right:auto;left:16px}
+.pkg-card .info{padding:24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.pkg-card h3{margin:0;font-size:22px;font-weight:700;color:#2a2117;line-height:1.3}
+.pkg-card .tag{color:#8a7b60;font-size:14px;margin:0;line-height:1.5}
+.pkg-card .items{background:#faf7f0;border-radius:10px;padding:12px 14px;margin:4px 0}
+.pkg-card .items .lbl{font-size:12px;color:#8a7b60;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;font-weight:600}
+.pkg-card .items .list{font-size:13px;color:#4a4036;line-height:1.7}
+.pkg-card .prices{margin-top:auto;padding-top:14px;border-top:1px solid #efe9db}
+.pkg-card .prices .old{font-size:13px;color:#999;text-decoration:line-through}
+.pkg-card .prices .new{font-size:28px;font-weight:800;color:#b8945a;letter-spacing:.5px;display:block}
+.pkg-card .prices .label{font-size:12px;color:#8a7b60;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600}
+.pkg-card .add-btn{margin-top:14px;background:linear-gradient(135deg,#d4a855,#b8945a);color:#fff;border:0;padding:14px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(212,168,85,.3)}
+.pkg-card .add-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(212,168,85,.45)}
+.pkg-card.custom{background:linear-gradient(135deg,#faf7f0 0%,#f0e9d5 100%);border:2px dashed #d4a855}
+.pkg-card.custom .pic{background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%);display:flex;align-items:center;justify-content:center}
+.pkg-card.custom .pic::before{content:"🧩";font-size:80px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15))}
+.pkg-card.custom .pic img{display:none}
+.pkg-card.custom .add-btn{background:#2a2117;color:#d4a855}
+
+.pkg-foot-note{background:#2a2117;color:#d8d0c0;padding:40px 24px;text-align:center}
+.pkg-foot-note p{margin:0 auto;max-width:720px;font-size:15px;line-height:1.7}
+.pkg-foot-note strong{color:#d4a855}
+
+@media (max-width:600px){
+  .pkg-grid{grid-template-columns:1fr;gap:20px}
+  .pkg-card .info{padding:20px}
+}
+</style>
+</head>
+<body><header class="top"><div class="wrap bar">
+<a class="logo" href="../tr/index.html" aria-label="WATAD"><img src="../img/brand/watad-logo.webp" alt="WATAD — وتد" class="logo-img"></a>
+<nav class="nav" id="nav">
+<a href="../tr/index.html" aria-current=page>Ana Sayfa</a>
+<div class="nav-ddwrap" id="ddwrap"><a class="dropdown-trigger" href="../tr/collections.html" aria-haspopup="true">Metal Mobilya<span class="caret">▾</span></a>
+<div class="nav-dd" id="megadd"><div class="nav-dd-inner">
+<div class="nav-dd-grid"><a class="dcat" href="../tr/c/dining-tables.html"><span>Yemek Masaları</span><span class="arr">→</span></a><button type="button" class="dcat" data-ddsub="WTB"><span>Orta ve Yan Sehpalar</span><span class="arr">→</span></button><a class="dcat" href="../tr/c/consoles.html"><span>Dresuar & Ayna</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/seating-sets.html"><span>Oturma Takımları</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/chairs.html"><span>Sandalyeler</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/mirrors.html"><span>Aynalar</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/clocks.html"><span>Saatler</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/lighting.html"><span>Aydınlatma</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/shelves.html"><span>Kitaplık & Raf</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/decor.html"><span>Aksesuar & Dekor</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/tv-units.html"><span>TV Üniteleri</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/swings.html"><span>Salıncaklar</span><span class="arr">→</span></a><a class="dcat" href="../tr/c/trolleys.html"><span>Servis Arabaları</span><span class="arr">→</span></a></div>
+<div class="nav-dd-sub">
+<button type="button" class="nav-dd-back" data-ddback>← Geri</button>
+<div class="nav-dd-sub-panel" data-ddsv="WTB"><h3><a href="../tr/c/coffee-side-tables.html">Orta ve Yan Sehpalar</a></h3><div class="plist"><a class="all" href="../tr/c/coffee-side-tables/all.html">Tümünü Görüntüle →</a><a href="../tr/c/coffee-side-tables/center-only.html">Tek Orta Sehpa</a><a href="../tr/c/coffee-side-tables/set-of-2.html">2'li Yan Sehpa</a><a href="../tr/c/coffee-side-tables/set-of-3.html">3'lü Yan Sehpa</a><a href="../tr/c/coffee-side-tables/single-tall-side.html">Tek Uzun Yan Sehpa</a><a href="../tr/c/coffee-side-tables/one-plus-one.html">Orta + 1 Yan</a><a href="../tr/c/coffee-side-tables/one-plus-two.html">Orta + 2 Yan</a><a href="../tr/c/coffee-side-tables/one-plus-three.html">Orta + 3 Yan</a><a href="../tr/c/coffee-side-tables/one-plus-four.html">Orta + 4 Yan</a></div></div>
+</div>
+</div></div>
+</div><div class="nav-ddwrap"><a class="dropdown-trigger" href="../wood.html" aria-haspopup="true">Ahşap Mobilya<span class="caret">▾</span></a><div class="nav-dd"><div class="nav-dd-inner"><div class="nav-dd-grid"><a class="dcat" href="../wood.html#WB"><span>Yatak Odaları</span><span class="arr">←</span></a><a class="dcat" href="../wood.html#WD"><span>Yemek Odaları</span><span class="arr">←</span></a><a class="dcat" href="../wood.html#WLB"><span>Lüks Yatak Odaları</span><span class="arr">←</span></a><a class="dcat" href="../wood.html#WLD"><span>Lüks Yemek Odaları</span><span class="arr">←</span></a></div></div></div></div>
+<a href="../tr/blog/index.html">Blog</a><a href="../tr/about.html">Hakkımızda</a>
+<a href="../tr/contact.html">İletişim</a>
+</nav>
+<div class="tools"><a class="qbtn" href="https://wa.me/905314532317?text=Fiyat%20teklifi%20al%20%E2%80%93%20WATAD">Fiyat teklifi al</a><div class="langs"><a href="../index.html" lang="ar">AR</a><a href="../tr/index.html" lang="tr" aria-current=true>TR</a><a href="../en/index.html" lang="en">EN</a></div>
+<a class="wa-btn" href="https://wa.me/905314532317?text=Merhaba%20WATAD%2C%20%C5%9Fu%20%C3%BCr%C3%BCn%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg></a>
+<button class="burger" aria-label="menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</div></header><main>
+<section class="pkg-hero">
+  <div class="content">
+    <span class="sub">✨ Rekabetçi fiyatlarla tam mobilya</span>
+    <h1>Altın Paketler</h1>
+    <p class="lead">Hazır paket seçin veya kendi paketinizi oluşturun. Sepetiniz 900 dolara ulaştığında otomatik %17.6 indirim kazanırsınız.</p>
+    <div class="ctas">
+      <a href="#packages" class="cta-primary">Paketlere Göz At ↓</a>
+      <a href="collections.html" class="cta-secondary">Paketini Oluştur</a>
+    </div>
+  </div>
+</section>
+
+<section class="pkg-why">
+  <div class="grid">
+    <div class="cell"><div class="ic">💎</div><p>Toplam fiyatın %17.6'sına kadar tasarruf</p></div>
+    <div class="cell"><div class="ic">🎨</div><p>Parçalar arasında mükemmel uyum</p></div>
+    <div class="cell"><div class="ic">📦</div><p>Birleşik nakliye ve lüks paketleme</p></div>
+  </div>
+</section>
+
+<section class="pkg-grid-wrap" id="packages">
+  <div class="inner">
+    <div class="pkg-grid">
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wst-013-1.webp" alt="Klasik Oturma Grubu" loading="lazy">
+    <span class="save-badge">Tasarruf $196</span>
+  </div>
+  <div class="info">
+    <h3>Klasik Oturma Grubu</h3>
+    <p class="tag">Altın detaylı tam oturma takımı</p>
+    <div class="items">
+      <div class="lbl">İçerik (6 parça)</div>
+      <div class="list" dir="ltr">WST-013 · WTB1-3-001 · WMR-002 · WCL-004 · WLM-001 · WSH-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$1107</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$911</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-01' data-items='["WST-013", "WTB1-3-001", "WMR-002", "WCL-004", "WLM-001", "WSH-001"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wst-013-2.webp" alt="Lüks Oturma Grubu" loading="lazy">
+    <span class="save-badge">Tasarruf $223</span>
+  </div>
+  <div class="info">
+    <h3>Lüks Oturma Grubu</h3>
+    <p class="tag">Sanatsal detaylarla lüks konfor</p>
+    <div class="items">
+      <div class="lbl">İçerik (5 parça)</div>
+      <div class="list" dir="ltr">WST-013 · WTB1-3-028 · WMR-013 · WCL-009 · WLM-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$1263</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$1040</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-02' data-items='["WST-013", "WTB1-3-028", "WMR-013", "WCL-009", "WLM-001"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wst-013-1.webp" alt="Oturma + Yemek" loading="lazy">
+    <span class="save-badge">Tasarruf $239</span>
+  </div>
+  <div class="info">
+    <h3>Oturma + Yemek</h3>
+    <p class="tag">Eviniz için iki temel takım</p>
+    <div class="items">
+      <div class="lbl">İçerik (4 parça)</div>
+      <div class="list" dir="ltr">WST-013 · WDT-001 · WMR-002 · WCL-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$1352</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$1113</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-03' data-items='["WST-013", "WDT-001", "WMR-002", "WCL-001"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wdt-001-1.webp" alt="Yemek Takımı 7 parça" loading="lazy">
+    <span class="save-badge">Tasarruf $214</span>
+  </div>
+  <div class="info">
+    <h3>Yemek Takımı 7 parça</h3>
+    <p class="tag">Lüks masa + 6 sandalye</p>
+    <div class="items">
+      <div class="lbl">İçerik (5 parça)</div>
+      <div class="list" dir="ltr">WDT-001 · WCN-004 · WMR-002 · WCL-001 · WLM-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$1214</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$1000</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-04' data-items='["WDT-001", "WCN-004", "WMR-002", "WCL-001", "WLM-001"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wdt-009-1.webp" alt="Kraliyet Yemek 9 parça" loading="lazy">
+    <span class="save-badge">Tasarruf $297</span>
+  </div>
+  <div class="info">
+    <h3>Kraliyet Yemek 9 parça</h3>
+    <p class="tag">Büyük aileler için kraliyet zarafeti</p>
+    <div class="items">
+      <div class="lbl">İçerik (4 parça)</div>
+      <div class="list" dir="ltr">WDT-009 · WCN-004 · WMR-013 · WCL-009</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$1683</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$1386</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-05' data-items='["WDT-009", "WCN-004", "WMR-013", "WCL-009"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wtv-013-1.webp" alt="TV Köşesi Takımı" loading="lazy">
+    <span class="save-badge">Tasarruf $209</span>
+  </div>
+  <div class="info">
+    <h3>TV Köşesi Takımı</h3>
+    <p class="tag">TV sehpası + yan sehpalar + dekor</p>
+    <div class="items">
+      <div class="lbl">İçerik (6 parça)</div>
+      <div class="list" dir="ltr">WTV-013 · WTB1-3-028 · WMR-013 · WCL-009 · WSH-004 · WLM-001</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$1183</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$974</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-06' data-items='["WTV-013", "WTB1-3-028", "WMR-013", "WCL-009", "WSH-004", "WLM-001"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wcn-004-1.webp" alt="Lüks Giriş" loading="lazy">
+    <span class="save-badge">Tasarruf $195</span>
+  </div>
+  <div class="info">
+    <h3>Lüks Giriş</h3>
+    <p class="tag">Misafirleriniz için ilk izlenim</p>
+    <div class="items">
+      <div class="lbl">İçerik (7 parça)</div>
+      <div class="list" dir="ltr">WCN-004 · WMR-013 · WCL-009 · WLM-001 · WSH-004 · WTB1-005 · WDC-006</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$1108</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$913</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-07' data-items='["WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSH-004", "WTB1-005", "WDC-006"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wsw-008-1.webp" alt="Tam Balkon Takımı" loading="lazy">
+    <span class="save-badge">Tasarruf $193</span>
+  </div>
+  <div class="info">
+    <h3>Tam Balkon Takımı</h3>
+    <p class="tag">Dış mekan zarafeti</p>
+    <div class="items">
+      <div class="lbl">İçerik (7 parça)</div>
+      <div class="list" dir="ltr">WSW-008 · WSW-008 · WCH-006 · WCH-006 · WCH-006 · WTR-001 · WTB4-006</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$1093</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$900</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-08' data-items='["WSW-008", "WSW-008", "WCH-006", "WCH-006", "WCH-006", "WTR-001", "WTB4-006"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wtv-013-2.webp" alt="TV + Giriş" loading="lazy">
+    <span class="save-badge">Tasarruf $211</span>
+  </div>
+  <div class="info">
+    <h3>TV + Giriş</h3>
+    <p class="tag">İşlev ve lüks bir arada</p>
+    <div class="items">
+      <div class="lbl">İçerik (6 parça)</div>
+      <div class="list" dir="ltr">WTV-013 · WCN-004 · WMR-013 · WCL-009 · WSH-004 · WDC-006</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$1198</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$987</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-09' data-items='["WTV-013", "WCN-004", "WMR-013", "WCL-009", "WSH-004", "WDC-006"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wst-013-1.webp" alt="Altın Yeni Evliler" loading="lazy">
+    <span class="save-badge">Tasarruf $379</span>
+  </div>
+  <div class="info">
+    <h3>Altın Yeni Evliler</h3>
+    <p class="tag">Hayatınıza tam bir başlangıç</p>
+    <div class="items">
+      <div class="lbl">İçerik (6 parça)</div>
+      <div class="list" dir="ltr">WST-013 · WDT-001 · WTV-013 · WCN-004 · WMR-013 · WCL-009</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$2144</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$1765</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-10' data-items='["WST-013", "WDT-001", "WTV-013", "WCN-004", "WMR-013", "WCL-009"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card">
+  <div class="pic">
+    <img src="../img/p/wdt-009-1.webp" alt="Kraliyet Yeni Evliler" loading="lazy">
+    <span class="save-badge">Tasarruf $500</span>
+  </div>
+  <div class="info">
+    <h3>Kraliyet Yeni Evliler</h3>
+    <p class="tag">En iyi lüks</p>
+    <div class="items">
+      <div class="lbl">İçerik (8 parça)</div>
+      <div class="list" dir="ltr">WST-013 · WDT-009 · WTV-013 · WCN-004 · WMR-013 · WCL-009 · WLM-001 · WSW-008</div>
+    </div>
+    <div class="prices">
+      <div class="label">Ayrı ayrı alınırsa: <span class="old" dir="ltr">$2834</span></div>
+      <div class="label" style="margin-top:6px">Paket fiyatı</div>
+      <span class="new" dir="ltr">$2334</span>
+    </div>
+    <button type="button" class="add-btn" data-addpkg='pkg-11' data-items='["WST-013", "WDT-009", "WTV-013", "WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSW-008"]'>Paketi sepete ekle +</button>
+  </div>
+</article>
+
+<article class="pkg-card custom">
+  <div class="pic"></div>
+  <div class="info">
+    <h3>Kendi Takımını Oluştur</h3>
+    <p class="tag">Parçaları seç, $900'de %17.6 indirim</p>
+    <div style="margin-top:auto">
+      <a href="collections.html" class="add-btn" style="text-decoration:none;display:block;text-align:center">Paketini Oluştur →</a>
+    </div>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="pkg-foot-note">
+  <p>🚚 <strong>Ambalaj dahil · Nakliye ülkeye göre</strong></p>
+</section>
+</main><footer class="foot"><div class="wrap fgrid">
+<div><a class="logo" href="../tr/index.html"><img src="../img/brand/watad-logo.webp" alt="WATAD — وتد" class="logo-img"></a><p>İstanbul'dan lüks ev mobilyaları.</p></div>
+<div><h3>Koleksiyonlar</h3><div class="flinks"><a href="../tr/c/dining-tables.html">Yemek Masaları</a><a href="../tr/c/coffee-side-tables.html">Orta ve Yan Sehpalar</a><a href="../tr/c/consoles.html">Dresuar & Ayna</a><a href="../tr/c/seating-sets.html">Oturma Takımları</a><a href="../tr/c/chairs.html">Sandalyeler</a><a href="../tr/c/mirrors.html">Aynalar</a><a href="../tr/c/clocks.html">Saatler</a><a href="../tr/c/lighting.html">Aydınlatma</a><a href="../tr/c/shelves.html">Kitaplık & Raf</a><a href="../tr/c/decor.html">Aksesuar & Dekor</a><a href="../tr/c/tv-units.html">TV Üniteleri</a><a href="../tr/c/swings.html">Salıncaklar</a><a href="../tr/c/trolleys.html">Servis Arabaları</a></div></div>
+<div><h3>Politikalarımız</h3><div class="flinks one"><a href="../tr/policy.html">İptal ve iade politikası</a></div></div>
+<div><h3>İletişim</h3><p dir="ltr" class="ph"><a href="https://wa.me/905314532317?text=Merhaba%20WATAD%2C%20%C5%9Fu%20%C3%BCr%C3%BCn%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum">+90 531 453 23 17</a></p><p>İstanbul, Türkiye</p></div>
+</div><div class="wrap small">© 2026 WATAD · Tüm hakları saklıdır</div></footer><dialog id="pd" class="pd"></dialog><button id="cartbtn" class="cartbtn" type="button" aria-label="سلة المشتريات"><svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg><span class="ct"></span><b id="cartn">0</b></button><dialog id="cart" class="cart"></dialog><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "name": "WATAD – وتد", "url": "https://watadlux.com/tr/index.html", "logo": "https://watadlux.com/img/favicon.svg", "image": "https://watadlux.com/img/og.jpg", "telephone": "+905314532317", "address": {"@type": "PostalAddress", "addressLocality": "Istanbul", "addressCountry": "TR"}, "areaServed": ["TR", "Middle East"]}</script><script>window.UI={"photo_n": "Fotoğraf", "pick_photo": "İstediğiniz renkteki fotoğrafa dokunun", "top": "Tabla", "fabric_l": "Kumaş", "fabric_v": "Baby face – renk fotoğraftaki gibi", "color_photo": "Renk: fotoğraf no.", "set": "Parça", "base": "Gövde", "base_v": "Boyalı metal", "close": "Kapat", "wa_hi": "Merhaba WATAD, şu ürün hakkında bilgi almak istiyorum", "none": "Bu arama için sonuç yok.", "add": "Siparişe ekle", "added": "Eklendi", "my_order": "Siparişim", "empty_cart": "Siparişinizde henüz parça yok. Herhangi bir parçada «Siparişe ekle»ye dokunun.", "qty": "Adet", "frame": "Gövde rengi", "gold": "Altın", "silver": "Gümüş", "remove": "Kaldır", "o_note": "Not (isteğe bağlı)", "o_name": "Ad Soyad", "o_city": "Şehir ve ülke", "o_send": "Siparişi WhatsApp ile Gönder", "o_clear": "Siparişi temizle", "o_head": "WATAD sitesinden yeni sipariş", "frame_note": "Gövde altın veya gümüş renkte mevcuttur.", "ask": "Ürün hakkında sor", "o_need_info": "Göndermeden önce lütfen ad ve ülke bilgisini doldurun", "o_dup": "Bu sipariş az önce gönderildi. Tekrar göndermeden önce bir şeyi değiştirin.", "o_clear_confirm": "Sepeti tamamen temizlemek istiyor musunuz?", "o_sending": "Gönderiliyor...", "o_send_fail": "Sipariş gönderilemedi. Lütfen tekrar deneyin.", "wa": "905314532317", "pol_agree": "Siparişi göndererek kabul ediyorum:", "pol_t": "İptal ve iade politikası", "pol_href": "../policy.html"};window.P=[{"code": "WDT-001", "cat": "Yemek Masaları", "name": "Oval HKC Yemek Masası + 6 Sandalye Takımı - Altın Borulu Taban", "set": "7", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wdt-001-1.webp", "../img/p/wdt-001-2.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "180 cm"}, {"s": "", "l": "Genişlik", "v": "90 cm"}, {"s": "", "l": "Yükseklik", "v": "75 cm"}], "desc": {"intro": "Avrupa klasik tasarımlı lüks yemek masası takımı (masa + **6 kadife sandalye**). **Masa**: 6 kişiyi ağırlayan oval HKC tabla, sanatsal altın sarkık boru taban (orgue / org boruları) üzerinde. **Sandalyeler**: yüksek sırtlı 6 kadife sandalye, kumaş rengi isteğe göre. İki lüks HKC seçeneğiyle mevcut: **siyah** damarlı beyaz veya **altın** damarlı beyaz.", "feats": ["Tam takım: masa + 6 kadife sandalye", "Lüks doğal oval HKC tabla", "Sarkık metal borulardan sanatsal altın taban (orgue)", "Yüksek sırtlı 6 kadife sandalye, kumaş rengi isteğe göre", "Masa ölçüsü: 180 × 90 × 75 cm", "İki HKC seçeneği ", "Yüksek kaliteli dayanıklı metal gövde"]}, "variants": null, "priceUsd": 687, "priceSubUsd": {"big": 238, "small": null, "chair": 75, "flex": true}, "priceUsdPkg": 566, "priceSubUsdPkg": {"big": 196, "small": null, "chair": 62}}, {"code": "WCN-001", "cat": "Dresuar & Ayna", "name": "Vazo Dresuar", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wcn-001-1.webp", "../img/p/wcn-001-2.webp", "../img/p/wcn-001-3.webp"], "specs": [], "desc": {"intro": "Vazo Dresuar — Modern ve lüks dresuar; sabit kalıp zarif tasarım. Girişler ve salonlar için idealdir.", "feats": ["Altın veya gümüş çerçeveli metal gövde (seçime göre)", "Hazır kalıplardan sabit ölçüler", "Yüksek kalite işçilik", "Zarif son dokunuşlar"]}, "variants": null, "priceUsd": 280, "priceSubUsd": {"big": 221, "small": 60, "chair": null, "flex": true}, "priceUsdPkg": 231, "priceSubUsdPkg": {"big": 182, "small": 49, "chair": null}}, {"code": "WST-002", "cat": "Oturma Takımları", "name": "Scallop Kadife Oturma Takımı + Altın Sehpa (Kanepe + 2 Koltuk)", "set": "4", "frame": false, "tops": [], "fabric": true, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wst-002-1.webp", "../img/p/wst-002-2.webp", "../img/p/wst-002-3.webp", "../img/p/wst-002-4.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "150 cm"}, {"s": "", "l": "Derinlik", "v": "75 cm"}, {"s": "", "l": "Yükseklik", "v": "85 cm"}], "desc": {"intro": "Zarif **scallop (istiridye)** tasarımlı lüks oturma takımı — 2'li kanepe + 2 koltuk + altın cam sehpa. **Tasarım**: dalgalanmış istiridye yaprağı şeklinde sırt, dikey altın çizgiler, yumuşak kadife, ince konik altın ayaklar. **Sehpa**: dikey çubuklu altın gövde ve cam tabla. 2 renkte mevcut: **lüks mor** veya **koyu lacivert-gri**. Seçkin salonlar, modern kafeler ve lüks salonlar için uygundur.", "feats": ["Tam takım: 2'li kanepe + 2 koltuk + altın sehpa", "Altın çizgili ayırt edici scallop tasarım", "Yüksek kaliteli yumuşak kadife", "Zarif ince konik altın ayaklar", "Cam tablalı altın sehpa", "İki renk (mor / lacivert-gri)", "Salon, kafe ve salonlar için uygun"]}, "variants": null, "priceUsd": 416, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 343, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSW-001", "cat": "Salıncaklar", "name": "Salıncak", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wsw-001-1.webp"], "specs": [{"s": "", "l": "Ölçüler", "v": "115 × 80 cm"}, {"s": "", "l": "Yükseklik", "v": "190 cm"}], "desc": {"intro": "Parlak metal borulardan cesur yuvarlak tasarımlı lüks tekli salıncak. Kavisli taban sağlam ve dengelidir; yaylı asılı koltuk sakin ve akıcı sallanma sağlar. Rahat oturma ve sırt minderleri. Lüks teraslar, Akdeniz bahçeleri ve balkon dinlenme köşeleri için idealdir.", "feats": ["Paslanmaz parlak metal gövde", "Ağır dengeli yuvarlak taban", "Üst yayla sakin ve akıcı sallanma", "Çıkarılabilir rahat minderler", "Dış mekana uygun (teras, bahçe, balkon)", "150 kg'a kadar dayanıklı"]}, "variants": null, "priceUsd": 245, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 202, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTV-001", "cat": "TV Üniteleri", "name": "Şömine Görünümlü LED Ekranlı Lüks TV Ünitesi + Altın Çubuklar ve Yuvarlak Aynalar", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wtv-001-1.webp", "../img/p/wtv-001-2.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "200 cm"}, {"s": "", "l": "Derinlik", "v": "40 cm"}, {"s": "", "l": "Yükseklik", "v": "55 cm"}], "desc": {"intro": "Zarif modern tasarımlı lüks TV ünitesi **şömine görünümlü dahili LED ekranla** (sanal alev ve kor) — sadece dekoratif, gerçek ateş veya ısı yoktur. **Tasarım**: dikey yoğun düzenlenmiş **altın metal çubuklardan** gövde, derinlik ve yansıma katan yanlardaki **2 yuvarlak ayna**. **Üst tabla**: parlak bronz temperli cam. **Orta**: 90 cm boyutunda LED ekran, şömine görüntüsünü yalnızca görsel olarak gösterir — 220V elektrikle çalışır, tamamen güvenlidir. Modern salonlar ve seçkin daireler için idealdir.", "feats": ["Şömine görünümlü LED ekran (sanal alev ve kor)", "Yalnızca dekoratif — ateş veya ısı yok", "220V elektrikle çalışır", "Altın metal çubuklu gövde", "Bronz temperli cam üst tabla", "Yanlarda 2 yuvarlak ayna", "Gövde rengi: altın", "Ölçü: 200 × 40 × 55 cm", "Modern salonlar ve kış atmosferleri için ideal"]}, "variants": null, "priceUsd": 221, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 182, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WCN-012", "cat": "Dresuar & Ayna", "name": "Çizgili Dresuar", "set": "1+1", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wcn-012-1.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Dikdörtgen"}, {"s": "", "l": "Ölçüler", "v": "96×35 cm"}, {"s": "", "l": "Yükseklik", "v": "80 cm"}], "desc": {"intro": "Çizgili Dresuar — Modern ve lüks dresuar; sabit kalıp zarif tasarım. Girişler ve salonlar için idealdir.", "feats": ["Altın veya gümüş çerçeveli metal gövde (seçime göre)", "Hazır kalıplardan sabit ölçüler", "Yüksek kalite işçilik", "Zarif son dokunuşlar"]}, "variants": null, "priceUsd": 85, "priceSubUsd": {"big": 85, "small": null, "chair": null, "flex": true}, "priceUsdPkg": 70, "priceSubUsdPkg": {"big": 70, "small": null, "chair": null}}, {"code": "WSW-002", "cat": "Salıncaklar", "name": "Salıncak", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wsw-002-1.webp"], "specs": [{"s": "", "l": "Ölçüler", "v": "95 × 75 cm"}, {"s": "", "l": "Yükseklik", "v": "195 cm"}], "desc": {"intro": "Klasik ve zarif damla (teardrop) tasarımlı tekli salıncak — en çok tercih edilen salıncak formlarından biri. Damla şeklini oluşturan zarif eğri metal kaburgalar ve derin dolgun minderlerle oturma. Dengeli ağır taban ve üst yayla akıcı sallanma. Hem iç hem dış mekan için idealdir.", "feats": ["Klasik damla (teardrop) tasarım", "Zarif kaburgalı metal gövde", "Dolgun minderli derin oturma", "Ağır dengeli taban", "Üst yayla akıcı sallanma", "İç ve dış mekana uygun", "150 kg'a kadar dayanıklı"]}, "variants": null, "priceUsd": 245, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 202, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WDT-007", "cat": "Yemek Masaları", "name": "Krem HKC Oval Yemek Masası + 8 Kahverengi Kadife Sandalye Takımı - Altın Borulu Taban", "set": "9", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wdt-007-1.webp", "../img/p/wdt-007-2.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "200 cm"}, {"s": "", "l": "Genişlik", "v": "110 cm"}, {"s": "", "l": "Yükseklik", "v": "75 cm"}], "desc": {"intro": "Uyumlu sıcak Avrupa tasarımlı büyük lüks yemek masası takımı (masa + **8 kadife sandalye**). **Masa**: ince damarlı **oval krem-bej HKC tabla**, sanatsal altın sarkık boru taban (orgue) üzerinde. **Sandalyeler**: dikey **channel-tufting** sırtlı 8 **kahverengi-toprak** kadife sandalye, masa tabanına uyumlu sarkık altın boru ayaklar. Sıcak toprak hisli uyumlu takım; davetler ve kalabalık aileler için idealdir.", "feats": ["Tam takım: masa + 8 kadife sandalye", "Oval krem-bej HKC tabla", "Sarkık borulardan altın taban (orgue)", "Dikey channel-tufting sırtlı 8 kahverengi kadife sandalye", "Masayla uyumlu sarkık altın boru ayaklar", "Masa ölçüsü: 200 × 110 × 75 cm", "8 kişiyi rahatça ağırlar", "Sandalye kumaş rengi isteğe göre"]}, "variants": null, "priceUsd": 721, "priceSubUsd": {"big": 272, "small": null, "chair": 75, "flex": true}, "priceUsdPkg": 594, "priceSubUsdPkg": {"big": 224, "small": null, "chair": 62}}, {"code": "WMR-001", "cat": "Aynalar", "name": "Ayna", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wmr-001-1.webp", "../img/p/wmr-001-2.webp", "../img/p/wmr-001-3.webp", "../img/p/wmr-001-4.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Yuvarlak"}, {"s": "", "l": "Çap", "v": "90 cm"}], "desc": {"intro": "Ayna — Modern tasarımlı lüks duvar aynası; mekana derinlik ve parıltı katar. Giriş ve oturma odaları için idealdir.", "feats": ["Altın veya gümüş lüks metal çerçeve", "Yüksek kalite ayna camı", "Duvara asmaya hazır", "Modern şık tasarım"]}, "variants": null, "priceUsd": 60, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 49, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WDT-002", "cat": "Yemek Masaları", "name": "Siyah HKC Oval Yemek Masası + 6 Sandalye Takımı - Altın Borulu Taban", "set": "7", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wdt-002-1.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "180 cm"}, {"s": "", "l": "Genişlik", "v": "90 cm"}, {"s": "", "l": "Yükseklik", "v": "75 cm"}], "desc": {"intro": "Klasik dramatik hisli lüks yemek masası takımı (masa + **6 kadife sandalye**). **Masa**: oval siyah HKC tabla, sanatsal altın sarkık boru taban (orgue) üzerinde. **Sandalyeler**: yüksek sırtlı 6 kadife sandalye, kumaş rengi isteğe göre. Siyah renk klasik seçkin bir lüks his verir.", "feats": ["Tam takım: masa + 6 kadife sandalye", "Doğal siyah HKC tabla", "Sarkık metal borulardan sanatsal altın taban (orgue)", "Yüksek sırtlı 6 kadife sandalye, kumaş rengi isteğe göre", "Masa ölçüsü: 180 × 90 × 75 cm", "Klasik lüks his veren siyah renk", "Yüksek kaliteli dayanıklı metal gövde"]}, "variants": null, "priceUsd": 687, "priceSubUsd": {"big": 238, "small": null, "chair": 75, "flex": true}, "priceUsdPkg": 566, "priceSubUsdPkg": {"big": 196, "small": null, "chair": 62}}, {"code": "WTB1-001", "cat": "Orta ve Yan Sehpalar", "name": "İç İçe Geçmiş Halkalı Çerçeveli Dairesel Orta Sehpa", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wtb1-001-1.webp", "../img/p/wtb1-001-2.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Yuvarlak"}, {"s": "", "l": "Çap", "v": "80 cm"}, {"s": "", "l": "Yükseklik", "v": "45 cm"}], "desc": {"intro": "**Özel dairesel orta sehpa** cesur sanatsal tasarımla — **iç içe geçmiş halkalı metal çerçeve** (interwoven rings) dinamik açık küre şekli oluşturur. **Tabla iki seçenekle mevcut**: HKC (yüksek kaliteli sinterlenmiş seramik) veya bronz temperli cam. **Gövde rengi müşteri seçimine göre**: altın, krom gümüş veya beyaz. Modern salonlar için özel sanatsal parça.", "feats": ["Sanatsal iç içe geçmiş halkalı çerçeve tasarımı (interwoven rings)", "Dinamik açık küre şekli", "Tabla için iki seçenek: HKC veya bronz temperli cam", "HKC tabla rengi seçime göre (beyaz, gri, siyah, bej vb.)", "Gövde rengi müşteri seçimine göre: altın, krom gümüş veya beyaz", "Modern salonlar için özel sanatsal parça"]}, "variants": null, "priceUsd": 102, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 84, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTB1-002", "cat": "Orta ve Yan Sehpalar", "name": "Dereceli Dikey Ayaklı Metal Çerçeveli Dikdörtgen Orta Sehpa", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wtb1-002-1.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Dikdörtgen"}, {"s": "", "l": "Ölçüler", "v": "96×70 cm"}, {"s": "", "l": "Yükseklik", "v": "45 cm"}], "desc": {"intro": "Zarif modern tasarımlı **dikdörtgen orta sehpa** — **dereceli dikey ayaklı metal çerçeve** (stepped vertical rods) üzerine parlak **bronz temperli cam tabla**, farklı yüksekliklerde dikey ayaklar özel bir görsel ritim verir + **alt bronz cam raf** depolama ve dekor için. **Gövde rengi müşteri seçimine göre**: altın, krom gümüş veya beyaz. Lüks modern salonlar için uygundur.", "feats": ["Dereceli dikey ayaklı tasarım (stepped vertical rods)", "Parlak bronz temperli cam tabla", "Alt bronz cam raf", "Dayanıklı metal çerçeve", "Gövde rengi müşteri seçimine göre: altın, krom gümüş veya beyaz", "Lüks modern salonlar için uygun"]}, "variants": null, "priceUsd": 128, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 105, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTB1-003", "cat": "Orta ve Yan Sehpalar", "name": "Sanatsal Eğimli Kemerli Metal Çerçeveli Dikdörtgen Orta Sehpa", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wtb1-003-1.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Kare"}, {"s": "", "l": "Ölçüler", "v": "80×80 cm"}, {"s": "", "l": "Yükseklik", "v": "45 cm"}], "desc": {"intro": "Özel sanatsal tasarımlı **dikdörtgen orta sehpa** — **ardışık eğimli kemerli metal çerçeve** üzerine parlak **bronz temperli cam tabla**, güzel dinamik hareket oluşturur. **Gövde rengi müşteri seçimine göre**: altın, krom gümüş veya beyaz. Lüks salonlar için özel sanatsal parça.", "feats": ["Sanatsal ardışık eğimli kemer tasarımı", "Parlak bronz temperli cam tabla", "Dayanıklı metal çerçeve", "Dinamik görsel hareket", "Gövde rengi müşteri seçimine göre: altın, krom gümüş veya beyaz", "Özel sanatsal parça"]}, "variants": null, "priceUsd": 102, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 84, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WCN-002", "cat": "Dresuar & Ayna", "name": "Güneşli Dresuar", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wcn-002-1.webp", "../img/p/wcn-002-2.webp"], "specs": [], "desc": {"intro": "Güneşli Dresuar — Modern ve lüks dresuar; sabit kalıp zarif tasarım. Girişler ve salonlar için idealdir.", "feats": ["Altın veya gümüş çerçeveli metal gövde (seçime göre)", "Hazır kalıplardan sabit ölçüler", "Yüksek kalite işçilik", "Zarif son dokunuşlar"]}, "variants": null, "priceUsd": 255, "priceSubUsd": {"big": 196, "small": 60, "chair": null, "flex": true}, "priceUsdPkg": 210, "priceSubUsdPkg": {"big": 161, "small": 49, "chair": null}}, {"code": "WCN-003", "cat": "Dresuar & Ayna", "name": "Şelale Dresuar", "set": "1+1", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wcn-003-1.webp"], "specs": [{"s": "", "l": "Konsol", "v": "120×37 × Yük. 80 cm"}, {"s": "", "l": "Ayna", "v": "90 cm"}], "desc": {"intro": "Şelale Dresuar — Modern ve lüks dresuar; sabit kalıp zarif tasarım. Girişler ve salonlar için idealdir.", "feats": ["Altın veya gümüş çerçeveli metal gövde (seçime göre)", "Hazır kalıplardan sabit ölçüler", "Yüksek kalite işçilik", "Zarif son dokunuşlar"]}, "variants": null, "priceUsd": 168, "priceSubUsd": {"big": 109, "small": 60, "chair": null, "flex": true}, "priceUsdPkg": 139, "priceSubUsdPkg": {"big": 90, "small": 49, "chair": null}}, {"code": "WST-001", "cat": "Oturma Takımları", "name": "Örgü Dolgun Kadife Oturma Takımı - Altın Çerçeve (Kanepe + 2 Koltuk)", "set": "3", "frame": false, "tops": [], "fabric": true, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wst-001-1.webp", "../img/p/wst-001-2.webp", "../img/p/wst-001-3.webp", "../img/p/wst-001-4.webp", "../img/p/wst-001-5.webp", "../img/p/wst-001-6.webp"], "specs": [{"s": "", "l": "İkili kanepe", "v": "130×60 × Yük. 85 cm"}, {"s": "", "l": "Sandalyeler", "v": "65×65 × Yük. 85 cm"}], "desc": {"intro": "Ayırt edici **örgü dolgun (woven puffy)** tasarımlı lüks oturma takımı — 2'li kanepe + 2 koltuk. **Tasarım**: iç içe örülmüş dolgun kadife yastıklar şeklinde sırt ve oturma, çevresinde belirgin **altın çerçeve**, ince konik altın ayaklar. Yumuşak ve lüks his. **6 lüks renkte** mevcut: kırmızı, lacivert, gri, pembe, siyah, krem. Modern salonlar ve seçkin kafeler için uygundur.", "feats": ["Tam takım: 2'li kanepe + 2 koltuk", "Benzersiz örgü dolgun tasarım", "Yüksek kaliteli yumuşak dolgun kadife", "Belirgin altın çerçeve", "Zarif ince konik altın ayaklar", "6 lüks renk seçeneği", "Salon ve kafeler için uygun"]}, "variants": null, "priceUsd": 264, "priceSubUsd": {"big": 97, "small": null, "chair": 83, "flex": true}, "priceUsdPkg": 217, "priceSubUsdPkg": {"big": 80, "small": null, "chair": 69}}, {"code": "WCH-002", "cat": "Sandalyeler", "name": "Yüksek Sırtlı Altın Tel Sandalye", "set": "2", "frame": false, "tops": [], "fabric": true, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wch-002-1.webp", "../img/p/wch-002-2.webp", "../img/p/wch-002-3.webp"], "specs": [{"s": "", "l": "Genişlik", "v": "50 cm"}, {"s": "", "l": "Derinlik", "v": "55 cm"}, {"s": "", "l": "Yükseklik", "v": "90 cm"}], "desc": {"intro": "Yüksek sırtlı altın metal tellerle sanatsal modern yemek sandalyesi. İki şekilde mevcut: dikey tellerle üçgen (yelken) sırt veya çapraz tellerle ızgara (grid) sırt. Oturma yumuşak kadifeyle kaplıdır; altın akıcı taban veya çapraz Eiffel ayaklar. Modern salonlar ve sanatsal ofisler için minimal-endüstriyel tasarım. Çift olarak satılır.", "feats": ["Altın tellerle yüksek sırt", "Üçgen veya ızgara tasarımı mevcut", "Yumuşak kadife oturma", "Dengeli altın taban", "Modern minimal-endüstriyel tasarım", "Çift olarak satılır (2 sandalye)"]}, "variants": null, "priceUsd": 75, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 62, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WCH-003", "cat": "Sandalyeler", "name": "Altın Klasik Sandalye", "set": "2", "frame": false, "tops": [], "fabric": true, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wch-003-1.webp", "../img/p/wch-003-2.webp"], "specs": [{"s": "", "l": "Genişlik", "v": "55 cm"}, {"s": "", "l": "Derinlik", "v": "55 cm"}, {"s": "", "l": "Yükseklik", "v": "80 cm"}], "desc": {"intro": "İki farklı sanatsal modelde klasik altın yemek sandalyesi. Altın çerçeve, kavisli kadife oturma ve sırtı saran kavisli kollarla; arkadaki ince altın teller sanatsal dokunuş katar. İki cesur modelde mevcut: turkuaz gökyüzü mavisi çift veya tek kollu siyah sandalye. Renkli yemek salonları ve lüks salonlar için uygundur.", "feats": ["Kavisli kollu klasik altın çerçeve", "Kavisli kadife sırt ve oturma", "Sanatsal ince altın arka teller", "İki cesur renk modeli", "Klasik-modern tasarım"]}, "variants": null, "priceUsd": 90, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 74, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WMR-002", "cat": "Aynalar", "name": "Ayna", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wmr-002-1.webp", "../img/p/wmr-002-2.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Dikdörtgen"}, {"s": "", "l": "Ölçüler", "v": "95×55 cm"}], "desc": {"intro": "Ayna — Modern tasarımlı lüks duvar aynası; mekana derinlik ve parıltı katar. Giriş ve oturma odaları için idealdir.", "feats": ["Altın veya gümüş lüks metal çerçeve", "Yüksek kalite ayna camı", "Duvara asmaya hazır", "Modern şık tasarım"]}, "variants": null, "priceUsd": 44, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 36, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WMR-003", "cat": "Aynalar", "name": "Ayna", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wmr-003-1.webp", "../img/p/wmr-003-2.webp"], "specs": [{"s": "", "l": "Ölçüler", "v": "100 × 70 cm"}], "desc": {"intro": "Ayna — Modern tasarımlı lüks duvar aynası; mekana derinlik ve parıltı katar. Giriş ve oturma odaları için idealdir.", "feats": ["Altın veya gümüş lüks metal çerçeve", "Yüksek kalite ayna camı", "Duvara asmaya hazır", "Modern şık tasarım"]}, "variants": null, "priceUsd": 51, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 42, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WLM-001", "cat": "Aydınlatma", "name": "Lambader", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wlm-001-1.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Yuvarlak"}, {"s": "", "l": "Çap", "v": "38 cm"}, {"s": "", "l": "Yükseklik", "v": "140 cm"}], "desc": {"intro": "Lambader — Modern ve lüks tasarımlı yer lambası; sıcak ve yayılmış aydınlatma sağlar. Okuma köşeleri ve salonlar için idealdir.", "feats": ["Sıcak LED aydınlatma", "Altın veya gümüş metal çerçeveli lüks tasarım", "Sabit dengeli taban", "Yan açma-kapama anahtarı"]}, "variants": null, "priceUsd": 95, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 78, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WLM-002", "cat": "Aydınlatma", "name": "Lambader", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wlm-002-1.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Yuvarlak"}, {"s": "", "l": "Çap", "v": "38 cm"}, {"s": "", "l": "Yükseklik", "v": "140 cm"}], "desc": {"intro": "Lambader — Modern ve lüks tasarımlı yer lambası; sıcak ve yayılmış aydınlatma sağlar. Okuma köşeleri ve salonlar için idealdir.", "feats": ["Sıcak LED aydınlatma", "Altın veya gümüş metal çerçeveli lüks tasarım", "Sabit dengeli taban", "Yan açma-kapama anahtarı"]}, "variants": null, "priceUsd": 95, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 78, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTV-002", "cat": "TV Üniteleri", "name": "Dikey Değişken Altın Çubuklu TV Ünitesi + Bronz Cam Alt Raf", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wtv-002-1.webp", "../img/p/wtv-002-2.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "180 cm"}, {"s": "", "l": "Derinlik", "v": "40 cm"}, {"s": "", "l": "Yükseklik", "v": "50 cm"}], "desc": {"intro": "Zarif modern tasarımlı lüks TV ünitesi — masanın yanlarında **farklı yükseklikte dikey altın çubuklar** (müzikal/org boruları tasarımı), **üstte ve altta bronz temperli cam** tabla ve raf. **Tasarım**: sağ ve soldaki yoğun altın çubuklar lüks his ve görsel hareket verir, alt raf depolama/sergileme alanı sağlar. Modern salonlar ve seçkin daireler için idealdir. **Gövde rengi**: altın.", "feats": ["Yanlarda farklı yükseklikte dikey altın çubuklar", "Ayırt edici sanatsal organ pipes tasarım", "Üst bronz temperli cam tabla", "Alt bronz temperli cam raf", "Alt depolama/sergileme alanı", "Gövde rengi: altın", "Ölçü: 180 × 40 × 50 cm", "Modern salonlar için ideal"]}, "variants": null, "priceUsd": 170, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 140, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTV-003", "cat": "TV Üniteleri", "name": "Geniş Şömine Görünümlü LED Ekranlı Altın TV Ünitesi + Açık Yan Sergi Rafları", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": ["Normal cam", "Temperli cam", "Ahşap panel", "HKC ahşap"], "img_descs": [], "imgs": ["../img/p/wtv-003-1.webp", "../img/p/wtv-003-2.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "200 cm"}, {"s": "", "l": "Derinlik", "v": "40 cm"}, {"s": "", "l": "Yükseklik", "v": "55 cm"}], "desc": {"intro": "**Şömine görünümlü geniş dahili LED ekranla** zarif modern tasarımlı lüks TV ünitesi (sanal alev ve kor) — sadece dekoratif, gerçek ateş veya ısı yoktur. **Tasarım**: yanlarda yoğun düzenlenmiş **dikey altın çubuklardan** gövde, **bronz temperli cam üst tabla**. **Ekran**: 130 cm geniş LED ekran, şömine görüntüsünü yalnızca görsel olarak gösterir — 220V, ateşsiz tamamen güvenlidir. **Yanlar**: dekor ve aksesuar yerleştirmek için **açık sergi rafları**. Lüks salonlar ve seçkin daireler için idealdir.", "feats": ["Geniş şömine görünümlü LED ekran (130 cm)", "Yalnızca dekoratif — ateş veya ısı yok", "220V elektrikle çalışır", "Yoğun dikey altın çubuklu gövde", "Bronz temperli cam üst tabla", "Dekor için açık yan sergi rafları", "Gövde rengi: altın", "Ölçü: 200 × 40 × 55 cm", "Lüks salonlar ve kış atmosferleri için ideal"]}, "variants": null, "priceUsd": 221, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 182, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSW-003", "cat": "Salıncaklar", "name": "Salıncak", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wsw-003-1.webp"], "specs": [{"s": "", "l": "Ölçüler", "v": "100 × 85 cm"}, {"s": "", "l": "Yükseklik", "v": "200 cm"}], "desc": {"intro": "Lüks kuş kafesi (kubbe) tasarımlı tekli salıncak — en ayırt edici ve kraliyet salıncak tasarımlarından biri. Dikey altın çubuklu metal kubbe oturan kişiyi sarar; mahremiyet ve ihtişam hissi verir, dolgun minderlerle rahatlatır. Ağır dengeli taban ve üst yayla akıcı sallanma. Mobilyadan çok bir sanat eseri.", "feats": ["Lüks kuş kafesi (kubbe) tasarım", "Oturanı saran dikey altın çubuklar", "Rahat dolgun minderler", "Ağır dengeli taban", "Üst yayla akıcı sallanma", "Ayırt edici sanat eseri", "150 kg'a kadar dayanıklı"]}, "variants": null, "priceUsd": 245, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 202, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WCL-001", "cat": "Saatler", "name": "Prizma Güneş Saati", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wcl-001-1.webp", "../img/p/wcl-001-2.webp", "../img/p/wcl-001-3.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Yuvarlak"}, {"s": "", "l": "Mevcut çaplar", "v": "80 / 70 / 60 / 50 cm"}], "desc": {"intro": "Klasik patlayan güneş (sunburst) tasarımlı lüks bir duvar saati; geleneksel çizginin zarafetiyle güçlü bir duruşu birleştirir. Çerçevesi, farklı uzunlukta düz metal şarapnellerden oluşur ve roma rakamlı yuvarlak kadranı çevreler.", "feats": ["Ağır ve dayanıklı metal gövde", "Parlak bevel sunburst ışınlar", "Kabartma roma rakamları", "Sessiz quartz mekanizma", "Asmaya hazır arka askı"]}, "variants": null, "priceUsd": 56, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 46, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSH-001", "cat": "Kitaplık & Raf", "name": "Daire Kitaplık", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wsh-001-1.webp", "../img/p/wsh-001-2.webp", "../img/p/wsh-001-3.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "100 cm"}, {"s": "", "l": "Yükseklik", "v": "113 cm"}, {"s": "", "l": "Derinlik", "v": "30 cm"}], "desc": {"intro": "Daire Kitaplık — Modern ve dayanıklı kitaplık; zarafet ve işlevi bir araya getirir. Salon ve ofisler için idealdir.", "feats": ["Altın veya gümüş dayanıklı metal gövde", "Yüksek kaliteli malzemelerden raflar", "Kitap ve dekor alabilen pratik tasarım", "Zarif son dokunuşlar"]}, "variants": null, "priceUsd": 119, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 98, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSH-002", "cat": "Kitaplık & Raf", "name": "X Kitaplık", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wsh-002-1.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "80 cm"}, {"s": "", "l": "Yükseklik", "v": "180 cm"}, {"s": "", "l": "Derinlik", "v": "30 cm"}], "desc": {"intro": "X Kitaplık — Modern ve dayanıklı kitaplık; zarafet ve işlevi bir araya getirir. Salon ve ofisler için idealdir.", "feats": ["Altın veya gümüş dayanıklı metal gövde", "Yüksek kaliteli malzemelerden raflar", "Kitap ve dekor alabilen pratik tasarım", "Zarif son dokunuşlar"]}, "variants": null, "priceUsd": 119, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 98, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WSH-003", "cat": "Kitaplık & Raf", "name": "Masalı Kitaplık", "set": "1", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wsh-003-1.webp"], "specs": [{"s": "", "l": "Uzunluk", "v": "84 cm"}, {"s": "", "l": "Yükseklik", "v": "180 cm"}, {"s": "", "l": "Derinlik", "v": "50 cm"}], "desc": {"intro": "Masalı Kitaplık — Modern ve dayanıklı kitaplık; zarafet ve işlevi bir araya getirir. Salon ve ofisler için idealdir.", "feats": ["Altın veya gümüş dayanıklı metal gövde", "Yüksek kaliteli malzemelerden raflar", "Kitap ve dekor alabilen pratik tasarım", "Zarif son dokunuşlar"]}, "variants": null, "priceUsd": 153, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 126, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTR-001", "cat": "Servis Arabaları", "name": "Klasik Servis Arabası", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wtr-001-1.webp"], "specs": [{"s": "", "l": "Şekil", "v": "Dikdörtgen"}, {"s": "", "l": "Ölçüler", "v": "96×35 cm"}, {"s": "", "l": "Yükseklik", "v": "80 cm"}], "desc": {"intro": "Klasik Servis Arabası — Tekerlekli modern servis arabası; zarafet ile pratiği birleştirir. Yemek ve ağırlama salonları için idealdir.", "feats": ["Altın veya gümüş çerçeveli metal gövde", "Sessiz ve akıcı tekerlekler", "Birden fazla servis rafı", "Yüksek kalite işçilik"]}, "variants": null, "priceUsd": 110, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 91, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTR-002", "cat": "Servis Arabaları", "name": "Oval Servis", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wtr-002-1.webp"], "specs": [], "desc": {"intro": "Oval Servis — Tekerlekli modern servis arabası; zarafet ile pratiği birleştirir. Yemek ve ağırlama salonları için idealdir.", "feats": ["Altın veya gümüş çerçeveli metal gövde", "Sessiz ve akıcı tekerlekler", "Birden fazla servis rafı", "Yüksek kalite işçilik"]}, "variants": null, "priceUsd": 1870, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 1540, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}, {"code": "WTR-003", "cat": "Servis Arabaları", "name": "Z Servis", "set": "", "frame": false, "tops": [], "fabric": false, "surfaces": [], "img_descs": [], "imgs": ["../img/p/wtr-003-1.webp"], "specs": [], "desc": {"intro": "Z Servis — Tekerlekli modern servis arabası; zarafet ile pratiği birleştirir. Yemek ve ağırlama salonları için idealdir.", "feats": ["Altın veya gümüş çerçeveli metal gövde", "Sessiz ve akıcı tekerlekler", "Birden fazla servis rafı", "Yüksek kalite işçilik"]}, "variants": null, "priceUsd": 153, "priceSubUsd": {"big": null, "small": null, "chair": null, "flex": false}, "priceUsdPkg": 126, "priceSubUsdPkg": {"big": null, "small": null, "chair": null}}];</script><script src="../assets/app.js?v=20261212w1" defer></script><!-- carousel-js-added --><script>
+(function(){
+  document.querySelectorAll('[data-carousel]').forEach(function(car){
+    var track=car.querySelector('.track');
+    var prev=car.querySelector('.prev');
+    var next=car.querySelector('.next');
+    if(!track||!prev||!next) return;
+    function scrollBy(dir){
+      var item=track.querySelector('.item');
+      var w=item?item.offsetWidth+16:320;
+      track.scrollBy({left:dir*w*2,behavior:'smooth'});
+    }
+    prev.addEventListener('click',function(){
+      var rtl=document.documentElement.dir==='rtl';
+      scrollBy(rtl?1:-1);
+    });
+    next.addEventListener('click',function(){
+      var rtl=document.documentElement.dir==='rtl';
+      scrollBy(rtl?-1:1);
+    });
+  });
+})();
+</script>
+<script>
+window.PKGS = [{"id": "pkg-01", "name": {"ar": "صالون كلاسيكي", "en": "Classic Living Set", "tr": "Klasik Oturma Grubu"}, "tagline": {"ar": "طقم صالون كامل بالذهبي", "en": "Full gold-trimmed living set", "tr": "Altın detaylı tam oturma takımı"}, "hero_image": "wst-013-1.webp", "items": ["WST-013", "WTB1-3-001", "WMR-002", "WCL-004", "WLM-001", "WSH-001"], "wholesale_total": 651, "sale_unit_total": 1107, "sale_pkg_total": 911, "savings": 196}, {"id": "pkg-02", "name": {"ar": "صالون فاخر", "en": "Luxury Living Set", "tr": "Lüks Oturma Grubu"}, "tagline": {"ar": "الراحة الفخمة بتفاصيل فنية", "en": "Lavish comfort with artisanal details", "tr": "Sanatsal detaylarla lüks konfor"}, "hero_image": "wst-013-2.webp", "items": ["WST-013", "WTB1-3-028", "WMR-013", "WCL-009", "WLM-001"], "wholesale_total": 743, "sale_unit_total": 1263, "sale_pkg_total": 1040, "savings": 223}, {"id": "pkg-03", "name": {"ar": "صالون + طعام", "en": "Living + Dining", "tr": "Oturma + Yemek"}, "tagline": {"ar": "الطقمين الأساسيين لبيتك", "en": "Both essential sets for your home", "tr": "Eviniz için iki temel takım"}, "hero_image": "wst-013-1.webp", "items": ["WST-013", "WDT-001", "WMR-002", "WCL-001"], "wholesale_total": 795, "sale_unit_total": 1352, "sale_pkg_total": 1113, "savings": 239}, {"id": "pkg-04", "name": {"ar": "طعام كامل 7 قطع", "en": "Dining Set 7 pcs", "tr": "Yemek Takımı 7 parça"}, "tagline": {"ar": "طاولة طعام فاخرة + 6 كراسي", "en": "Luxury table + 6 chairs", "tr": "Lüks masa + 6 sandalye"}, "hero_image": "wdt-001-1.webp", "items": ["WDT-001", "WCN-004", "WMR-002", "WCL-001", "WLM-001"], "wholesale_total": 714, "sale_unit_total": 1214, "sale_pkg_total": 1000, "savings": 214}, {"id": "pkg-05", "name": {"ar": "طعام فاخر 9 قطع", "en": "Royal Dining 9 pcs", "tr": "Kraliyet Yemek 9 parça"}, "tagline": {"ar": "لعائلتك الكبيرة بفخامة ملكية", "en": "Royal elegance for large families", "tr": "Büyük aileler için kraliyet zarafeti"}, "hero_image": "wdt-009-1.webp", "items": ["WDT-009", "WCN-004", "WMR-013", "WCL-009"], "wholesale_total": 990, "sale_unit_total": 1683, "sale_pkg_total": 1386, "savings": 297}, {"id": "pkg-06", "name": {"ar": "ركن التلفزيون", "en": "TV Corner Set", "tr": "TV Köşesi Takımı"}, "tagline": {"ar": "طاولة TV + طاولات + ديكور", "en": "TV table + side tables + decor", "tr": "TV sehpası + yan sehpalar + dekor"}, "hero_image": "wtv-013-1.webp", "items": ["WTV-013", "WTB1-3-028", "WMR-013", "WCL-009", "WSH-004", "WLM-001"], "wholesale_total": 696, "sale_unit_total": 1183, "sale_pkg_total": 974, "savings": 209}, {"id": "pkg-07", "name": {"ar": "استقبال فاخر", "en": "Grand Entrance", "tr": "Lüks Giriş"}, "tagline": {"ar": "أول انطباع لضيوفك", "en": "First impression for your guests", "tr": "Misafirleriniz için ilk izlenim"}, "hero_image": "wcn-004-1.webp", "items": ["WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSH-004", "WTB1-005", "WDC-006"], "wholesale_total": 652, "sale_unit_total": 1108, "sale_pkg_total": 913, "savings": 195}, {"id": "pkg-08", "name": {"ar": "بلكونة كاملة", "en": "Full Balcony Set", "tr": "Tam Balkon Takımı"}, "tagline": {"ar": "متعة الهواء الطلق بأناقة", "en": "Outdoor elegance", "tr": "Dış mekan zarafeti"}, "hero_image": "wsw-008-1.webp", "items": ["WSW-008", "WSW-008", "WCH-006", "WCH-006", "WCH-006", "WTR-001", "WTB4-006"], "wholesale_total": 643, "sale_unit_total": 1093, "sale_pkg_total": 900, "savings": 193}, {"id": "pkg-09", "name": {"ar": "تلفزيون + استقبال", "en": "TV + Entrance", "tr": "TV + Giriş"}, "tagline": {"ar": "جمع بين الوظيفة والفخامة", "en": "Combining function and luxury", "tr": "İşlev ve lüks bir arada"}, "hero_image": "wtv-013-2.webp", "items": ["WTV-013", "WCN-004", "WMR-013", "WCL-009", "WSH-004", "WDC-006"], "wholesale_total": 705, "sale_unit_total": 1198, "sale_pkg_total": 987, "savings": 211}, {"id": "pkg-10", "name": {"ar": "العروسين الذهبي", "en": "Golden Newlyweds", "tr": "Altın Yeni Evliler"}, "tagline": {"ar": "بداية حياة مكتملة", "en": "A complete start to your life", "tr": "Hayatınıza tam bir başlangıç"}, "hero_image": "wst-013-1.webp", "items": ["WST-013", "WDT-001", "WTV-013", "WCN-004", "WMR-013", "WCL-009"], "wholesale_total": 1261, "sale_unit_total": 2144, "sale_pkg_total": 1765, "savings": 379}, {"id": "pkg-11", "name": {"ar": "العروسين الفاخر", "en": "Royal Newlyweds", "tr": "Kraliyet Yeni Evliler"}, "tagline": {"ar": "الفخامة بأعلى مستوى", "en": "Luxury at its finest", "tr": "En iyi lüks"}, "hero_image": "wdt-009-1.webp", "items": ["WST-013", "WDT-009", "WTV-013", "WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSW-008"], "wholesale_total": 1667, "sale_unit_total": 2834, "sale_pkg_total": 2334, "savings": 500}, {"id": "pkg-12", "name": {"ar": "ابن باكيجك", "en": "Build Your Own", "tr": "Kendi Takımını Oluştur"}, "tagline": {"ar": "اختر قطعك وحقق خصم 17.6% عند $900", "en": "Pick your pieces, unlock 17.6% off at $900", "tr": "Parçaları seç, $900'de %17.6 indirim"}, "hero_image": "custom.webp", "items": [], "custom": true, "wholesale_total": 0, "sale_unit_total": 0, "sale_pkg_total": 0, "savings": 0}];
+(function(){
+  // Resolve product to name+img from window.P (loaded by collections data) OR fallback to code
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-addpkg]');
+    if(!btn) return;
+    e.preventDefault();
+    var items = JSON.parse(btn.dataset.items || '[]');
+    var cart = [];
+    try{ cart = JSON.parse(localStorage.getItem('watad-order') || '[]'); } catch(_){}
+    items.forEach(function(code){
+      var ex = cart.find(function(x){ return x.code === code && x.photo === 0; });
+      if(ex){ ex.qty++; }
+      else{
+        var P = window.P || [];
+        var p = P.find(function(x){ return x.code === code; });
+        cart.push({
+          code: code,
+          name: p ? p.name : code,
+          img: p && p.imgs ? p.imgs[0] : '',
+          photo: 0,
+          qty: 1,
+          note: ''
+        });
+      }
+    });
+    try{ localStorage.setItem('watad-order', JSON.stringify(cart)); } catch(_){}
+    var n = cart.reduce(function(s,i){ return s + (i.qty||1); }, 0);
+    var cn = document.getElementById('cartn');
+    if(cn) cn.textContent = n;
+    var cb = document.getElementById('cartbtn');
+    if(cb){ cb.dataset.empty = 'false'; cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
+    var orig = btn.textContent;
+    btn.textContent = '✓';
+    btn.style.background = '#2a7a23';
+    setTimeout(function(){ btn.textContent = orig; btn.style.background = ''; }, 1500);
+  });
+})();
+</script>
+</body></html>

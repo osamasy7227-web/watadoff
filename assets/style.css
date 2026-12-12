@@ -233,6 +233,35 @@ p{margin:0}
 .tops{display:flex;flex-wrap:wrap;gap:6px}
 .tops span{font-size:13px;padding:5px 12px;border:1px solid rgba(60,55,45,.3);border-radius:999px}
 .pinfo .small{color:var(--mute)}
+.pinfo .price-box{background:linear-gradient(135deg,#b8945a,#d4a855);color:#fff;padding:16px 20px;border-radius:12px;margin:8px 0 4px;box-shadow:0 4px 14px rgba(184,148,90,.25)}
+.pinfo .price-box .from{font-size:13px;opacity:.88;margin-bottom:2px}
+.pinfo .price-box .main{font-size:28px;font-weight:700;letter-spacing:.3px}
+.pinfo .price-box .pieces{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.3);font-size:13px;line-height:1.75}
+.pinfo .price-box .pieces strong{font-weight:700}
+.pinfo .price-box .excl{font-size:11.5px;opacity:.9;margin-top:8px}
+.pinfo .price-box .pkg-note{margin-top:10px;padding:10px 12px;background:rgba(255,255,255,.18);border-radius:8px;font-size:13px;line-height:1.6;border:1px dashed rgba(255,255,255,.45)}
+.pinfo .price-box .pkg-note strong{font-weight:800;font-size:16px}
+.card .cprice{display:block;margin-top:5px;color:#b8945a;font-weight:700;font-size:15px;letter-spacing:.3px}
+
+/* Cart: package threshold progress + totals */
+.pkg-block{background:linear-gradient(135deg,#fff8e8,#fbeecc);border:1px solid #e9d7a5;border-radius:12px;padding:14px 16px;margin:6px 0 14px}
+.pkg-block.active{background:linear-gradient(135deg,#eaf7ea,#d9f0d9);border-color:#a5d8a0}
+.pkg-block .pkg-title{font-size:14px;font-weight:600;color:#6b4e18;margin-bottom:8px}
+.pkg-block.active .pkg-title{color:#255f1e}
+.pkg-block .pkg-title strong{font-weight:800;color:#b8945a}
+.pkg-block.active .pkg-title strong{color:#2a7a23}
+.pkg-block .pkg-bar{height:8px;background:rgba(0,0,0,.08);border-radius:999px;overflow:hidden}
+.pkg-block .pkg-bar-fill{height:100%;background:linear-gradient(90deg,#d4a855,#b8945a);border-radius:999px;transition:width .4s ease}
+.pkg-block .pkg-savings{font-size:13px;color:#255f1e}
+.pkg-block .pkg-savings strong{font-size:16px;font-weight:800}
+.price-row{margin-top:6px;font-size:14px}
+.price-row .price-old{text-decoration:line-through;color:#999;margin-inline-end:8px;font-size:13px}
+.price-row .price-new{color:#b8945a;font-weight:700;font-size:15px}
+.pkg-block.active ~ .clist .price-row .price-new{color:#2a7a23}
+.totals-block{background:#faf7f2;border:1px solid #ead9c2;border-radius:12px;padding:14px 16px;margin:14px 0 10px}
+.totals-block .total-row{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:#3c372d}
+.totals-block .total-row.saved{color:#2a7a23;font-size:14px;margin-top:4px}
+.totals-block .total-row span:last-child{font-weight:800;font-size:17px}
 
 /* design form */
 .dgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}

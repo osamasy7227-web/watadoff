@@ -102,6 +102,52 @@ document.addEventListener('click', e => {
 // product dialog: gallery + options
 const dlg = document.getElementById('pd');
 let sel = null;
+
+// Build price block for popup from window.P data (USD + package discount note)
+function buildPriceHtml(p) {
+  const usd = p.priceUsd;
+  if (!usd) return '';
+  const sub = p.priceSubUsd || {};
+  const pkg = p.priceUsdPkg;
+  const subPkg = p.priceSubUsdPkg || {};
+  const code = (p.code || '').toUpperCase();
+  const isFlex = sub.flex === true;
+  const lang = document.documentElement.lang || 'ar';
+  const L = {
+    ar: {from:'يبدأ من', full:'الطقم الكامل', excl:'التغليف شامل · الشحن حسب الدولة',
+         pkg_note:'خصم 17.6% عند السلة ≥ $900',
+         pkg_price:'سعر الباكيج',
+         big:{WDT:'الطاولة لحالها', WCN:'الكونسول لحاله', 'WTB1-3':'طاولة الوسط لحالها'},
+         small:{WCN:'المرآة لحالها', 'WTB1-3':'الـ3 جانبيات'}, chair:'الكرسي الواحد'},
+    tr: {from:'Başlangıç', full:'Komple Set', excl:'Ambalaj dahil · Nakliye ülkeye göre',
+         pkg_note:'Sepet ≥ $900 olduğunda %17.6 indirim',
+         pkg_price:'Paket fiyatı',
+         big:{WDT:'Sadece masa', WCN:'Sadece konsol', 'WTB1-3':'Sadece orta sehpa'},
+         small:{WCN:'Sadece ayna', 'WTB1-3':'3 yan sehpa'}, chair:'Tek sandalye'},
+    en: {from:'From', full:'Full set', excl:'Packaging included · Shipping per country',
+         pkg_note:'17.6% off when cart ≥ $900',
+         pkg_price:'Package price',
+         big:{WDT:'Table only', WCN:'Console only', 'WTB1-3':'Center only'},
+         small:{WCN:'Mirror only', 'WTB1-3':'3 side tables'}, chair:'One chair'}
+  }[lang] || {};
+  let key = null;
+  if (code.startsWith('WDT-')) key = 'WDT';
+  else if (code.startsWith('WCN-')) key = 'WCN';
+  else if (code.startsWith('WTB1-3-')) key = 'WTB1-3';
+
+  const pkgBadge = pkg ? `<div class="pkg-note">✨ ${L.pkg_note} → <strong dir="ltr">$${pkg}</strong></div>` : '';
+
+  if (isFlex) {
+    const cands = [sub.big, sub.small, sub.chair].filter(x => x);
+    const start = cands.length ? Math.min(...cands) : usd;
+    let pieces = `<strong>${L.full}:</strong> <span dir="ltr">$${usd}</span>`;
+    if (sub.big && L.big[key]) pieces += `<br><strong>${L.big[key]}:</strong> <span dir="ltr">$${sub.big}</span>`;
+    if (sub.small && L.small[key]) pieces += `<br><strong>${L.small[key]}:</strong> <span dir="ltr">$${sub.small}</span>`;
+    if (sub.chair) pieces += `<br><strong>${L.chair}:</strong> <span dir="ltr">$${sub.chair}</span>`;
+    return `<div class="price-box"><div class="from">${L.from}</div><div class="main" dir="ltr">$${start}</div><div class="pieces">${pieces}</div>${pkgBadge}<div class="excl">${L.excl}</div></div>`;
+  }
+  return `<div class="price-box"><div class="main" dir="ltr">$${usd}</div>${pkgBadge}<div class="excl">${L.excl}</div></div>`;
+}
 function buildSpecsHtml(p, i) {
   let rows = '', last = null;
   // إذا في variants، استخدم specs الـ variant الحالي؛ خلاف ذلك استخدم specs العامة
@@ -129,6 +175,7 @@ function openP(code) {
   </div>
   <div class="pinfo"><button class="x" type="button" data-close>${esc(UI.close)} ✕</button>
   <span class="pc">${esc(p.cat)}</span><h2>${esc(p.name)}</h2><span class="code" dir="ltr">${esc(p.code)}</span>
+  ${buildPriceHtml(p)}
   ${p.desc ? `<div class="pdesc"><p>${esc(p.desc.intro)}</p>${p.desc.feats && p.desc.feats.length ? `<ul class="pfeats">${p.desc.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div>` : ''}
   ${surfacesBlock}
   <table class="specs" id="pspecs">${rows}</table>
@@ -204,6 +251,7 @@ if (df) {
 
 // ---------- order list
 const KEY = 'watad-order';
+const PKG_THRESHOLD_USD = 900;  // Cart ≥ $900 unlocks package pricing
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { cart = []; }
 // Strip legacy fields (frame/top/color) from older cart entries
@@ -214,6 +262,28 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); loca
 const cbtn = document.getElementById('cartbtn'), cdlg = document.getElementById('cart');
 const nmOf = i => (P.find(x => x.code === i.code) || i).name;
 const count = () => cart.reduce((n, i) => n + i.qty, 0);
+
+// Get single-price (USD) for a cart item
+function unitUsd(it) {
+  const p = P.find(x => x.code === it.code);
+  return p ? (p.priceUsd || 0) : 0;
+}
+// Get package-price (USD) for a cart item
+function unitUsdPkg(it) {
+  const p = P.find(x => x.code === it.code);
+  return p ? (p.priceUsdPkg || 0) : 0;
+}
+// Cart totals: unit sum, package sum, is-package-active, savings
+function cartTotals() {
+  const sumUnit = cart.reduce((s, i) => s + unitUsd(i) * i.qty, 0);
+  const sumPkg  = cart.reduce((s, i) => s + unitUsdPkg(i) * i.qty, 0);
+  const active = sumUnit >= PKG_THRESHOLD_USD;
+  const total = active ? sumPkg : sumUnit;
+  const savings = active ? (sumUnit - sumPkg) : 0;
+  const remaining = active ? 0 : Math.max(0, PKG_THRESHOLD_USD - sumUnit);
+  return { sumUnit, sumPkg, active, total, savings, remaining };
+}
+
 function badge() {
   if (!cbtn) return;
   const n = count();
@@ -247,23 +317,33 @@ function addItem() {
   if (cbtn) { cbtn.classList.remove('bump'); void cbtn.offsetWidth; cbtn.classList.add('bump'); }
 }
 const optText = i => i.photo ? `${UI.color_photo} ${i.photo}` : '';
-// Short WhatsApp message carrying the order link
+// Short WhatsApp message carrying the order link + totals
 function waMsgForOrder(id) {
+  const t = cartTotals();
   const lines = [UI.o_head];
   if (info.name) lines.push(`👤 ${info.name}`);
   if (info.city) lines.push(`🌍 ${info.city}`);
   lines.push(`📦 ${count()} ${UI.my_order || ''}`);
+  lines.push(`💰 ${t.total ? '$' + t.total : ''}${t.active ? ` (${UI.pkg_discount || 'خصم باكيج'} -$${t.savings})` : ''}`);
   lines.push('');
   lines.push(`🔗 ${location.origin}/o/${id}`);
   return lines.join('\n');
 }
-// Legacy: still used as fallback if API fails
+// Legacy: still used as fallback if API fails — includes image, code, price
 function msgText() {
+  const t = cartTotals();
   const lines = [UI.o_head, ''];
   cart.forEach((i, k) => {
-    lines.push(`${k + 1}) ${nmOf(i)} – ${i.code} × ${i.qty}${optText(i) ? ' – ' + optText(i) : ''}`);
+    const u = unitUsd(i), up = unitUsdPkg(i);
+    const unit = t.active ? up : u;
+    const subtotal = unit * i.qty;
+    lines.push(`${k + 1}) ${nmOf(i)} – ${i.code} × ${i.qty}${optText(i) ? ' – ' + optText(i) : ''} = $${subtotal}`);
+    if (i.img) lines.push(`   🖼 ${location.origin}/${i.img.replace(/^\//, '')}`);
     if (i.note) lines.push(`   ${UI.o_note.replace(/\s*\(.*\)/, '')}: ${i.note}`);
   });
+  lines.push('');
+  lines.push(`${UI.total || 'المجموع'}: $${t.total}`);
+  if (t.active) lines.push(`${UI.pkg_discount || 'خصم الباكيج'}: -$${t.savings} ✨`);
   lines.push('');
   if (info.name) lines.push(`${UI.o_name}: ${info.name}`);
   if (info.city) lines.push(`${UI.o_city}: ${info.city}`);
@@ -287,17 +367,55 @@ function cartHash() {
 }
 function render() {
   if (!cdlg) return;
-  const rows = cart.map((i, k) => `<li class="oi">
+  const t = cartTotals();
+  const lang = document.documentElement.lang || 'ar';
+  const T = ({
+    ar: { unit: 'سعر مفرد', pkg: 'سعر الباكيج', total: 'المجموع', savings: 'وفرت', add_more: 'أضف', unlock: 'لتفعيل خصم 17.6%', unlocked: 'خصم الباكيج 17.6% مُفعّل 🎉', pkg_price: 'باكيج' },
+    en: { unit: 'Unit', pkg: 'Package', total: 'Total', savings: 'Saved', add_more: 'Add', unlock: 'to unlock 17.6% off', unlocked: '17.6% package discount unlocked 🎉', pkg_price: 'Pkg' },
+    tr: { unit: 'Birim', pkg: 'Paket', total: 'Toplam', savings: 'Tasarruf', add_more: 'Ekle', unlock: '%17.6 indirim için', unlocked: '%17.6 paket indirimi aktif 🎉', pkg_price: 'Paket' }
+  })[lang] || {};
+
+  const rows = cart.map((i, k) => {
+    const u = unitUsd(i), up = unitUsdPkg(i);
+    const shownPrice = t.active ? up : u;
+    const priceCell = t.active && u !== up
+      ? `<span class="price-old" dir="ltr">$${u * i.qty}</span> <span class="price-new" dir="ltr">$${up * i.qty}</span>`
+      : `<span class="price-new" dir="ltr">$${u * i.qty}</span>`;
+    return `<li class="oi">
     <img src="${esc(i.img)}" alt="">
     <div class="cinfo"><b>${esc(nmOf(i))}</b><span class="code" dir="ltr">${esc(i.code)}</span>
       ${optText(i) ? `<span class="otext">${esc(optText(i))}</span>` : ''}
       <div class="crow"><span class="lbl">${esc(UI.qty)}</span>
         <div class="qty"><button type="button" data-k="${k}" data-q="-1" aria-label="-">−</button><span>${i.qty}</span><button type="button" data-k="${k}" data-q="1" aria-label="+">+</button></div>
         <button type="button" class="rm" data-k="${k}" data-rm>${esc(UI.remove)}</button></div>
+      <div class="price-row">${priceCell}</div>
       <label class="cnote"><span>${esc(UI.o_note)}</span><textarea data-k="${k}" data-note rows="2" placeholder="${esc(UI.o_note)}">${esc(i.note || '')}</textarea></label>
-    </div></li>`).join('');
+    </div></li>`;
+  }).join('');
+
+  // Progress block
+  const pct = Math.min(100, Math.round((t.sumUnit / PKG_THRESHOLD_USD) * 100));
+  const progressBlock = cart.length ? (t.active
+    ? `<div class="pkg-block active">
+         <div class="pkg-title">✅ ${T.unlocked}</div>
+         <div class="pkg-savings">${T.savings} <strong dir="ltr">$${t.savings}</strong></div>
+       </div>`
+    : `<div class="pkg-block">
+         <div class="pkg-title">🎁 ${T.add_more} <strong dir="ltr">$${t.remaining}</strong> ${T.unlock}</div>
+         <div class="pkg-bar"><div class="pkg-bar-fill" style="width:${pct}%"></div></div>
+       </div>`) : '';
+
+  // Totals summary
+  const totalsBlock = cart.length ? `<div class="totals-block">
+    <div class="total-row"><span>${T.total}</span><span dir="ltr">$${t.total}</span></div>
+    ${t.active ? `<div class="total-row saved"><span>${T.savings}</span><span dir="ltr">-$${t.savings}</span></div>` : ''}
+  </div>` : '';
+
   cdlg.innerHTML = `<div class="chead"><h2>${esc(UI.my_order)} <span>(${count()})</span></h2><button type="button" class="x" data-cclose>${esc(UI.close)} ✕</button></div>
-  ${cart.length ? `<ul class="clist">${rows}</ul>
+  ${cart.length ? `
+  ${progressBlock}
+  <ul class="clist">${rows}</ul>
+  ${totalsBlock}
   <div class="cform">
     <label><span>${esc(UI.o_name)} *</span><input id="o-name" value="${esc(info.name)}" autocomplete="name" required></label>
     <label><span>${esc(UI.o_city)} *</span><input id="o-city" value="${esc(info.city)}" required></label>

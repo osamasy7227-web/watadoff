@@ -68,15 +68,15 @@ html[dir="rtl"] .pkg-card .price-badge{right:auto;left:14px}
 .pkg-card .price-badge .old{font-size:12px;color:#8a7b60;text-decoration:line-through;font-weight:500}
 .pkg-card .save-badge{position:absolute;top:14px;left:14px;background:#2a7a23;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(42,122,35,.4);z-index:3}
 html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
-.pkg-card .info{padding:22px;flex:1;display:flex;flex-direction:column;gap:10px}
-.pkg-card h3{margin:0;font-size:22px;font-weight:700;color:#2a2117;line-height:1.3}
-.pkg-card .tag{color:#8a7b60;font-size:14px;margin:0;line-height:1.5}
-.pkg-card .items-row{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
-.pkg-card .items-row::-webkit-scrollbar{display:none}
-.pkg-card .items-row .thumb{flex:0 0 52px;width:52px;height:52px;border-radius:10px;overflow:hidden;background:#f0e9d5;border:1px solid #efe9db}
-.pkg-card .items-row .thumb img{width:100%;height:100%;object-fit:cover}
-.pkg-card .items-row .more{flex:0 0 52px;width:52px;height:52px;border-radius:10px;background:#faf7f0;border:1px solid #efe9db;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8a7b60}
-.pkg-card .count-row{font-size:13px;color:#8a7b60;margin:4px 0}
+.pkg-card .info{padding:22px;flex:1;display:flex;flex-direction:column;gap:10px;position:relative!important;background:#fff!important}
+.pkg-card h3{margin:0!important;font-size:22px!important;font-weight:700!important;color:#2a2117!important;line-height:1.3!important;position:static!important}
+.pkg-card .pkg-tagline{color:#8a7b60!important;font-size:14px!important;margin:0!important;line-height:1.5!important;position:static!important;background:transparent!important;padding:0!important;box-shadow:none!important;display:block!important}
+.pkg-card .pkg-thumbs-row{display:flex!important;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none;position:static!important}
+.pkg-card .pkg-thumbs-row::-webkit-scrollbar{display:none}
+.pkg-card .pkg-thumbs-row .thumb{flex:0 0 52px;width:52px;height:52px;border-radius:10px;overflow:hidden;background:#f0e9d5;border:1px solid #efe9db}
+.pkg-card .pkg-thumbs-row .thumb img{width:100%;height:100%;object-fit:cover}
+.pkg-card .pkg-thumbs-row .more{flex:0 0 52px;width:52px;height:52px;border-radius:10px;background:#faf7f0;border:1px solid #efe9db;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8a7b60}
+.pkg-card .pkg-count-row{font-size:13px;color:#8a7b60;margin:4px 0;position:static!important}
 .pkg-card .btn-add{margin-top:auto;width:100%;background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%)!important;color:#1a1510!important;border:0;padding:16px!important;border-radius:12px!important;font-size:16px!important;font-weight:800!important;cursor:pointer!important;transition:all .2s;box-shadow:0 6px 20px rgba(212,168,85,.35);display:flex!important;align-items:center;justify-content:center;gap:6px;text-align:center;font-family:inherit}
 .pkg-card .btn-add:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(212,168,85,.5)}
 .pkg-card .view-hint{text-align:center;color:#8a7b60;font-size:12px;margin-top:8px;letter-spacing:.3px;font-weight:500}
@@ -178,9 +178,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>Klasik Oturma Grubu</h3>
-    <p class="tag">Altın detaylı tam oturma takımı</p>
-    <div class="count-row">6 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wtb1-3-001-1.webp" alt="WTB1-3-001" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-002-1.webp" alt="WMR-002" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-004-1.webp" alt="WCL-004" loading="lazy"></div><div class="thumb"><img src="img/p/wlm-001-1.webp" alt="WLM-001" loading="lazy"></div><div class="more">+1</div></div>
+    <p class="pkg-tagline">Altın detaylı tam oturma takımı</p>
+    <div class="pkg-count-row">6 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wtb1-3-001-1.webp" alt="WTB1-3-001" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-002-1.webp" alt="WMR-002" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-004-1.webp" alt="WCL-004" loading="lazy"></div><div class="thumb"><img src="img/p/wlm-001-1.webp" alt="WLM-001" loading="lazy"></div><div class="more">+1</div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-01" data-items='["WST-013", "WTB1-3-001", "WMR-002", "WCL-004", "WLM-001", "WSH-001"]'>Sepete ekle — $911</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -194,9 +194,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>Lüks Oturma Grubu</h3>
-    <p class="tag">Sanatsal detaylarla lüks konfor</p>
-    <div class="count-row">5 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wtb1-3-028-1.webp" alt="WTB1-3-028" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div><div class="thumb"><img src="img/p/wlm-001-1.webp" alt="WLM-001" loading="lazy"></div></div>
+    <p class="pkg-tagline">Sanatsal detaylarla lüks konfor</p>
+    <div class="pkg-count-row">5 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wtb1-3-028-1.webp" alt="WTB1-3-028" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div><div class="thumb"><img src="img/p/wlm-001-1.webp" alt="WLM-001" loading="lazy"></div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-02" data-items='["WST-013", "WTB1-3-028", "WMR-013", "WCL-009", "WLM-001"]'>Sepete ekle — $1040</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -210,9 +210,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>Oturma + Yemek</h3>
-    <p class="tag">Eviniz için iki temel takım</p>
-    <div class="count-row">4 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wdt-001-1.webp" alt="WDT-001" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-002-1.webp" alt="WMR-002" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-001-1.webp" alt="WCL-001" loading="lazy"></div></div>
+    <p class="pkg-tagline">Eviniz için iki temel takım</p>
+    <div class="pkg-count-row">4 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wdt-001-1.webp" alt="WDT-001" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-002-1.webp" alt="WMR-002" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-001-1.webp" alt="WCL-001" loading="lazy"></div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-03" data-items='["WST-013", "WDT-001", "WMR-002", "WCL-001"]'>Sepete ekle — $1113</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -226,9 +226,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>Yemek Takımı 7 parça</h3>
-    <p class="tag">Lüks masa + 6 sandalye</p>
-    <div class="count-row">5 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wdt-001-1.webp" alt="WDT-001" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-002-1.webp" alt="WMR-002" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-001-1.webp" alt="WCL-001" loading="lazy"></div><div class="thumb"><img src="img/p/wlm-001-1.webp" alt="WLM-001" loading="lazy"></div></div>
+    <p class="pkg-tagline">Lüks masa + 6 sandalye</p>
+    <div class="pkg-count-row">5 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wdt-001-1.webp" alt="WDT-001" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-002-1.webp" alt="WMR-002" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-001-1.webp" alt="WCL-001" loading="lazy"></div><div class="thumb"><img src="img/p/wlm-001-1.webp" alt="WLM-001" loading="lazy"></div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-04" data-items='["WDT-001", "WCN-004", "WMR-002", "WCL-001", "WLM-001"]'>Sepete ekle — $1000</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -242,9 +242,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>Kraliyet Yemek 9 parça</h3>
-    <p class="tag">Büyük aileler için kraliyet zarafeti</p>
-    <div class="count-row">4 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wdt-009-1.webp" alt="WDT-009" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div></div>
+    <p class="pkg-tagline">Büyük aileler için kraliyet zarafeti</p>
+    <div class="pkg-count-row">4 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wdt-009-1.webp" alt="WDT-009" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-05" data-items='["WDT-009", "WCN-004", "WMR-013", "WCL-009"]'>Sepete ekle — $1386</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -258,9 +258,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>TV Köşesi Takımı</h3>
-    <p class="tag">TV sehpası + yan sehpalar + dekor</p>
-    <div class="count-row">6 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wtv-013-1.webp" alt="WTV-013" loading="lazy"></div><div class="thumb"><img src="img/p/wtb1-3-028-1.webp" alt="WTB1-3-028" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div><div class="thumb"><img src="img/p/wsh-004-1.webp" alt="WSH-004" loading="lazy"></div><div class="more">+1</div></div>
+    <p class="pkg-tagline">TV sehpası + yan sehpalar + dekor</p>
+    <div class="pkg-count-row">6 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wtv-013-1.webp" alt="WTV-013" loading="lazy"></div><div class="thumb"><img src="img/p/wtb1-3-028-1.webp" alt="WTB1-3-028" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div><div class="thumb"><img src="img/p/wsh-004-1.webp" alt="WSH-004" loading="lazy"></div><div class="more">+1</div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-06" data-items='["WTV-013", "WTB1-3-028", "WMR-013", "WCL-009", "WSH-004", "WLM-001"]'>Sepete ekle — $974</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -274,9 +274,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>Lüks Giriş</h3>
-    <p class="tag">Misafirleriniz için ilk izlenim</p>
-    <div class="count-row">7 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div><div class="thumb"><img src="img/p/wlm-001-1.webp" alt="WLM-001" loading="lazy"></div><div class="thumb"><img src="img/p/wsh-004-1.webp" alt="WSH-004" loading="lazy"></div><div class="more">+2</div></div>
+    <p class="pkg-tagline">Misafirleriniz için ilk izlenim</p>
+    <div class="pkg-count-row">7 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div><div class="thumb"><img src="img/p/wlm-001-1.webp" alt="WLM-001" loading="lazy"></div><div class="thumb"><img src="img/p/wsh-004-1.webp" alt="WSH-004" loading="lazy"></div><div class="more">+2</div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-07" data-items='["WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSH-004", "WTB1-005", "WDC-006"]'>Sepete ekle — $913</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -290,9 +290,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>Tam Balkon Takımı</h3>
-    <p class="tag">Dış mekan zarafeti</p>
-    <div class="count-row">7 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wsw-008-1.webp" alt="WSW-008" loading="lazy"></div><div class="thumb"><img src="img/p/wsw-008-1.webp" alt="WSW-008" loading="lazy"></div><div class="thumb"><img src="img/p/wch-006-1.webp" alt="WCH-006" loading="lazy"></div><div class="thumb"><img src="img/p/wch-006-1.webp" alt="WCH-006" loading="lazy"></div><div class="thumb"><img src="img/p/wch-006-1.webp" alt="WCH-006" loading="lazy"></div><div class="more">+2</div></div>
+    <p class="pkg-tagline">Dış mekan zarafeti</p>
+    <div class="pkg-count-row">7 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wsw-008-1.webp" alt="WSW-008" loading="lazy"></div><div class="thumb"><img src="img/p/wsw-008-1.webp" alt="WSW-008" loading="lazy"></div><div class="thumb"><img src="img/p/wch-006-1.webp" alt="WCH-006" loading="lazy"></div><div class="thumb"><img src="img/p/wch-006-1.webp" alt="WCH-006" loading="lazy"></div><div class="thumb"><img src="img/p/wch-006-1.webp" alt="WCH-006" loading="lazy"></div><div class="more">+2</div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-08" data-items='["WSW-008", "WSW-008", "WCH-006", "WCH-006", "WCH-006", "WTR-001", "WTB4-006"]'>Sepete ekle — $900</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -306,9 +306,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>TV + Giriş</h3>
-    <p class="tag">İşlev ve lüks bir arada</p>
-    <div class="count-row">6 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wtv-013-1.webp" alt="WTV-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div><div class="thumb"><img src="img/p/wsh-004-1.webp" alt="WSH-004" loading="lazy"></div><div class="more">+1</div></div>
+    <p class="pkg-tagline">İşlev ve lüks bir arada</p>
+    <div class="pkg-count-row">6 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wtv-013-1.webp" alt="WTV-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcl-009-1.webp" alt="WCL-009" loading="lazy"></div><div class="thumb"><img src="img/p/wsh-004-1.webp" alt="WSH-004" loading="lazy"></div><div class="more">+1</div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-09" data-items='["WTV-013", "WCN-004", "WMR-013", "WCL-009", "WSH-004", "WDC-006"]'>Sepete ekle — $987</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -322,9 +322,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>Altın Yeni Evliler</h3>
-    <p class="tag">Hayatınıza tam bir başlangıç</p>
-    <div class="count-row">6 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wdt-001-1.webp" alt="WDT-001" loading="lazy"></div><div class="thumb"><img src="img/p/wtv-013-1.webp" alt="WTV-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="more">+1</div></div>
+    <p class="pkg-tagline">Hayatınıza tam bir başlangıç</p>
+    <div class="pkg-count-row">6 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wdt-001-1.webp" alt="WDT-001" loading="lazy"></div><div class="thumb"><img src="img/p/wtv-013-1.webp" alt="WTV-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="more">+1</div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-10" data-items='["WST-013", "WDT-001", "WTV-013", "WCN-004", "WMR-013", "WCL-009"]'>Sepete ekle — $1765</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>
@@ -338,9 +338,9 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
   </div>
   <div class="info">
     <h3>Kraliyet Yeni Evliler</h3>
-    <p class="tag">En iyi lüks</p>
-    <div class="count-row">8 parça</div>
-    <div class="items-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wdt-009-1.webp" alt="WDT-009" loading="lazy"></div><div class="thumb"><img src="img/p/wtv-013-1.webp" alt="WTV-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="more">+3</div></div>
+    <p class="pkg-tagline">En iyi lüks</p>
+    <div class="pkg-count-row">8 parça</div>
+    <div class="pkg-thumbs-row"><div class="thumb"><img src="img/p/wst-013-1.webp" alt="WST-013" loading="lazy"></div><div class="thumb"><img src="img/p/wdt-009-1.webp" alt="WDT-009" loading="lazy"></div><div class="thumb"><img src="img/p/wtv-013-1.webp" alt="WTV-013" loading="lazy"></div><div class="thumb"><img src="img/p/wcn-004-1.webp" alt="WCN-004" loading="lazy"></div><div class="thumb"><img src="img/p/wmr-013-1.webp" alt="WMR-013" loading="lazy"></div><div class="more">+3</div></div>
     <button type="button" class="btn-add" data-addpkg="pkg-11" data-items='["WST-013", "WDT-009", "WTV-013", "WCN-004", "WMR-013", "WCL-009", "WLM-001", "WSW-008"]'>Sepete ekle — $2334</button>
     <div class="view-hint">👆 İçeriği gör</div>
   </div>

@@ -116,15 +116,15 @@ html[dir="rtl"] .pkg-card .price-badge{right:auto;left:14px}
 .pkg-card .price-badge .old{font-size:12px;color:#8a7b60;text-decoration:line-through;font-weight:500}
 .pkg-card .save-badge{position:absolute;top:14px;left:14px;background:#2a7a23;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(42,122,35,.4);z-index:3}
 html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
-.pkg-card .info{padding:22px;flex:1;display:flex;flex-direction:column;gap:10px}
-.pkg-card h3{margin:0;font-size:22px;font-weight:700;color:#2a2117;line-height:1.3}
-.pkg-card .tag{color:#8a7b60;font-size:14px;margin:0;line-height:1.5}
-.pkg-card .items-row{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
-.pkg-card .items-row::-webkit-scrollbar{display:none}
-.pkg-card .items-row .thumb{flex:0 0 52px;width:52px;height:52px;border-radius:10px;overflow:hidden;background:#f0e9d5;border:1px solid #efe9db}
-.pkg-card .items-row .thumb img{width:100%;height:100%;object-fit:cover}
-.pkg-card .items-row .more{flex:0 0 52px;width:52px;height:52px;border-radius:10px;background:#faf7f0;border:1px solid #efe9db;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8a7b60}
-.pkg-card .count-row{font-size:13px;color:#8a7b60;margin:4px 0}
+.pkg-card .info{padding:22px;flex:1;display:flex;flex-direction:column;gap:10px;position:relative!important;background:#fff!important}
+.pkg-card h3{margin:0!important;font-size:22px!important;font-weight:700!important;color:#2a2117!important;line-height:1.3!important;position:static!important}
+.pkg-card .pkg-tagline{color:#8a7b60!important;font-size:14px!important;margin:0!important;line-height:1.5!important;position:static!important;background:transparent!important;padding:0!important;box-shadow:none!important;display:block!important}
+.pkg-card .pkg-thumbs-row{display:flex!important;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none;position:static!important}
+.pkg-card .pkg-thumbs-row::-webkit-scrollbar{display:none}
+.pkg-card .pkg-thumbs-row .thumb{flex:0 0 52px;width:52px;height:52px;border-radius:10px;overflow:hidden;background:#f0e9d5;border:1px solid #efe9db}
+.pkg-card .pkg-thumbs-row .thumb img{width:100%;height:100%;object-fit:cover}
+.pkg-card .pkg-thumbs-row .more{flex:0 0 52px;width:52px;height:52px;border-radius:10px;background:#faf7f0;border:1px solid #efe9db;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8a7b60}
+.pkg-card .pkg-count-row{font-size:13px;color:#8a7b60;margin:4px 0;position:static!important}
 .pkg-card .btn-add{margin-top:auto;width:100%;background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%)!important;color:#1a1510!important;border:0;padding:16px!important;border-radius:12px!important;font-size:16px!important;font-weight:800!important;cursor:pointer!important;transition:all .2s;box-shadow:0 6px 20px rgba(212,168,85,.35);display:flex!important;align-items:center;justify-content:center;gap:6px;text-align:center;font-family:inherit}
 .pkg-card .btn-add:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(212,168,85,.5)}
 .pkg-card .view-hint{text-align:center;color:#8a7b60;font-size:12px;margin-top:8px;letter-spacing:.3px;font-weight:500}
@@ -216,9 +216,9 @@ def card_html(pkg, lang, t, path_prefix=''):
   </div>
   <div class="info">
     <h3>{pkg['name'][lang]}</h3>
-    <p class="tag">{pkg['tagline'][lang]}</p>
-    <div class="count-row">{piece_count} {piece_word}</div>
-    <div class="items-row">{thumbs_html}</div>
+    <p class="pkg-tagline">{pkg['tagline'][lang]}</p>
+    <div class="pkg-count-row">{piece_count} {piece_word}</div>
+    <div class="pkg-thumbs-row">{thumbs_html}</div>
     <button type="button" class="btn-add" data-addpkg="{pkg['id']}" data-items='{items_js}'>{t['add_pkg']}${pkg['sale_pkg_total']}</button>
     <div class="view-hint">👆 {t['view_pkg']}</div>
   </div>

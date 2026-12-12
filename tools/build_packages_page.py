@@ -125,10 +125,10 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
 .pkg-card .items-row .thumb img{width:100%;height:100%;object-fit:cover}
 .pkg-card .items-row .more{flex:0 0 52px;width:52px;height:52px;border-radius:10px;background:#faf7f0;border:1px solid #efe9db;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8a7b60}
 .pkg-card .count-row{font-size:13px;color:#8a7b60;margin:4px 0}
-.pkg-card .actions{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:8px}
-.pkg-card .btn-add{width:100%;background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%);color:#1a1510;border:0;padding:16px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(212,168,85,.35);display:flex;align-items:center;justify-content:center;gap:6px}
-.pkg-card .btn-view{width:100%;background:#faf7f0;color:#2a2117;border:1px solid #efe9db;padding:12px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s}
-.pkg-card .btn-view:hover{background:#f0e9d5;border-color:#d4a855}
+.pkg-card .btn-add{margin-top:auto;width:100%;background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%)!important;color:#1a1510!important;border:0;padding:16px!important;border-radius:12px!important;font-size:16px!important;font-weight:800!important;cursor:pointer!important;transition:all .2s;box-shadow:0 6px 20px rgba(212,168,85,.35);display:flex!important;align-items:center;justify-content:center;gap:6px;text-align:center;font-family:inherit}
+.pkg-card .btn-add:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(212,168,85,.5)}
+.pkg-card .view-hint{text-align:center;color:#8a7b60;font-size:12px;margin-top:8px;letter-spacing:.3px;font-weight:500}
+.pkg-card{cursor:pointer}
 .pkg-card .btn-add:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(212,168,85,.5)}
 .pkg-card.custom{background:linear-gradient(135deg,#faf7f0 0%,#f0e9d5 100%);border:2px dashed #d4a855}
 .pkg-card.custom .pic{background:linear-gradient(135deg,#d4a855 0%,#b8945a 100%);display:flex;align-items:center;justify-content:center}
@@ -208,7 +208,7 @@ def card_html(pkg, lang, t, path_prefix=''):
 
     items_js = json.dumps(pkg['items'])
     return f"""
-<article class="pkg-card" data-pkgid="{pkg['id']}">
+<article class="pkg-card" data-pkgid="{pkg['id']}" data-viewpkg="{pkg['id']}">
   <div class="pic">
     <img src="{hero_img}" alt="{pkg['name'][lang]}" loading="lazy">
     <span class="save-badge">{t['badge_save']} ${pkg['savings']}</span>
@@ -219,10 +219,8 @@ def card_html(pkg, lang, t, path_prefix=''):
     <p class="tag">{pkg['tagline'][lang]}</p>
     <div class="count-row">{piece_count} {piece_word}</div>
     <div class="items-row">{thumbs_html}</div>
-    <div class="actions">
-      <button type="button" class="btn-view" data-viewpkg="{pkg['id']}">{t['view_pkg']}</button>
-      <button type="button" class="btn-add" data-addpkg="{pkg['id']}" data-items='{items_js}'>{t['add_pkg']}${pkg['sale_pkg_total']}</button>
-    </div>
+    <button type="button" class="btn-add" data-addpkg="{pkg['id']}" data-items='{items_js}'>{t['add_pkg']}${pkg['sale_pkg_total']}</button>
+    <div class="view-hint">👆 {t['view_pkg']}</div>
   </div>
 </article>"""
 
@@ -384,11 +382,11 @@ window.PKGLABELS = {tx_json};
   }}
 
   document.addEventListener('click', function(e){{
-    var viewBtn = e.target.closest('[data-viewpkg]');
-    if(viewBtn){{ e.preventDefault(); openPkg(viewBtn.dataset.viewpkg); return; }}
+    // If add button clicked - add to cart (stop propagation)
     var addBtn = e.target.closest('[data-addpkg]');
     if(addBtn){{
       e.preventDefault();
+      e.stopPropagation();
       var items = JSON.parse(addBtn.dataset.items || '[]');
       addPkgToCart(items);
       var orig = addBtn.textContent;
@@ -398,6 +396,9 @@ window.PKGLABELS = {tx_json};
       setTimeout(function(){{ addBtn.textContent = orig; addBtn.style.background = ''; addBtn.style.color = ''; }}, 1800);
       return;
     }}
+    // Click anywhere on card opens details modal
+    var card = e.target.closest('[data-viewpkg]');
+    if(card){{ e.preventDefault(); openPkg(card.dataset.viewpkg); return; }}
   }});
 
   if(modal){{

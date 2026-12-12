@@ -379,6 +379,9 @@ window.PKGLABELS = {tx_json};
     if(cn) cn.textContent = n;
     var cb = document.getElementById('cartbtn');
     if(cb){{ cb.dataset.empty = 'false'; cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }}
+    // CRITICAL: Reload so app.js re-reads cart from localStorage
+    // Without this, the cart dialog shows empty even though items are saved
+    setTimeout(function(){{ location.reload(); }}, 1200);
   }}
 
   document.addEventListener('click', function(e){{

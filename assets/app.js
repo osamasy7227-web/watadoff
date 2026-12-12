@@ -424,7 +424,12 @@ function render() {
   <p id="o-send-msg" class="o-send-msg" hidden></p>
   <button type="button" class="linkb" data-clear>${esc(UI.o_clear)}</button></div>` : `<p class="cempty">${esc(UI.empty_cart)}</p>`}`;
 }
-if (cbtn) cbtn.addEventListener('click', () => { render(); cdlg.showModal(); });
+if (cbtn) cbtn.addEventListener('click', () => {
+  // Re-read cart from localStorage so items added by external scripts (e.g. packages page) show up
+  try { cart = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { cart = []; }
+  cart = cart.filter(i => i && i.code).map(i => { const n = { code: i.code, name: i.name, img: i.img, photo: i.photo || 0, qty: i.qty || 1, note: i.note || '' }; return n; });
+  render(); cdlg.showModal();
+});
 
 async function submitOrder(btn) {
   const errEl = document.getElementById('o-send-msg');

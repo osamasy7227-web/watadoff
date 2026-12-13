@@ -508,7 +508,7 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
   var s=document.getElementById('bestSlider'),p=document.getElementById('bestPrev'),n=document.getElementById('bestNext');
   if(!s||!p||!n)return;
   function step(){return Math.round(s.clientWidth*.75);}
-  p.addEventListener('click',function(){s.scrollBy({left:-step(),behavior:'smooth'});});n.addEventListener('click',function(){s.scrollBy({left:step(),behavior:'smooth'});});
+  var sign=getComputedStyle(s).direction==='rtl'?-1:1;p.addEventListener('click',function(){s.scrollBy({left:-sign*step(),behavior:'smooth'});});n.addEventListener('click',function(){s.scrollBy({left:sign*step(),behavior:'smooth'});});
   function upd(){var max=s.scrollWidth-s.clientWidth-2;var pos=Math.abs(s.scrollLeft);p.disabled=pos<=2;n.disabled=pos>=max;}
   s.addEventListener('scroll',upd);window.addEventListener('resize',upd);upd();
 })();</script>

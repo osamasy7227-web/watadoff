@@ -327,21 +327,17 @@ html[dir="rtl"] .card .cprice-badge{left:auto;right:10px}
 /* Desktop: hide mobile-only nav icons, back-button and title in dropdowns */
 .nav-ico,.dcat-ico,.nav-dd-mback,.nav-dd-mtitle{display:none}
 @media (max-width:860px){
- /* Mobile nav: full-screen overlay like modalife */
- .nav{position:fixed;top:64px;left:0;right:0;bottom:auto;width:100%;max-width:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);margin:0;flex-direction:column;gap:0;background:#fff;padding:0;border:0;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);z-index:120;max-height:none;overflow-y:auto;align-items:stretch;-webkit-overflow-scrolling:touch;visibility:visible;opacity:1;pointer-events:none}
- html[dir="rtl"] .nav{transform:translateX(-100%)}
- .nav.open{transform:translateX(0)!important;pointer-events:auto}
+ /* Mobile nav: full-screen overlay like modalife — use visibility+opacity for reliability (no stray swipes) */
+ .nav{position:fixed!important;top:64px!important;left:0!important;right:0!important;bottom:auto!important;width:100vw!important;max-width:100vw!important;height:calc(100vh - 64px)!important;height:calc(100dvh - 64px)!important;max-height:none!important;margin:0!important;flex-direction:column;gap:0;background:#fff;padding:0;border:0;transform:none!important;z-index:120;overflow-y:auto;align-items:stretch;-webkit-overflow-scrolling:touch;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s}
+ .nav.open{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transition:opacity .25s ease,visibility 0s linear 0s}
  .nav>a,.nav .dropdown-trigger{display:flex;align-items:center;gap:18px;padding:18px 22px;font-size:17px;font-weight:500;color:#1a1510;border:0;border-bottom:1px solid #eee;width:100%;justify-content:flex-start;background:#fff;text-decoration:none}
  .nav .dropdown-trigger .caret{margin-inline-start:auto;font-size:22px;color:#b8945a;transform:rotate(-90deg);transition:none;font-weight:400}
  html[dir="rtl"] .nav .dropdown-trigger .caret{transform:rotate(90deg)}
  .nav-ico{display:block;width:30px;height:30px;flex-shrink:0;color:#b8945a;stroke-width:1.5}
  /* Submenu: slides over the main menu from the right */
  .nav-ddwrap{width:100%}
- /* The .nav has transform, so it becomes the containing block for its position:fixed descendants.
-    Therefore the submenu panel uses position:absolute inside the .nav, covering it fully. */
- .nav-dd{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;max-width:100%;height:auto;min-height:100%;background:#fff;box-shadow:none;border:0;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);z-index:121;max-height:none;overflow-y:auto;opacity:1!important;visibility:visible!important;padding:0;-webkit-overflow-scrolling:touch;margin:0;pointer-events:none}
- html[dir="rtl"] .nav-dd{transform:translateX(-100%)}
- .nav-ddwrap.open .nav-dd{transform:translateX(0)!important;pointer-events:auto}
+ .nav-dd{position:fixed!important;top:64px!important;left:0!important;right:0!important;bottom:auto!important;width:100vw!important;max-width:100vw!important;height:calc(100vh - 64px)!important;height:calc(100dvh - 64px)!important;background:#fff;box-shadow:none;border:0;transform:none!important;z-index:122;max-height:none!important;overflow-y:auto;visibility:hidden!important;opacity:0!important;padding:0;-webkit-overflow-scrolling:touch;margin:0;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s!important}
+ .nav-ddwrap.open .nav-dd{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transition:opacity .25s ease,visibility 0s linear 0s!important}
  .nav-dd-inner{padding:0;min-height:0;max-width:none}
  /* Back button at the top of submenu */
  .nav-dd-mback{display:flex!important;align-items:center;gap:10px;padding:18px 22px;font-size:15px;color:#555;background:#fff;border:0;border-bottom:1px solid #eee;width:100%;cursor:pointer;font:inherit;font-weight:500;text-align:start}

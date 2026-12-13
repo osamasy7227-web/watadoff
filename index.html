@@ -320,83 +320,6 @@ reset();
 </section>
 
 <!-- ============ SHOPPABLE ROOM ============ -->
-<section class="hp-shop">
-<style>
-.hp-shop{padding:50px 0;background:linear-gradient(to bottom,#faf7f0,#f0ebe0)}
-.hp-shop .wrap-s{max-width:1200px;margin:0 auto;padding:0 20px}
-.hp-shop .head-s{text-align:center;margin-bottom:28px}
-.hp-shop .head-s .kicker{font-size:11px;letter-spacing:5px;color:#b8945a;font-weight:700;margin-bottom:8px;text-transform:uppercase}
-.hp-shop .head-s h2{font-size:32px;font-weight:800;color:#1a1510;margin:0 0 10px;letter-spacing:-.5px}
-.hp-shop .head-s p{color:#7a6f5e;font-size:14px;margin:0}
-.hp-shop .stage{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(26,21,16,.18)}
-.hp-shop .stage img{width:100%;height:100%;object-fit:cover;display:block}
-.hp-shop .hot{position:absolute;width:40px;height:40px;border-radius:50%;background:#d4a855;border:3px solid #fff;box-shadow:0 2px 14px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;cursor:pointer;animation:hp-pulse 2s infinite;z-index:2}
-.hp-shop .hot::after{content:'+';font-size:24px;line-height:1}
-@keyframes hp-pulse{0%,100%{transform:scale(1);box-shadow:0 2px 14px rgba(0,0,0,.4),0 0 0 0 rgba(212,168,85,.6)}50%{transform:scale(1.1);box-shadow:0 2px 14px rgba(0,0,0,.4),0 0 0 14px rgba(212,168,85,0)}}
-.hp-shop .pop{position:absolute;bottom:20px;right:20px;left:20px;background:#fff;border-radius:14px;padding:14px;display:flex;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);align-items:center;z-index:3;text-decoration:none;color:#1a1510}
-.hp-shop .pop img{width:70px;height:70px;object-fit:cover;border-radius:10px;flex-shrink:0}
-.hp-shop .pop .info{flex:1;min-width:0}
-.hp-shop .pop .info h4{font-size:14px;font-weight:700;margin:0 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hp-shop .pop .info p{font-size:12px;color:#8a7b60;margin:0}
-.hp-shop .pop .arr{color:#b8945a;font-size:22px;font-weight:bold;flex-shrink:0}
-@media(max-width:640px){
-  .hp-shop{padding:36px 0}
-  .hp-shop .head-s{margin-bottom:20px}
-  .hp-shop .head-s h2{font-size:24px}
-  .hp-shop .stage{aspect-ratio:3/4;border-radius:14px}
-  .hp-shop .pop{right:14px;left:14px;bottom:14px;padding:12px}
-  .hp-shop .pop img{width:58px;height:58px}
-  .hp-shop .pop .info h4{font-size:13px}
-  .hp-shop .pop .info p{font-size:11px}
-  .hp-shop .hot{width:34px;height:34px}
-  .hp-shop .hot::after{font-size:20px}
-}
-</style>
-<div class="wrap-s">
-  <div class="head-s">
-    <div class="kicker">◉ غرفة قابلة للتسوق</div>
-    <h2>اضغط على أي قطعة بالصورة</h2>
-    <p>شوف منتجاتنا في مكانها الطبيعي</p>
-  </div>
-  <div class="stage" id="hpShopStage">
-    <img src="img/hero/hero-1.webp" alt="غرفة ضيوف فاخرة">
-    <button class="hot" style="top:38%;right:28%" data-pid="WCN-001" aria-label="شوف الكونسول"></button>
-    <button class="hot" style="top:62%;right:62%" data-pid="WTB1-001" aria-label="شوف الطاولة"></button>
-    <button class="hot" style="top:25%;right:18%" data-pid="WMR-001" aria-label="شوف المرآة"></button>
-    <button class="hot" style="top:72%;right:36%" data-pid="WST-002" aria-label="شوف الطقم"></button>
-    <a class="pop" id="hpShopPop" href="p/wcn-001.html">
-      <img src="img/p/wcn-001-1.webp" alt="" id="hpShopPopImg">
-      <div class="info">
-        <h4 id="hpShopPopName">كونسول فازة</h4>
-        <p id="hpShopPopCat">كونسول ومرايا · WCN-001</p>
-      </div>
-      <span class="arr">←</span>
-    </a>
-  </div>
-</div>
-<script>(function(){
-  var data={
-    'WCN-001':{name:'كونسول فازة',cat:'كونسول ومرايا',img:'img/p/wcn-001-1.webp',href:'p/wcn-001.html'},
-    'WTB1-001':{name:'طاولة وسط بحلقات متشابكة',cat:'طاولات وسط',img:'img/p/wtb1-001-1.webp',href:'p/wtb1-001.html'},
-    'WMR-001':{name:'مرآة دائرية ذهبية',cat:'مرايا',img:'img/p/wmr-001-1.webp',href:'p/wmr-001.html'},
-    'WST-002':{name:'طقم جلوس صدفي مخمل',cat:'أطقم جلوس',img:'img/p/wst-002-1.webp',href:'p/wst-002.html'}
-  };
-  var stage=document.getElementById('hpShopStage');
-  var pop=document.getElementById('hpShopPop');
-  var popImg=document.getElementById('hpShopPopImg');
-  var popName=document.getElementById('hpShopPopName');
-  var popCat=document.getElementById('hpShopPopCat');
-  if(!stage)return;
-  stage.querySelectorAll('.hot').forEach(function(btn){
-    btn.addEventListener('click',function(e){
-      e.preventDefault();
-      var d=data[btn.dataset.pid];if(!d)return;
-      pop.href=d.href;popImg.src=d.img;popName.textContent=d.name;
-      popCat.textContent=d.cat+' · '+btn.dataset.pid;
-    });
-  });
-})();</script>
-</section>
 
 <!-- ============ 7 COLLECTIONS ============ -->
 <section class="hp-colls">
@@ -597,6 +520,128 @@ reset();
 <a class="best-card" href="p/wst-013.html" aria-label="طقم صالون كامل مخمل كريمي + 2 كرسي + طاولات"><div class="pic"><span class="code-badge">WST-013</span><img src="img/p/wst-013-1.webp" alt="طقم صالون كامل مخمل كريمي + 2 كرسي + طاولات" loading="lazy"></div><div class="info"><span class="cat">أطقم جلوس</span><p class="name">طقم صالون كامل مخمل كريمي + 2 كرسي + طاولات</p><span class="view">شوف التفاصيل →</span></div></a><a class="best-card" href="p/wmr-013.html" aria-label="مرآة فاخرة ذهبية للحائط"><div class="pic"><span class="code-badge">WMR-013</span><img src="img/p/wmr-013-1.webp" alt="مرآة فاخرة ذهبية للحائط" loading="lazy"></div><div class="info"><span class="cat">مرايا</span><p class="name">مرآة فاخرة ذهبية للحائط</p><span class="view">شوف التفاصيل →</span></div></a></div>
 </div>
 </section>
+<!-- ============ SHIPPING MAP (animated) ============ -->
+<section class="hp-ship">
+<style>
+.hp-ship{padding:70px 0;background:linear-gradient(135deg,#1a1510 0%,#241c12 50%,#1a1510 100%);color:#fff;overflow:hidden;position:relative}
+.hp-ship::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 55%,rgba(212,168,85,.12),transparent 70%);pointer-events:none}
+.hp-ship .wrap-sh{max-width:1200px;margin:0 auto;padding:0 20px;position:relative}
+.hp-ship .head-sh{text-align:center;margin-bottom:36px}
+.hp-ship .kicker-sh{font-size:11px;letter-spacing:5px;color:#d4a855;font-weight:700;margin-bottom:10px;text-transform:uppercase}
+.hp-ship h2{font-size:34px;font-weight:800;margin:0 0 10px;letter-spacing:-.5px;color:#fff}
+.hp-ship .lead{color:#c4b89c;font-size:15px;margin:0}
+.hp-ship .stage-sh{position:relative;aspect-ratio:2/1;max-width:900px;margin:0 auto}
+.hp-ship svg{width:100%;height:100%;display:block;overflow:visible}
+.hp-ship .stat .num{direction:ltr;unicode-bidi:plaintext}
+.hp-ship .route{fill:none;stroke:#d4a855;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:3 8;stroke-opacity:.75;animation:dash-flow 4s linear infinite}
+.hp-ship .route.r2{animation-duration:5s;animation-delay:-1s}
+.hp-ship .route.r3{animation-duration:3.5s;animation-delay:-2s}
+.hp-ship .route.r4{animation-duration:6s;animation-delay:-3s}
+@keyframes dash-flow{to{stroke-dashoffset:-110}}
+.hp-ship .city{fill:#d4a855;filter:drop-shadow(0 0 5px rgba(212,168,85,.7))}
+.hp-ship .city.ist{fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
+.hp-ship .ring{fill:none;stroke:#d4a855;stroke-width:2;transform-origin:center;transform-box:fill-box;animation:ring-pulse 2.5s ease-out infinite}
+.hp-ship .ring.istring{stroke:#fff;animation-duration:2s}
+@keyframes ring-pulse{0%{r:4;opacity:1}100%{r:22;opacity:0}}
+.hp-ship .label{fill:#e8d8a8;font-size:12px;font-family:'IBM Plex Sans Arabic',sans-serif;opacity:.85}
+.hp-ship .label.istlbl{fill:#fff;font-weight:700;font-size:15px}
+/* Continent outlines (abstract) */
+.hp-ship .continent{fill:rgba(255,255,255,.04);stroke:rgba(212,168,85,.15);stroke-width:.8}
+
+.hp-ship .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;padding:0 20px;max-width:900px;margin-left:auto;margin-right:auto}
+.hp-ship .stat{text-align:center;padding:20px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(212,168,85,.15);border-radius:14px;backdrop-filter:blur(8px)}
+.hp-ship .stat .num{font-size:40px;font-weight:800;color:#d4a855;line-height:1;letter-spacing:-1px;font-family:'IBM Plex Sans Arabic',sans-serif}
+.hp-ship .stat .lbl-s{color:#c4b89c;font-size:13px;margin-top:8px;font-weight:500}
+
+@media(max-width:640px){
+  .hp-ship{padding:50px 0}
+  .hp-ship .head-sh{margin-bottom:24px}
+  .hp-ship h2{font-size:26px}
+  .hp-ship .lead{font-size:13px}
+  .hp-ship .stage-sh{aspect-ratio:1/1}
+  .hp-ship .label{font-size:16px}
+  .hp-ship .label.istlbl{font-size:20px}
+  .hp-ship .city{r:5}
+  .hp-ship .city.ist{r:7}
+  .hp-ship .stats{grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+  .hp-ship .stat{padding:16px 8px}
+  .hp-ship .stat .num{font-size:30px}
+  .hp-ship .stat .lbl-s{font-size:12px}
+}
+</style>
+<div class="wrap-sh">
+  <div class="head-sh">
+    <div class="kicker-sh">◉ شحن عالمي</div>
+    <h2>من إسطنبول لبيتك</h2>
+    <div class="lead">شحنّا قطعنا لأكتر من 30 دولة حول العالم</div>
+  </div>
+  <div class="stage-sh">
+    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" aria-label="خريطة الشحن">
+      <!-- Abstract continent blobs (faint) -->
+      <ellipse class="continent" cx="140" cy="180" rx="110" ry="90"/>
+      <ellipse class="continent" cx="300" cy="140" rx="90" ry="70"/>
+      <ellipse class="continent" cx="430" cy="260" rx="110" ry="90"/>
+      <ellipse class="continent" cx="550" cy="200" rx="80" ry="60"/>
+      <ellipse class="continent" cx="670" cy="150" rx="90" ry="70"/>
+      <ellipse class="continent" cx="720" cy="330" rx="60" ry="45"/>
+
+      <!-- Routes from Istanbul to destinations -->
+      <!-- Middle East -->
+      <path class="route" d="M400,170 Q470,220 510,280"/>
+      <path class="route r2" d="M400,170 Q510,200 580,250"/>
+      <path class="route r3" d="M400,170 Q480,195 540,240"/>
+      <path class="route r4" d="M400,170 Q450,205 490,250"/>
+      <path class="route" d="M400,170 Q430,210 455,255"/>
+      <path class="route r2" d="M400,170 Q420,220 440,260"/>
+      <!-- North Africa -->
+      <path class="route r3" d="M400,170 Q370,230 350,300"/>
+      <path class="route r4" d="M400,170 Q320,250 260,300"/>
+      <!-- Europe -->
+      <path class="route" d="M400,170 Q340,140 280,120"/>
+      <path class="route r2" d="M400,170 Q320,110 240,100"/>
+      <path class="route r3" d="M400,170 Q360,100 310,70"/>
+      <path class="route r4" d="M400,170 Q280,130 200,130"/>
+      <!-- Americas -->
+      <path class="route" d="M400,170 Q250,130 90,170"/>
+      <!-- Australia -->
+      <path class="route r3" d="M400,170 Q550,280 720,340"/>
+
+      <!-- Destination cities -->
+      <!-- Middle East -->
+      <circle cx="510" cy="280" r="4" class="city"/><text x="516" y="292" class="label">الرياض</text>
+      <circle cx="580" cy="250" r="4" class="city"/><text x="586" y="248" class="label">دبي</text>
+      <circle cx="540" cy="240" r="4" class="city"/><text x="546" y="236" class="label">الدوحة</text>
+      <circle cx="490" cy="250" r="4" class="city"/><text x="496" y="248" class="label">الكويت</text>
+      <circle cx="455" cy="255" r="4" class="city"/><text x="420" y="268" class="label">بيروت</text>
+      <circle cx="440" cy="260" r="4" class="city"/><text x="446" y="277" class="label">عمّان</text>
+      <!-- North Africa -->
+      <circle cx="350" cy="300" r="4" class="city"/><text x="356" y="312" class="label">القاهرة</text>
+      <circle cx="260" cy="300" r="4" class="city"/><text x="266" y="312" class="label">طرابلس</text>
+      <!-- Europe -->
+      <circle cx="280" cy="120" r="4" class="city"/><text x="286" y="116" class="label">برلين</text>
+      <circle cx="240" cy="100" r="4" class="city"/><text x="196" y="96" class="label">باريس</text>
+      <circle cx="310" cy="70" r="4" class="city"/><text x="316" y="66" class="label">ستوكهولم</text>
+      <circle cx="200" cy="130" r="4" class="city"/><text x="156" y="126" class="label">لندن</text>
+      <!-- Americas -->
+      <circle cx="90" cy="170" r="4" class="city"/><text x="30" y="166" class="label">نيويورك</text>
+      <!-- Australia -->
+      <circle cx="720" cy="340" r="4" class="city"/><text x="665" y="356" class="label">سيدني</text>
+
+      <!-- Istanbul (center, highlighted) -->
+      <circle cx="400" cy="170" r="22" class="ring istring"/>
+      <circle cx="400" cy="170" r="6" class="city ist"/>
+      <text x="408" y="166" class="label istlbl">إسطنبول</text>
+    </svg>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">30+</div><div class="lbl-s">دولة شحن</div></div>
+    <div class="stat"><div class="num">500+</div><div class="lbl-s">شحنة ناجحة</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl-s">سنين خبرة</div></div>
+    <div class="stat"><div class="num">24/7</div><div class="lbl-s">رد سريع</div></div>
+  </div>
+</div>
+</section>
+
 <section class="blog-section">
 <div class="wrap-i">
 <div class="head"><h2>آخر مقالات المدونة</h2><a class="see" href="blog/index.html">كل المقالات ←</a></div>

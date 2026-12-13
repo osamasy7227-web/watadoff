@@ -513,6 +513,13 @@ window.CART_LABELS = __LABELS__;
 
     var langPath = location.pathname.startsWith('/tr/') ? 'tr' : (location.pathname.startsWith('/en/') ? 'en' : 'ar');
 
+    // Calculate pricing BEFORE sending so the backend and the WhatsApp message agree
+    var sumUnit = cart.reduce(function(s,i){ return s + priceFor(i.code) * i.qty; }, 0);
+    var sumPkg = cart.reduce(function(s,i){ return s + priceForPkg(i.code) * i.qty; }, 0);
+    var active = sumUnit >= PKG_THRESH;
+    var total = active ? sumPkg : sumUnit;
+    var discount = active ? (sumUnit - sumPkg) : 0;
+
     try {
       var r = await fetch('/api/orders', {
         method: 'POST',
@@ -521,7 +528,19 @@ window.CART_LABELS = __LABELS__;
           name: info.name.trim(),
           city: info.city.trim(),
           lang: langPath,
-          items: cart.map(function(i){ return { code: i.code, name: i.name, img: i.img, photo: i.photo || 0, qty: i.qty || 1, note: i.note || '' }; })
+          isPkg: active,
+          sumUnit: sumUnit,
+          sumPkg: sumPkg,
+          discount: discount,
+          total: total,
+          items: cart.map(function(i){
+            return {
+              code: i.code, name: i.name, img: i.img,
+              photo: i.photo || 0, qty: i.qty || 1, note: i.note || '',
+              unitPrice: priceFor(i.code),
+              pkgPrice: priceForPkg(i.code)
+            };
+          })
         })
       });
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -530,10 +549,6 @@ window.CART_LABELS = __LABELS__;
 
       var UI = window.UI || {};
       var wa = UI.wa || '905314532317';
-      var sumUnit = cart.reduce(function(s,i){ return s + priceFor(i.code) * i.qty; }, 0);
-      var sumPkg = cart.reduce(function(s,i){ return s + priceForPkg(i.code) * i.qty; }, 0);
-      var active = sumUnit >= PKG_THRESH;
-      var total = active ? sumPkg : sumUnit;
       var lines = [UI.o_head || '🛒 طلب جديد — WATAD'];
       if (info.name) lines.push('👤 ' + info.name);
       if (info.city) lines.push('🌍 ' + info.city);

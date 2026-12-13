@@ -106,6 +106,8 @@ async function createOrder(request, env) {
     qty: Math.max(1, Math.min(999, parseInt(i.qty) || 1)),
     note: String(i.note || '').slice(0, 500),
     photo: parseInt(i.photo) || 0,
+    unitPrice: Math.max(0, Math.min(999999, Number(i.unitPrice) || 0)),
+    pkgPrice: Math.max(0, Math.min(999999, Number(i.pkgPrice) || 0)),
   })).filter(i => i.code);
 
   if (items.length === 0) return jsonResp({ error: 'empty cart' }, 400, CORS);
@@ -113,6 +115,11 @@ async function createOrder(request, env) {
   const order = {
     name, city, items,
     lang: ['ar', 'tr', 'en'].includes(data.lang) ? data.lang : 'ar',
+    isPkg: !!data.isPkg,
+    sumUnit: Math.max(0, Math.min(99999999, Number(data.sumUnit) || 0)),
+    sumPkg: Math.max(0, Math.min(99999999, Number(data.sumPkg) || 0)),
+    discount: Math.max(0, Math.min(99999999, Number(data.discount) || 0)),
+    total: Math.max(0, Math.min(99999999, Number(data.total) || 0)),
     createdAt: new Date().toISOString(),
     ua: (request.headers.get('User-Agent') || '').slice(0, 200),
     ip: request.headers.get('CF-Connecting-IP') || '',

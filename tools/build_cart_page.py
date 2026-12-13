@@ -105,9 +105,11 @@ CSS = """
 .cart-pg .bar .back{color:#b8945a;text-decoration:none;font-weight:600;font-size:13px;padding:8px 16px;border:1px solid #d4a855;border-radius:999px;background:#fff;transition:all .2s;white-space:nowrap}
 .cart-pg .bar .back:hover{background:#d4a855;color:#fff}
 
-/* 2-column grid */
-.cart-grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+/* 2-column grid with areas (desktop) */
+.cart-grid{display:grid;grid-template-columns:1fr 340px;grid-template-areas:"items summary";gap:20px;align-items:start}
 html[dir="rtl"] .cart-grid{grid-template-columns:1fr 340px}
+.cart-items{grid-area:items}
+.cart-summary{grid-area:summary}
 
 /* LEFT: product list */
 .cart-items{background:#fff;border:1px solid #efe9db;border-radius:14px;overflow:hidden}
@@ -162,23 +164,110 @@ html[dir="rtl"] .cart-grid{grid-template-columns:1fr 340px}
 .cart-summary .cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(37,211,102,.45)}
 .cart-summary .err{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#fde5e5;color:#aa0000;font-size:12px;display:none}
 .cart-summary .err.on{display:block}
+
+/* Hide mobile footer on desktop */
+.mobile-footer-form{display:none}
 .cart-summary .clear-link{display:block;text-align:center;margin-top:10px;color:#aa5555;font-size:11.5px;text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
 
 /* Mobile: stack columns */
+/* ============== MOBILE: totally different layout ============== */
 @media (max-width:860px){
-  .cart-pg{padding:16px 12px 40px}
-  .cart-grid{grid-template-columns:1fr;gap:14px}
-  .cart-summary{position:static;padding:16px}
-  .cart-pg .bar{padding:10px 14px}
-  .cart-pg .bar h1{font-size:16px}
-  .cart-items .item{grid-template-columns:60px 1fr auto;grid-template-rows:auto auto;gap:8px 10px;padding:10px 12px}
-  .cart-items .item .thumb{width:60px;height:60px;grid-row:1/3}
-  .cart-items .item .meta{grid-column:2/3;grid-row:1/2}
-  .cart-items .item .meta .name{font-size:13px;-webkit-line-clamp:2}
-  .cart-items .item .qty-ctrl{grid-column:2/3;grid-row:2/3;justify-self:start}
-  .cart-items .item .price-cell{grid-column:3/4;grid-row:1/3;align-self:center}
-  .cart-items .item .price-cell .new{font-size:14px}
+  .cart-pg{padding:10px 10px 100px;background:#faf7f0}
+  .cart-pg .wrap-c{padding:0}
+  .cart-pg .bar{padding:10px 12px;border-radius:12px;margin-bottom:10px}
+  .cart-pg .bar h1{font-size:15px}
+  .cart-pg .bar h1 .count-pill{font-size:12px;padding:2px 9px;min-width:26px}
+  .cart-pg .bar .back{padding:6px 12px;font-size:12px}
+  
+  /* Reorder: summary pill ABOVE items, items in main scroll */
+  .cart-grid{display:block}
+  
+  /* COMPACT mobile summary — only the key numbers, no form yet */
+  .cart-summary{
+    position:static;
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:10px;
+    box-shadow:none;
+  }
+  .cart-summary h2{display:none}
+  .cart-summary .form{display:none}  /* form moved to bottom section */
+  .cart-summary .cta{display:none}    /* cta moved to sticky footer */
+  .cart-summary .clear-link{display:none}
+  .cart-summary .err{display:none}
+  .cart-summary .row{padding:3px 0;font-size:13px}
+  .cart-summary .row.total{padding-top:8px;margin-top:4px;font-size:15px}
+  .cart-summary .row.total span:last-child{font-size:20px}
+  .cart-summary .unlock-hint,.cart-summary .unlock-active{margin-bottom:10px;padding:8px 10px;font-size:12px}
+  
+  /* ITEMS — stacked rows */
+  .cart-items{border-radius:12px;overflow:visible}
+  .cart-items .item{
+    display:grid;
+    grid-template-columns:56px 1fr auto;
+    grid-template-rows:auto auto;
+    column-gap:10px;
+    row-gap:6px;
+    padding:10px 12px;
+    align-items:center;
+  }
+  .cart-items .item .thumb{width:56px;height:56px;grid-row:1/3}
+  .cart-items .item .meta{grid-column:2/3;grid-row:1/2;align-self:end;padding-bottom:2px}
+  .cart-items .item .meta .name{font-size:13px;-webkit-line-clamp:2;margin:0 0 2px}
+  .cart-items .item .meta .code{font-size:10px;margin:0}
+  .cart-items .item .meta > div{display:none}  /* hide note/remove row on mobile - move to inside */
+  .cart-items .item .qty-ctrl{grid-column:2/3;grid-row:2/3;justify-self:start;height:28px}
+  .cart-items .item .qty-ctrl button{width:26px;height:26px;font-size:13px}
+  .cart-items .item .qty-ctrl span{font-size:12px;min-width:20px}
+  .cart-items .item .price-cell{grid-column:3/4;grid-row:1/3;align-self:center;text-align:end}
+  .cart-items .item .price-cell .new{font-size:15px}
+  .cart-items .item .price-cell .old{font-size:10px}
   .cart-items .item .note-row{grid-column:1/-1;grid-row:3}
+  
+  /* Add mini actions row below qty/price */
+  .cart-items .item .mobile-actions{
+    grid-column:1/-1;
+    grid-row:3;
+    display:flex;
+    gap:8px;
+    padding-top:6px;
+    border-top:1px dashed #efe9db;
+    margin-top:6px;
+  }
+  .cart-items .item .mobile-actions button{
+    flex:1;
+    background:#faf7f0;
+    border:1px solid #efe9db;
+    color:#8a7b60;
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:11px;
+    cursor:pointer;
+  }
+  .cart-items .item .mobile-actions .note-btn.has-note{background:#fef5db;color:#8a6500;border-color:#e9d7a5}
+  .cart-items .item .mobile-actions .rm-btn{color:#aa5555}
+  
+  /* MOBILE bottom form + cta — fixed footer */
+  .mobile-footer-form{
+    background:#fff;
+    border-top:1px solid #efe9db;
+    padding:10px 12px 12px;
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:100;
+    box-shadow:0 -4px 20px rgba(0,0,0,.08);
+  }
+  .mobile-footer-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .mobile-footer-form input{width:100%;padding:9px 11px;border:1px solid #efe9db;border-radius:8px;font-size:13px;background:#faf7f0;font-family:inherit}
+  .mobile-footer-form input:focus{outline:none;border-color:#d4a855;background:#fff}
+  .mobile-footer-form .cta{
+    width:100%;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border:0;
+    padding:13px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px
+  }
+  .mobile-footer-form .err{margin-top:8px;padding:6px 10px;border-radius:6px;background:#fde5e5;color:#aa0000;font-size:11px;display:none}
+  .mobile-footer-form .err.on{display:block}
+  .cart-empty{padding:40px 16px}
 }
 </style>
 """
@@ -287,6 +376,10 @@ window.CART_LABELS = __LABELS__;
             '<span class="new" dir="ltr">$' + (shown * i.qty) + '</span>' +
             oldPrice +
           '</div>' +
+          '<div class="mobile-actions">' +
+            '<button type="button" class="note-btn' + (hasNote ? ' has-note' : '') + '" data-note-toggle="' + k + '">📝 ' + esc(T.add_note) + '</button>' +
+            '<button type="button" class="rm-btn" data-rm="' + k + '">✕ ' + esc(T.remove) + '</button>' +
+          '</div>' +
           '<div class="note-row">' +
             '<textarea data-note-input="' + k + '" rows="2" placeholder="' + esc(T.note_placeholder) + '">' + esc(i.note || '') + '</textarea>' +
           '</div>' +
@@ -315,7 +408,20 @@ window.CART_LABELS = __LABELS__;
       '<button type="button" class="clear-link" id="clear-cart">' + esc(T.clear) + '</button>' +
     '</aside>';
 
+    // Mobile footer form (hidden on desktop via CSS)
+    var mobileFooter = '<div class="mobile-footer-form" id="m-footer">' +
+      '<div class="form-row">' +
+        '<input type="text" id="s-name-m" value="' + esc(info.name || '') + '" placeholder="' + esc(T.name_field) + ' *" autocomplete="name">' +
+        '<input type="text" id="s-city-m" value="' + esc(info.city || '') + '" placeholder="' + esc(T.city_field) + ' *">' +
+      '</div>' +
+      '<button type="button" class="cta" id="send-wa-m">💬 ' + esc(T.send_wa) + '</button>' +
+      '<p class="err" id="send-err-m"></p>' +
+    '</div>';
     root.innerHTML = itemsHtml + summaryHtml;
+    // Append mobile footer to body (only shown on mobile)
+    var oldFooter = document.getElementById('m-footer');
+    if (oldFooter) oldFooter.remove();
+    document.body.insertAdjacentHTML('beforeend', mobileFooter);
   }
 
   // Event handlers
@@ -369,9 +475,9 @@ window.CART_LABELS = __LABELS__;
       return;
     }
 
-    // Send WA
-    if (e.target.closest('#send-wa')) {
-      submitOrder(e.target.closest('#send-wa'));
+    // Send WA (desktop or mobile)
+    if (e.target.closest('#send-wa') || e.target.closest('#send-wa-m')) {
+      submitOrder(e.target.closest('#send-wa') || e.target.closest('#send-wa-m'));
       return;
     }
   });
@@ -392,20 +498,27 @@ window.CART_LABELS = __LABELS__;
       }
       return;
     }
-    // Name/city
-    if (e.target.id === 's-name' || e.target.id === 's-city') {
+    // Name/city (both desktop and mobile)
+    if (e.target.id === 's-name' || e.target.id === 's-city' || e.target.id === 's-name-m' || e.target.id === 's-city-m') {
       var info = readInfo();
-      if (e.target.id === 's-name') info.name = e.target.value;
-      if (e.target.id === 's-city') info.city = e.target.value;
+      if (e.target.id === 's-name' || e.target.id === 's-name-m') info.name = e.target.value;
+      if (e.target.id === 's-city' || e.target.id === 's-city-m') info.city = e.target.value;
       writeInfo(info);
+      // sync other input
+      var sync = document.getElementById(e.target.id.includes('-m') ? e.target.id.replace('-m','') : e.target.id + '-m');
+      if (sync && sync.value !== e.target.value) sync.value = e.target.value;
     }
   });
 
   async function submitOrder(btn){
     var cart = readCart();
     var info = readInfo();
-    var errEl = document.getElementById('send-err');
-    function setMsg(txt){ if(!errEl) return; errEl.textContent = txt || ''; errEl.classList.toggle('on', !!txt); }
+    var errEl = document.getElementById('send-err') || document.getElementById('send-err-m');
+    var errEl2 = document.getElementById('send-err-m');
+    function setMsg(txt){
+      if(errEl){ errEl.textContent = txt || ''; errEl.classList.toggle('on', !!txt); }
+      if(errEl2 && errEl2 !== errEl){ errEl2.textContent = txt || ''; errEl2.classList.toggle('on', !!txt); }
+    }
 
     if (!info.name || !info.name.trim() || !info.city || !info.city.trim()) {
       setMsg(T.name_field + ' / ' + T.city_field + ' *');

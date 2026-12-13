@@ -552,32 +552,33 @@ reset();
   </div>
   <div class="stage-sh">
     <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" aria-label="خريطة الشحن">
-      <!-- Routes from Istanbul (462,109) to destination countries (coordinates fall inside continents) -->
-      <!-- Middle East / Gulf -->
-      <path class="route" d="M462,109 Q490,120 504,135"/>
-      <path class="route r2" d="M462,109 Q493,122 503,145"/>
-      <path class="route r3" d="M462,109 Q498,125 515,148"/>
-      <path class="route r4" d="M462,109 Q500,120 520,148"/>
-      <path class="route" d="M462,109 Q475,118 478,129"/>
-      <path class="route r2" d="M462,109 Q472,120 475,130"/>
+      <!-- Istanbul origin at (430,125). All endpoints measured from the actual map image grid so they land inside continents. -->
+      <!-- Gulf / Arabia -->
+      <path class="route" d="M430,125 Q460,145 475,170"/>
+      <path class="route r2" d="M430,125 Q470,145 495,165"/>
+      <path class="route r3" d="M430,125 Q465,140 490,162"/>
+      <path class="route r4" d="M430,125 Q460,140 475,155"/>
+      <!-- Levant -->
+      <path class="route" d="M430,125 Q445,130 450,135"/>
+      <path class="route r2" d="M430,125 Q446,133 455,140"/>
       <!-- North Africa -->
-      <path class="route r3" d="M462,109 Q470,122 468,133"/>
-      <path class="route r4" d="M462,109 Q450,118 430,135"/>
+      <path class="route r3" d="M430,125 Q445,138 440,150"/>
+      <path class="route r4" d="M430,125 Q415,135 400,145"/>
       <!-- Europe -->
-      <path class="route" d="M462,109 Q450,95 435,93"/>
-      <path class="route r2" d="M462,109 Q450,90 430,83"/>
-      <path class="route r3" d="M462,109 Q440,90 411,86"/>
-      <path class="route r4" d="M462,109 Q435,90 405,91"/>
-      <path class="route r2" d="M462,109 Q430,85 400,88"/>
-      <path class="route r3" d="M462,109 Q455,80 442,70"/>
+      <path class="route" d="M430,125 Q420,118 410,112"/>
+      <path class="route r2" d="M430,125 Q418,115 395,112"/>
+      <path class="route r3" d="M430,125 Q410,118 390,120"/>
+      <path class="route r4" d="M430,125 Q400,120 385,110"/>
+      <path class="route r2" d="M430,125 Q425,115 415,120"/>
+      <path class="route r3" d="M430,125 Q425,105 420,85"/>
       <!-- North America -->
-      <path class="route r4" d="M462,109 Q350,70 245,115"/>
+      <path class="route r4" d="M430,125 Q330,85 220,130"/>
       <!-- Australia -->
-      <path class="route" d="M462,109 Q600,200 710,275"/>
+      <path class="route" d="M430,125 Q570,210 680,275"/>
 
-      <!-- Istanbul marker (dot + pulsing ring) -->
-      <circle cx="462" cy="109" r="16" class="ring"/>
-      <circle cx="462" cy="109" r="4.5" class="ist-dot"/>
+      <!-- Istanbul marker -->
+      <circle cx="430" cy="125" r="14" class="ring"/>
+      <circle cx="430" cy="125" r="4" class="ist-dot"/>
     </svg>
   </div>
 </div>

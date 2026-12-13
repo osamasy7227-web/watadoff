@@ -241,7 +241,8 @@ def build_for_lang(lang):
     html = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]+"', '<link rel="alternate" hreflang="en" href="https://watadlux.com/en/packages.html"', html)
     html = re.sub(r'<link rel="alternate" hreflang="x-default" href="[^"]+"', '<link rel="alternate" hreflang="x-default" href="https://watadlux.com/packages.html"', html)
 
-    cards = '\n'.join(card_html(pkg, lang, t) for pkg in PKGS)
+    img_prefix = '' if lang == 'ar' else '../'
+    cards = '\n'.join(card_html(pkg, lang, t, img_prefix) for pkg in PKGS)
 
     main_content = f"""<main>
 <section class="pkg-hero">

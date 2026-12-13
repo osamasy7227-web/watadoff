@@ -406,6 +406,20 @@ window.PKGLABELS = {tx_json};
     }});
   }}
 
+  // Open specific package modal if URL has #pkg-XX fragment
+  function openFromHash(){{
+    var h = location.hash.replace('#', '');
+    if(h && h.indexOf('pkg-') === 0){{
+      setTimeout(function(){{ openPkg(h); }}, 100);
+    }}
+  }}
+  if(document.readyState === 'loading'){{
+    document.addEventListener('DOMContentLoaded', openFromHash);
+  }}else{{
+    openFromHash();
+  }}
+  window.addEventListener('hashchange', openFromHash);
+
   if(addMainBtn){{
     addMainBtn.addEventListener('click', function(){{
       if(!currentPkg) return;

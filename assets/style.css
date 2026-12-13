@@ -328,20 +328,20 @@ html[dir="rtl"] .card .cprice-badge{left:auto;right:10px}
 .nav-ico,.dcat-ico,.nav-dd-mback,.nav-dd-mtitle{display:none}
 @media (max-width:860px){
  /* Mobile nav: full-screen overlay like modalife */
- .nav{position:fixed;top:64px;bottom:auto;width:100%;max-width:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);margin:0;flex-direction:column;gap:0;background:#fff;padding:0;border:0;right:-100%;left:auto;transition:right .32s cubic-bezier(.4,0,.2,1);z-index:120;max-height:none;overflow-y:auto;align-items:stretch;-webkit-overflow-scrolling:touch;transform:none}
- html[dir="rtl"] .nav{right:auto;left:-100%}
- .nav.open{right:0!important}
- html[dir="rtl"] .nav.open{right:auto!important;left:0!important;transition:left .32s cubic-bezier(.4,0,.2,1)}
+ .nav{position:fixed;top:64px;left:0;right:0;bottom:auto;width:100%;max-width:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);margin:0;flex-direction:column;gap:0;background:#fff;padding:0;border:0;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);z-index:120;max-height:none;overflow-y:auto;align-items:stretch;-webkit-overflow-scrolling:touch;visibility:visible;opacity:1;pointer-events:none}
+ html[dir="rtl"] .nav{transform:translateX(-100%)}
+ .nav.open{transform:translateX(0)!important;pointer-events:auto}
  .nav>a,.nav .dropdown-trigger{display:flex;align-items:center;gap:18px;padding:18px 22px;font-size:17px;font-weight:500;color:#1a1510;border:0;border-bottom:1px solid #eee;width:100%;justify-content:flex-start;background:#fff;text-decoration:none}
  .nav .dropdown-trigger .caret{margin-inline-start:auto;font-size:22px;color:#b8945a;transform:rotate(-90deg);transition:none;font-weight:400}
  html[dir="rtl"] .nav .dropdown-trigger .caret{transform:rotate(90deg)}
  .nav-ico{display:block;width:30px;height:30px;flex-shrink:0;color:#b8945a;stroke-width:1.5}
  /* Submenu: slides over the main menu from the right */
  .nav-ddwrap{width:100%}
- .nav-dd{position:fixed;top:64px;bottom:auto;width:100%;max-width:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);background:#fff;box-shadow:none;border:0;right:-100%;left:auto;transition:right .32s cubic-bezier(.4,0,.2,1);z-index:121;max-height:none;overflow-y:auto;opacity:1!important;visibility:visible!important;padding:0;-webkit-overflow-scrolling:touch;margin:0;transform:none}
- html[dir="rtl"] .nav-dd{right:auto;left:-100%}
- .nav-ddwrap.open .nav-dd{right:0!important}
- html[dir="rtl"] .nav-ddwrap.open .nav-dd{right:auto!important;left:0!important;transition:left .32s cubic-bezier(.4,0,.2,1)}
+ /* The .nav has transform, so it becomes the containing block for its position:fixed descendants.
+    Therefore the submenu panel uses position:absolute inside the .nav, covering it fully. */
+ .nav-dd{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;max-width:100%;height:auto;min-height:100%;background:#fff;box-shadow:none;border:0;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);z-index:121;max-height:none;overflow-y:auto;opacity:1!important;visibility:visible!important;padding:0;-webkit-overflow-scrolling:touch;margin:0;pointer-events:none}
+ html[dir="rtl"] .nav-dd{transform:translateX(-100%)}
+ .nav-ddwrap.open .nav-dd{transform:translateX(0)!important;pointer-events:auto}
  .nav-dd-inner{padding:0;min-height:0;max-width:none}
  /* Back button at the top of submenu */
  .nav-dd-mback{display:flex!important;align-items:center;gap:10px;padding:18px 22px;font-size:15px;color:#555;background:#fff;border:0;border-bottom:1px solid #eee;width:100%;cursor:pointer;font:inherit;font-weight:500;text-align:start}
@@ -377,7 +377,6 @@ html[dir="rtl"] .card .cprice-badge{left:auto;right:10px}
  .card .meta{flex-direction:column;gap:2px;padding:10px 12px 12px}
  .card h3{font-size:14px}
  .bar{gap:10px;height:64px}.logo .a{display:none}.langs a{padding:7px 7px;min-width:32px}
- .nav-dd{top:64px;max-height:calc(100vh - 64px)}
  .pinfo{padding:26px 22px}
  .sz{grid-template-columns:1fr 1fr 1fr}
  .row2{grid-template-columns:1fr}

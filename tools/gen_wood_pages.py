@@ -454,7 +454,7 @@ document.addEventListener('DOMContentLoaded',function(){{
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261211w">
+<link rel="stylesheet" href="../assets/style.css?v=20261213w9">
 <script type="application/ld+json">{breadcrumb_json}</script>
 <script type="application/ld+json">{product_json}</script>
 <style>

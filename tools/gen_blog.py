@@ -503,7 +503,7 @@ def build_article(lang, art, depth_prefix="../"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{depth_prefix}assets/style.css?v=20261207s">
+<link rel="stylesheet" href="{depth_prefix}assets/style.css?v=20261213w9">
 <script type="application/ld+json">{json.dumps(article_schema, ensure_ascii=False, separators=(",",":"))}</script>
 <script type="application/ld+json">{json.dumps(breadcrumb, ensure_ascii=False, separators=(",",":"))}</script>
 {STYLE_BLOG}
@@ -591,7 +591,7 @@ def build_index(lang, depth_prefix="../"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{depth_prefix}assets/style.css?v=20261207s">
+<link rel="stylesheet" href="{depth_prefix}assets/style.css?v=20261213w9">
 {STYLE_BLOG}
 </head>
 <body>

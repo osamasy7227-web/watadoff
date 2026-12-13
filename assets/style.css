@@ -324,24 +324,44 @@ html[dir="rtl"] .card .cprice-badge{left:auto;right:10px}
  .dgrid,.about{grid-template-columns:1fr}.sum{position:static}
  .pdg{grid-template-columns:1fr}
 }
+/* Desktop: hide mobile-only nav icons, back-button and title in dropdowns */
+.nav-ico,.dcat-ico,.nav-dd-mback,.nav-dd-mtitle{display:none}
 @media (max-width:860px){
- .nav{position:fixed;inset:52px 0 auto;flex-direction:column;gap:0;background:var(--g);padding:4px max(4vw,14px) 10px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s;z-index:99;max-height:calc(100vh - 52px);overflow-y:auto;align-items:stretch}
- .nav>a,.nav .dropdown-trigger{padding:9px 0;font-size:14px;border-bottom:1px solid rgba(60,55,45,.1);width:100%;justify-content:space-between;color:var(--ink)}
- .nav.open{transform:none}
+ /* Mobile nav: full-screen overlay like modalife */
+ .nav{position:fixed;top:64px;bottom:auto;width:100%;max-width:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);margin:0;flex-direction:column;gap:0;background:#fff;padding:0;border:0;right:-100%;left:auto;transition:right .32s cubic-bezier(.4,0,.2,1);z-index:120;max-height:none;overflow-y:auto;align-items:stretch;-webkit-overflow-scrolling:touch;transform:none}
+ html[dir="rtl"] .nav{right:auto;left:-100%}
+ .nav.open{right:0!important}
+ html[dir="rtl"] .nav.open{right:auto!important;left:0!important;transition:left .32s cubic-bezier(.4,0,.2,1)}
+ .nav>a,.nav .dropdown-trigger{display:flex;align-items:center;gap:18px;padding:18px 22px;font-size:17px;font-weight:500;color:#1a1510;border:0;border-bottom:1px solid #eee;width:100%;justify-content:flex-start;background:#fff;text-decoration:none}
+ .nav .dropdown-trigger .caret{margin-inline-start:auto;font-size:22px;color:#b8945a;transform:rotate(-90deg);transition:none;font-weight:400}
+ html[dir="rtl"] .nav .dropdown-trigger .caret{transform:rotate(90deg)}
+ .nav-ico{display:block;width:30px;height:30px;flex-shrink:0;color:#b8945a;stroke-width:1.5}
+ /* Submenu: slides over the main menu from the right */
  .nav-ddwrap{width:100%}
- .nav-dd{position:static;top:auto;background:transparent;color:inherit;box-shadow:none;border:0;max-height:0;overflow:hidden;transition:max-height .35s;opacity:1 !important;visibility:visible !important;transform:none !important}
- .nav-ddwrap.open .nav-dd{max-height:3000px;padding:0 0 4px}
- .nav-dd-inner{padding:0;min-height:0}
- .nav-dd-grid{grid-template-columns:1fr;gap:2px}
- .dcat{background:transparent;color:var(--ink);padding:8px 10px;font-size:13px;border-radius:0;border:0;border-bottom:1px solid rgba(60,55,45,.08)}
- .dcat:hover{background:transparent;color:var(--gold);border-color:rgba(60,55,45,.1)}
- .nav-dd-back{color:var(--gold);padding:4px 8px;font-size:13px;margin-bottom:6px}
- .nav-dd-sub h3{font-size:16px;margin-bottom:8px}
- .nav-dd-sub h3,.nav-dd-sub h3 a{color:var(--ink)}
+ .nav-dd{position:fixed;top:64px;bottom:auto;width:100%;max-width:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);background:#fff;box-shadow:none;border:0;right:-100%;left:auto;transition:right .32s cubic-bezier(.4,0,.2,1);z-index:121;max-height:none;overflow-y:auto;opacity:1!important;visibility:visible!important;padding:0;-webkit-overflow-scrolling:touch;margin:0;transform:none}
+ html[dir="rtl"] .nav-dd{right:auto;left:-100%}
+ .nav-ddwrap.open .nav-dd{right:0!important}
+ html[dir="rtl"] .nav-ddwrap.open .nav-dd{right:auto!important;left:0!important;transition:left .32s cubic-bezier(.4,0,.2,1)}
+ .nav-dd-inner{padding:0;min-height:0;max-width:none}
+ /* Back button at the top of submenu */
+ .nav-dd-mback{display:flex!important;align-items:center;gap:10px;padding:18px 22px;font-size:15px;color:#555;background:#fff;border:0;border-bottom:1px solid #eee;width:100%;cursor:pointer;font:inherit;font-weight:500;text-align:start}
+ .nav-dd-mback::before{content:"‹";font-size:24px;color:#333;line-height:1}
+ html[dir="rtl"] .nav-dd-mback::before{content:"›"}
+ .nav-dd-mtitle{display:block!important;padding:6px 22px 14px;font-size:22px;font-weight:600;color:#1a1510;background:#fff;border-bottom:1px solid #eee}
+ /* Subcategory items */
+ .nav-dd-grid{display:block;grid-template-columns:none;gap:0;padding:0}
+ .dcat{display:flex;align-items:center;gap:16px;padding:18px 22px;font-size:16px;color:#333;background:#fff;border:0;border-bottom:1px solid #eee;border-radius:0;text-decoration:none}
+ .dcat:hover,.dcat:active{background:#faf7f0;color:#1a1510}
+ .dcat .arr{margin-inline-start:auto;color:#b8945a;font-size:18px}
+ .dcat-ico{display:block;width:8px;height:8px;flex-shrink:0;color:#b8945a;opacity:.5}
+ /* Hide old desktop-style back button */
+ .nav-dd-back{display:none}
+ .nav-dd-sub h3{font-size:22px;margin:16px 22px 8px}
+ .nav-dd-sub h3,.nav-dd-sub h3 a{color:#1a1510}
  .nav-dd-sub .plist{grid-template-columns:1fr;gap:0}
- .nav-dd-sub .plist a{color:#5a5750;font-size:12px;padding:6px 10px;border:0;border-bottom:1px solid rgba(60,55,45,.06)}
- .nav-dd-sub .plist a:hover{color:var(--gold);border-color:rgba(60,55,45,.2)}
- .nav-dd-sub .plist a.all{color:var(--gold)}
+ .nav-dd-sub .plist a{color:#333;font-size:16px;padding:18px 22px;border:0;border-bottom:1px solid #eee}
+ .nav-dd-sub .plist a:hover{color:#b8945a;background:#faf7f0}
+ .nav-dd-sub .plist a.all{color:#b8945a}
  .burger{display:flex}
  .hgrid{grid-template-columns:1fr;min-height:0;max-height:none;padding-block:36px 10px}
  .hpic{order:-1;max-width:520px;width:100%;margin-inline:auto}

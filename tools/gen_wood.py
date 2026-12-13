@@ -67,20 +67,13 @@ def header_block(lang, cur_page, path_prefix=""):
     """
     ui = UI[lang]
     # URL paths
-    if lang == "ar":
-        home_url = f"{path_prefix}index.html"
-        wood_url = f"{path_prefix}wood.html"
-        metal_url = f"{path_prefix}collections.html"
-        blog_url = f"{path_prefix}blog/index.html"
-        about_url = f"{path_prefix}about.html"
-        contact_url = f"{path_prefix}contact.html"
-    else:
-        home_url = f"{path_prefix}index.html"
-        wood_url = f"{path_prefix}wood.html"
-        metal_url = f"{path_prefix}collections.html"
-        blog_url = f"{path_prefix}blog/index.html"
-        about_url = f"{path_prefix}about.html"
-        contact_url = f"{path_prefix}contact.html"
+    home_url = f"{path_prefix}index.html"
+    wood_url = f"{path_prefix}wood.html"
+    metal_url = f"{path_prefix}collections.html"
+    pkg_url = f"{path_prefix}packages.html"
+    blog_url = f"{path_prefix}blog/index.html"
+    about_url = f"{path_prefix}about.html"
+    contact_url = f"{path_prefix}contact.html"
 
     # Logo path
     img_base = "../img" if lang != "ar" or path_prefix else "img"
@@ -175,11 +168,30 @@ def header_block(lang, cur_page, path_prefix=""):
             ("Young Series - Youth Rooms", "wood.html#YOUNG"),
         ]
 
-    # Build dropdown items HTML
-    metal_items = ''.join(f'<a class="dcat" href="{path_prefix}{u}"><span>{name}</span><span class="arr">←</span></a>'
-                          for name, u in metal_subs)
-    wood_items = ''.join(f'<a class="dcat" href="{path_prefix}{u}"><span>{name}</span><span class="arr">←</span></a>'
-                         for name, u in wood_subs)
+    # SVG icon templates (mobile-only; hidden on desktop)
+    ICO_HOME = '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h4v-6h6v6h4V10"/></svg>'
+    ICO_METAL = '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12v5h18v-5M5 12V8a2 2 0 012-2h10a2 2 0 012 2v4M5 17v2M19 17v2"/></svg>'
+    ICO_WOOD = '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-8h18v8M3 15h18M7 12V8h5v4M3 12V5M21 12V5"/></svg>'
+    ICO_PKG = '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v12H3zM3 8l2-4h14l2 4M12 8v12M8 4l4 4 4-4"/></svg>'
+    ICO_BLOG = '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>'
+    ICO_ABOUT = '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>'
+    ICO_CONTACT = '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3.1a2 2 0 01-2.2 2 19.8 19.8 0 01-8.7-3.1 19.5 19.5 0 01-6-6A20 20 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1 1 .4 2 .8 3a2 2 0 01-.5 2L8 10.1a16 16 0 006 6l1.4-1.4a2 2 0 012-.5c1 .4 2 .7 3 .8A2 2 0 0122 17z"/></svg>'
+
+    # Generic SVG for sub-items (small chevron-like decoration)
+    ICO_DOT = '<svg class="dcat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg>'
+
+    # Mobile back button label per lang
+    back_lbl = {"ar": "رجوع", "tr": "Geri Dön", "en": "Back"}[lang]
+    metal_title = ui["metal"]
+    wood_title = ui["wood"]
+
+    # Build dropdown items HTML (with mobile back button + title at the top, hidden on desktop)
+    metal_items_html = ''.join(f'<a class="dcat" href="{path_prefix}{u}">{ICO_DOT}<span>{name}</span><span class="arr">←</span></a>'
+                               for name, u in metal_subs)
+    wood_items_html = ''.join(f'<a class="dcat" href="{path_prefix}{u}">{ICO_DOT}<span>{name}</span><span class="arr">←</span></a>'
+                              for name, u in wood_subs)
+    metal_items = f'<button class="nav-dd-mback" type="button" data-mback>{back_lbl}</button><div class="nav-dd-mtitle">{metal_title}</div>{metal_items_html}'
+    wood_items = f'<button class="nav-dd-mback" type="button" data-mback>{back_lbl}</button><div class="nav-dd-mtitle">{wood_title}</div>{wood_items_html}'
 
     # Current item highlight
     metal_curr = ' aria-current="page"' if cur_page == 'metal' else ''
@@ -214,18 +226,19 @@ def header_block(lang, cur_page, path_prefix=""):
     return f'''<body><header class="top"><div class="wrap bar">
 <a class="logo" href="{home_url}" aria-label="WATAD"><img src="{img_base}/brand/watad-logo.webp" alt="WATAD — وتد" class="logo-img"></a>
 <nav class="nav" id="nav">
-<a href="{home_url}"{home_curr}>{ui["home"]}</a>
-<div class="nav-ddwrap"><a class="dropdown-trigger" href="{metal_url}"{metal_curr} aria-haspopup="true">{ui["metal"]}<span class="caret">▾</span></a>
+<a href="{home_url}"{home_curr}>{ICO_HOME}{ui["home"]}</a>
+<div class="nav-ddwrap"><a class="dropdown-trigger" href="{metal_url}"{metal_curr} aria-haspopup="true">{ICO_METAL}{ui["metal"]}<span class="caret">▾</span></a>
 <div class="nav-dd"><div class="nav-dd-inner">
 <div class="nav-dd-grid">{metal_items}</div>
 </div></div></div>
-<div class="nav-ddwrap"><a class="dropdown-trigger" href="{wood_url}"{wood_curr} aria-haspopup="true">{ui["wood"]}<span class="caret">▾</span></a>
+<div class="nav-ddwrap"><a class="dropdown-trigger" href="{wood_url}"{wood_curr} aria-haspopup="true">{ICO_WOOD}{ui["wood"]}<span class="caret">▾</span></a>
 <div class="nav-dd"><div class="nav-dd-inner">
 <div class="nav-dd-grid">{wood_items}</div>
 </div></div></div>
-<a href="{blog_url}"{blog_curr}>{ui["blog"]}</a>
-<a href="{about_url}"{about_curr}>{ui["about"]}</a>
-<a href="{contact_url}"{contact_curr}>{ui["contact"]}</a>
+<a href="{pkg_url}">{ICO_PKG}{ui["packages"]}</a>
+<a href="{blog_url}"{blog_curr}>{ICO_BLOG}{ui["blog"]}</a>
+<a href="{about_url}"{about_curr}>{ICO_ABOUT}{ui["about"]}</a>
+<a href="{contact_url}"{contact_curr}>{ICO_CONTACT}{ui["contact"]}</a>
 </nav>
 <div class="tools"><a class="qbtn" href="{wa_quote}">{ui["quote"]}</a>
 <div class="langs">{lang_links}</div>

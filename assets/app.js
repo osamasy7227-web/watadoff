@@ -85,6 +85,14 @@ document.querySelectorAll('.nav-ddwrap').forEach(ddwrap => {
     if (inner) inner.classList.remove('sub-on');
   });
 
+  // Mobile back button inside a slide-in panel: close just this ddwrap
+  const mbackBtn = ddwrap.querySelector('[data-mback]');
+  if (mbackBtn) mbackBtn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    ddwrap.classList.remove('open');
+  });
+
   // Escape closes
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && ddwrap.classList.contains('open')) closeDd();

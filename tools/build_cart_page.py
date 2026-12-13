@@ -243,6 +243,7 @@ html[dir="rtl"] .cart-grid{grid-template-columns:1fr 340px}
     display:flex;align-items:center;justify-content:center;gap:6px
   }
   .mobile-footer-form .err{margin-top:8px;padding:6px 10px;border-radius:6px;background:#fde5e5;color:#aa0000;font-size:11px;display:none}
+  .mobile-footer-form .clear-link-m{display:block;width:100%;background:none;border:0;color:#aa5555;font-size:11.5px;text-decoration:underline;margin-top:8px;padding:4px;cursor:pointer;text-align:center}
   .mobile-footer-form .err.on{display:block}
   .cart-empty{padding:40px 16px}
 }
@@ -392,6 +393,7 @@ window.CART_LABELS = __LABELS__;
       '</div>' +
       '<button type="button" class="cta" id="send-wa-m">💬 ' + esc(T.send_wa) + '</button>' +
       '<p class="err" id="send-err-m"></p>' +
+      '<button type="button" class="clear-link-m" id="clear-cart-m">' + esc(T.clear) + '</button>' +
     '</div>';
     root.innerHTML = itemsHtml + summaryHtml;
     // Append mobile footer to body (only shown on mobile)
@@ -443,7 +445,7 @@ window.CART_LABELS = __LABELS__;
     }
 
     // Clear cart
-    if (e.target.closest('#clear-cart')) {
+    if (e.target.closest('#clear-cart') || e.target.closest('#clear-cart-m')) {
       if (confirm(T.clear + '؟')) {
         writeCart([]);
         render();

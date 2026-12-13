@@ -11,6 +11,230 @@ from gen_wood import header_block, footer_block, wa_url
 ROOT = Path(__file__).parent.parent
 
 
+# ========= Set contents (what each ARGE set actually contains) =========
+# Each entry: dict of lang → list of items (each item = "عدد × اسم")
+def get_set_contents(code, lang):
+    """Return list of (item_label, note) tuples describing what the set contains.
+    For ARGE products (WB-016+, WD-010+, WLB-005+).
+    Returns empty list for non-ARGE products.
+    """
+    # Determine which ARGE pattern this product uses
+    is_arge = False
+    pattern = None
+    if code.startswith("WB-"):
+        num = int(code.split("-")[1])
+        if 16 <= num <= 24: pattern="grand_bedroom"; is_arge=True
+        elif num in (25, 26): pattern="deluxe_bedroom_std"; is_arge=True  # ATLAS, CAMELIA
+        elif 27 <= num <= 34: pattern="deluxe_bedroom_big"; is_arge=True  # OSLO-type
+        elif 35 <= num <= 45: pattern="icon_bedroom"; is_arge=True
+        elif 46 <= num <= 48: pattern="young_bedroom"; is_arge=True
+    elif code.startswith("WD-"):
+        num = int(code.split("-")[1])
+        if 10 <= num <= 22: pattern="dining"; is_arge=True
+    elif code.startswith("WLB-"):
+        num = int(code.split("-")[1])
+        if 5 <= num <= 10: pattern="luxury_bedroom"; is_arge=True
+
+    if not is_arge:
+        return []
+
+    # Contents per pattern (ar / tr / en)
+    CONTENTS = {
+        "grand_bedroom": {
+            "ar": [
+                "1× سرير مع قاعدة سرير قابلة للرفع (مقاس المرتبة 160×200)",
+                "1× رأس سرير مبطّن مع إضاءة LED",
+                "2× كومودينة (مع درج)",
+                "1× تسريحة (شفونير) + مرآة دائرية LED",
+                "1× دولاب 4 أبواب (منها بابين مرآة)",
+                "تصميم مسجّل التصميم (Tasarım Patentli) — خامة MDF 100%",
+            ],
+            "tr": [
+                "1× Baza (160×200 yatak için)",
+                "1× LED aydınlatmalı başlık",
+                "2× Komodin (çekmeceli)",
+                "1× Şifonyer + LED aynalı",
+                "1× 4 Kapılı Dolap (2 aynalı)",
+                "Tasarım Patentli — %100 MDF",
+            ],
+            "en": [
+                "1× Bed base with lift (fits 160×200 mattress)",
+                "1× Upholstered headboard with LED",
+                "2× Nightstands (with drawer)",
+                "1× Dresser + round LED mirror",
+                "1× 4-door wardrobe (2 mirrored)",
+                "Patented design — 100% MDF",
+            ],
+        },
+        "deluxe_bedroom_std": {
+            "ar": [
+                "1× سرير مع قاعدة سرير قابلة للرفع (مقاس المرتبة 160×200)",
+                "1× رأس سرير مبطّن مع إضاءة LED (CAMELIA: مركّب من 3 قطع 165+58+58)",
+                "2× كومودينة (مع درج)",
+                "1× تسريحة (شفونير) + مرآة دائرية LED",
+                "1× دولاب 4 أبواب (منها بابين مرآة)",
+                "إضاءة LED داخل القسم الأوسط من الدولاب",
+                "تصميم مسجّل التصميم (Tasarım Patentli) — خامة MDF 100%",
+            ],
+            "tr": [
+                "1× Baza (160×200)",
+                "1× LED başlık (CAMELIA: 165+58+58 bölmeli)",
+                "2× Komodin",
+                "1× Şifonyer + LED ayna",
+                "1× 4 Kapılı Dolap (aynalı)",
+                "Orta bölmede LED aydınlatma",
+                "Tasarım Patentli — %100 MDF",
+            ],
+            "en": [
+                "1× Bed base (160×200)",
+                "1× LED headboard (CAMELIA: 165+58+58 composite)",
+                "2× Nightstands",
+                "1× Dresser + LED mirror",
+                "1× 4-door wardrobe (mirrored)",
+                "LED inside the middle wardrobe section",
+                "Patented design — 100% MDF",
+            ],
+        },
+        "deluxe_bedroom_big": {
+            "ar": [
+                "1× سرير مع قاعدة سرير قابلة للرفع (مقاس المرتبة 160×200)",
+                "1× رأس سرير عريض 208سم مع إضاءة LED",
+                "2× كومودينة كبيرة (مع أدراج)",
+                "1× تسريحة Hollywood عالية (شفونير 169سم) + مرآة LED",
+                "1× دولاب 4 أبواب عريض 240سم (مع مرآة)",
+                "إضاءة LED داخل القسم الأوسط من الدولاب",
+                "تصميم مسجّل التصميم (Tasarım Patentli) — خامة MDF 100%",
+            ],
+            "tr": [
+                "1× Baza (160×200)",
+                "1× 208 cm geniş LED başlık",
+                "2× Büyük komodin",
+                "1× Yüksek Hollywood tipi şifonyer (169 cm) + LED ayna",
+                "1× 4 Kapılı 240 cm genişlikte dolap (aynalı)",
+                "Orta bölmede LED aydınlatma",
+                "Tasarım Patentli — %100 MDF",
+            ],
+            "en": [
+                "1× Bed base (160×200)",
+                "1× 208 cm wide LED headboard",
+                "2× Large nightstands",
+                "1× Tall Hollywood dresser (169 cm) + LED mirror",
+                "1× 4-door wardrobe 240 cm wide (mirrored)",
+                "LED inside the middle wardrobe section",
+                "Patented design — 100% MDF",
+            ],
+        },
+        "luxury_bedroom": {
+            "ar": [
+                "1× قاعدة سرير قابلة للرفع (مقاس المرتبة 160×200)",
+                "1× رأس سرير فاخر مرتفع 180سم مع عمود إضاءة جانبي",
+                "2× كومودينة طويلة 180سم (بتصميم عمودي مع أدراج ومرآة)",
+                "1× تسريحة Hollywood (شفونير 110×96سم) + مرآة LED ذات لمبات ماكياج",
+                "1× خزانة عمودية جانبية (Şifonyer Boy Dolap) 45×181سم",
+                "1× دولاب 6 أبواب فاخر 260سم (مع مرآة وإضاءة داخلية + منفذ USB و Type-C)",
+                "تصميم مسجّل التصميم (Tasarım Patentli) — خامة MDF 100%",
+            ],
+            "tr": [
+                "1× Baza (160×200)",
+                "1× 180 cm yükseklikte lüks başlık, yan aydınlatmalı",
+                "2× 180 cm yüksek komodin (dikey tasarım, çekmeceli, aynalı)",
+                "1× Hollywood tipi şifonyer (110×96) + makyaj lambalı LED ayna",
+                "1× Şifonyer Boy Dolap (45×181)",
+                "1× 6 Kapılı 260 cm lüks dolap (aynalı, iç aydınlatma, USB + Type-C)",
+                "Tasarım Patentli — %100 MDF",
+            ],
+            "en": [
+                "1× Bed base (160×200)",
+                "1× Luxury tall headboard 180 cm with side light column",
+                "2× Tall nightstands 180 cm (vertical, drawers, mirrored)",
+                "1× Hollywood dresser (110×96) + vanity-lamp LED mirror",
+                "1× Tall side cabinet (Şifonyer Boy Dolap) 45×181",
+                "1× 6-door luxury wardrobe 260 cm (mirrored, interior light, USB + Type-C)",
+                "Patented design — 100% MDF",
+            ],
+        },
+        "icon_bedroom": {
+            "ar": [
+                "1× سرير مع قاعدة سرير قابلة للرفع (مقاس المرتبة 160×200)",
+                "1× رأس سرير مبطّن مع إضاءة LED",
+                "2× كومودينة (مع درج)",
+                "1× تسريحة (شفونير) + مرآة LED",
+                "1× دولاب 4 أبواب عرض 230سم (مع مرآة)",
+                "تصميم مسجّل التصميم (Tasarım Patentli) — خامة MDF 100%",
+            ],
+            "tr": [
+                "1× Baza (160×200)",
+                "1× LED aydınlatmalı başlık",
+                "2× Komodin",
+                "1× Şifonyer + LED ayna",
+                "1× 4 Kapılı 230 cm Dolap (aynalı)",
+                "Tasarım Patentli — %100 MDF",
+            ],
+            "en": [
+                "1× Bed base (160×200)",
+                "1× LED headboard",
+                "2× Nightstands",
+                "1× Dresser + LED mirror",
+                "1× 4-door wardrobe 230 cm (mirrored)",
+                "Patented design — 100% MDF",
+            ],
+        },
+        "young_bedroom": {
+            "ar": [
+                "1× سرير مفرد مع قاعدة سرير قابلة للرفع (مقاس المرتبة 90×200)",
+                "1× رأس سرير مفرد مبطّن",
+                "1× كومودينة (مع درج)",
+                "1× تسريحة (شفونير) + مرآة دائرية LED",
+                "1× دولاب 4 أبواب عرض 154سم (مع مرآة)",
+                "1× مكتب دراسة (120سم) مع مكتبة علوية ذات رفوف",
+                "تصميم مسجّل التصميم (Tasarım Patentli) — خامة MDF 100%",
+            ],
+            "tr": [
+                "1× Tek kişilik baza (90×200)",
+                "1× Tek kişilik başlık",
+                "1× Komodin",
+                "1× Şifonyer + LED ayna",
+                "1× 4 Kapılı 154 cm Dolap (aynalı)",
+                "1× Çalışma masası (120 cm) + üst kitaplık",
+                "Tasarım Patentli — %100 MDF",
+            ],
+            "en": [
+                "1× Single bed base (90×200)",
+                "1× Single headboard",
+                "1× Nightstand",
+                "1× Dresser + round LED mirror",
+                "1× 4-door wardrobe 154 cm (mirrored)",
+                "1× Study desk (120 cm) with upper bookcase shelves",
+                "Patented design — 100% MDF",
+            ],
+        },
+        "dining": {
+            "ar": [
+                "1× طاولة طعام قابلة للتمديد (170سم)",
+                "6× كراسي طعام مبطّنة",
+                "1× كونسول مع أرجل ذهبية ومرآة دائرية LED",
+                "1× طاولة تلفزيون (180سم) مع رف جانبي علوي",
+                "تصميم مسجّل التصميم (Tasarım Patentli) — خامة MDF 100%",
+            ],
+            "tr": [
+                "1× Açılır yemek masası (170 cm)",
+                "6× Yemek sandalyesi",
+                "1× Konsol + LED yuvarlak ayna",
+                "1× TV Ünitesi (180 cm) + duvar rafı",
+                "Tasarım Patentli — %100 MDF",
+            ],
+            "en": [
+                "1× Extendable dining table (170 cm)",
+                "6× Upholstered dining chairs",
+                "1× Console + round LED mirror",
+                "1× TV Unit (180 cm) + side shelf",
+                "Patented design — 100% MDF",
+            ],
+        },
+    }
+    return CONTENTS.get(pattern, {}).get(lang, [])
+
+
 def product_page(p, lang):
     """Generate a single product page."""
     ui = UI[lang]
@@ -119,6 +343,20 @@ def product_page(p, lang):
         specs_html = f'<table class="spec-tbl"><thead>{specs_header}</thead><tbody>{specs_rows}</tbody></table>'
     else:
         specs_html = ""
+
+    # Set contents (what the ARGE set actually contains)
+    contents_list = get_set_contents(code, lang)
+    if contents_list:
+        if lang == "ar":
+            contents_title = "محتويات الطقم"
+        elif lang == "tr":
+            contents_title = "Takımın İçeriği"
+        else:
+            contents_title = "What's in the set"
+        contents_items = "".join(f'<li>{item}</li>' for item in contents_list)
+        contents_html = f'<h2>{contents_title}</h2><ul class="feats">{contents_items}</ul>'
+    else:
+        contents_html = ""
 
     # JSON-LD
     import json
@@ -280,6 +518,7 @@ document.addEventListener('DOMContentLoaded',function(){{
 <div class="pgal">{gallery_html}</div>
 <h2>{ui["description"]}</h2>
 <p class="intro">{intro}</p>
+{contents_html}
 {f'<h2>{ui["spec_table"]}</h2>{specs_html}' if specs_html else ''}
 <ul class="feats">{feats_html}</ul>
 <div class="cta-row">

@@ -253,6 +253,17 @@ html[dir="rtl"] .pkg-home-card .save-pill{left:auto;right:12px}
 .pkg-home-card .info{padding:18px}
 .pkg-home-card h3{margin:0 0 6px;font-size:18px;color:#1a1510;font-weight:700;line-height:1.3}
 .pkg-home-card .sub{margin:0;font-size:13px;color:#8a7b60;line-height:1.5}
+
+@media(max-width:768px){
+.pkg-home-section .head{flex-direction:column;align-items:flex-start}
+.pkg-home-section .head .see{align-self:flex-end}
+.pkg-home-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 16px 14px;margin:0 -16px;scrollbar-width:none;grid-template-columns:none}
+.pkg-home-grid::-webkit-scrollbar{display:none}
+.pkg-home-card{flex:0 0 78vw;max-width:300px;scroll-snap-align:start}
+.pkg-home-card .pic{aspect-ratio:1}
+.pkg-home-card h3{font-size:16px}
+.pkg-home-card .sub{font-size:12px}
+}
 </style>
 <div class="wrap-i">
 <div class="head">

@@ -27,14 +27,14 @@
   {
     "id": "pkg-02",
     "name": {
-      "ar": "طعام ذهبي 7 قطع",
-      "en": "Golden Dining Set 7pc",
-      "tr": "Altın Yemek Takımı 7 Parça"
+      "ar": "الطقم الذهبي",
+      "en": "The Golden Set",
+      "tr": "Altın Takım"
     },
     "tagline": {
-      "ar": "طاولة + 6 كراسي + بوفيه بمراية + ثريا + ساعة",
-      "en": "Table + 6 chairs + mirror sideboard + chandelier + clock",
-      "tr": "Masa + 6 sandalye + aynalı konsol + avize + saat"
+      "ar": "طقم طعام 7 قطع + بوفيه بمراية + ثريا + ساعة",
+      "en": "7-piece dining + mirror sideboard + chandelier + clock",
+      "tr": "7 parça yemek + aynalı konsol + avize + saat"
     },
     "hero_image": "wdt-001-1.webp",
     "items": [
@@ -51,14 +51,14 @@
   {
     "id": "pkg-03",
     "name": {
-      "ar": "طعام ملكي 9 قطع",
-      "en": "Royal Dining Set 9pc",
-      "tr": "Kraliyet Yemek Takımı 9 Parça"
+      "ar": "الطقم الملكي",
+      "en": "The Royal Set",
+      "tr": "Kraliyet Takım"
     },
     "tagline": {
-      "ar": "لعائلتك الكبيرة — طاولة فاخرة + 8 كراسي + بوفيه بمراية + ثريا",
-      "en": "For your large family — luxury table + 8 chairs + mirror sideboard + chandelier",
-      "tr": "Büyük aileniz için — lüks masa + 8 sandalye + aynalı konsol + avize"
+      "ar": "طقم طعام 9 قطع فاخر — لعائلتك الكبيرة",
+      "en": "9-piece luxury dining — for your large family",
+      "tr": "9 parça lüks yemek — büyük aileniz için"
     },
     "hero_image": "wdt-009-1.webp",
     "items": [
@@ -198,14 +198,14 @@
   {
     "id": "pkg-09",
     "name": {
-      "ar": "الشقة الملكية",
-      "en": "Royal Apartment",
-      "tr": "Kraliyet Daire"
+      "ar": "القصر الكامل",
+      "en": "The Full Palace",
+      "tr": "Tam Saray"
     },
     "tagline": {
-      "ar": "كل الشقة — صالون + طعام فاخر + تلفزيون + مدخل + بلكونة",
-      "en": "Whole apartment — living + luxury dining + TV + entrance + balcony",
-      "tr": "Tüm daire — oturma + lüks yemek + TV + giriş + balkon"
+      "ar": "كل الشقة — صالون + طعام + تلفزيون + مدخل + بلكونة + ديكور",
+      "en": "Whole apartment — living + dining + TV + entrance + balcony + decor",
+      "tr": "Tüm daire — oturma + yemek + TV + giriş + balkon + dekor"
     },
     "hero_image": "wdt-009-1.webp",
     "items": [

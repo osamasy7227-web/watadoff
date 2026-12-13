@@ -198,7 +198,7 @@ def card_html(pkg, lang, t, path_prefix=''):
   <div class="pic"></div>
   <div class="info">
     <h3>{pkg['name'][lang]}</h3>
-    <p class="tag">{pkg['tagline'][lang]}</p>
+    <p class="pkg-tagline">{pkg['tagline'][lang]}</p>
     <div class="actions">
       <a href="{path_prefix}collections.html" class="btn-add" style="text-decoration:none">{t['cta_build']} →</a>
     </div>

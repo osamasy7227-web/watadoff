@@ -159,7 +159,7 @@ html[dir="rtl"] .cart-grid{grid-template-columns:1fr 340px}
   .cart-items .item .meta{grid-column:2/3;grid-row:1/2;align-self:end;padding-bottom:2px}
   .cart-items .item .meta .name{font-size:13px;-webkit-line-clamp:2;margin:0 0 2px}
   .cart-items .item .meta .code{font-size:10px;margin:0}
-  .cart-items .item .meta > div{display:none}  /* hide note/remove row on mobile - move to inside */
+  
   .cart-items .item .qty-ctrl{grid-column:2/3;grid-row:2/3;justify-self:start;height:28px}
   .cart-items .item .qty-ctrl button{width:26px;height:26px;font-size:13px}
   .cart-items .item .qty-ctrl span{font-size:12px;min-width:20px}
@@ -167,29 +167,6 @@ html[dir="rtl"] .cart-grid{grid-template-columns:1fr 340px}
   .cart-items .item .price-cell .new{font-size:15px}
   .cart-items .item .price-cell .old{font-size:10px}
   .cart-items .item .note-row{grid-column:1/-1;grid-row:3}
-  
-  /* Add mini actions row below qty/price */
-  .cart-items .item .mobile-actions{
-    grid-column:1/-1;
-    grid-row:3;
-    display:flex;
-    gap:8px;
-    padding-top:6px;
-    border-top:1px dashed #efe9db;
-    margin-top:6px;
-  }
-  .cart-items .item .mobile-actions button{
-    flex:1;
-    background:#faf7f0;
-    border:1px solid #efe9db;
-    color:#8a7b60;
-    padding:6px 10px;
-    border-radius:8px;
-    font-size:11px;
-    cursor:pointer;
-  }
-  .cart-items .item .mobile-actions .note-btn.has-note{background:#fef5db;color:#8a6500;border-color:#e9d7a5}
-  .cart-items .item .mobile-actions .rm-btn{color:#aa5555}
   
   /* MOBILE bottom form + cta — fixed footer */
   .mobile-footer-form{
@@ -350,10 +327,6 @@ window.CART_LABELS = {"title": "سلة التسوق | وتد — Watad", "desc":
             (isWood 
               ? '<span class="new" style="font-size:12px;color:#b8945a" dir="rtl">عبر واتساب</span>'
               : '<span class="new" dir="ltr">$' + (shown * i.qty) + '</span>' + oldPrice) +
-          '</div>' +
-          '<div class="mobile-actions">' +
-            '<button type="button" class="note-btn' + (hasNote ? ' has-note' : '') + '" data-note-toggle="' + k + '">📝 ' + esc(T.add_note) + '</button>' +
-            '<button type="button" class="rm-btn" data-rm="' + k + '">✕ ' + esc(T.remove) + '</button>' +
           '</div>' +
           '<div class="note-row">' +
             '<textarea data-note-input="' + k + '" rows="2" placeholder="' + esc(T.note_placeholder) + '">' + esc(i.note || '') + '</textarea>' +

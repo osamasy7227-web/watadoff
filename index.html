@@ -208,8 +208,8 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
 @media(max-width:700px){.cwrap{padding:50px 0}.cwrap .carousel .item{flex-basis:220px}.cwrap .carousel .nav-arrows{display:none}}
 </style>
 <section class="hero-new">
-<div class="slides" id="heroSlides"><div class="slide active"><img src="img/hero/hero-1.webp" alt="WATAD luxury scene 1" loading="eager"></div><div class="slide"><img src="img/hero/hero-2.webp" alt="WATAD luxury scene 2" loading="lazy"></div><div class="slide"><img src="img/hero/hero-3.webp" alt="WATAD luxury scene 3" loading="lazy"></div><div class="slide"><img src="img/hero/hero-4.webp" alt="WATAD luxury scene 4" loading="lazy"></div><div class="slide"><img src="img/hero/hero-5.webp" alt="WATAD luxury scene 5" loading="lazy"></div></div>
-<div class="dots" id="heroDots"><button class="dot on" data-i="0" aria-label="slide 1"></button><button class="dot" data-i="1" aria-label="slide 2"></button><button class="dot" data-i="2" aria-label="slide 3"></button><button class="dot" data-i="3" aria-label="slide 4"></button><button class="dot" data-i="4" aria-label="slide 5"></button></div>
+<div class="slides" id="heroSlides"><div class="slide"><img src="img/hero/hero-1.webp" alt="WATAD luxury scene 1" loading="eager"></div><div class="slide"><img src="img/hero/hero-2.webp" alt="WATAD luxury scene 2" loading="lazy"></div><div class="slide"><img src="img/hero/hero-3.webp" alt="WATAD luxury scene 3" loading="lazy"></div><div class="slide"><img src="img/hero/hero-4.webp" alt="WATAD luxury scene 4" loading="lazy"></div><div class="slide"><img src="img/hero/hero-5.webp" alt="WATAD luxury scene 5" loading="lazy"></div><div class="slide"><img src="img/hero/hero-6.webp" alt="WATAD luxury scene 6" loading="lazy"></div><div class="slide"><img src="img/hero/hero-7.webp" alt="WATAD luxury scene 7" loading="lazy"></div><div class="slide"><img src="img/hero/hero-8.webp" alt="WATAD luxury scene 8" loading="lazy"></div><div class="slide"><img src="img/hero/hero-9.webp" alt="WATAD luxury scene 9" loading="lazy"></div></div>
+<div class="dots" id="heroDots"><button class="dot" data-i="0" aria-label="slide 1"></button><button class="dot" data-i="1" aria-label="slide 2"></button><button class="dot" data-i="2" aria-label="slide 3"></button><button class="dot" data-i="3" aria-label="slide 4"></button><button class="dot" data-i="4" aria-label="slide 5"></button><button class="dot" data-i="5" aria-label="slide 6"></button><button class="dot" data-i="6" aria-label="slide 7"></button><button class="dot" data-i="7" aria-label="slide 8"></button><button class="dot" data-i="8" aria-label="slide 9"></button></div>
 <div class="content">
 <span class="sub">أثاث منزلي فاخر من إسطنبول</span>
 <h1>لمسة ذهبية تحوّل بيتك لتحفة</h1>
@@ -220,7 +220,20 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
 <a class="btn-secondary" href="https://wa.me/905314532317?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%AA%D8%AF%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%82%D8%B7%D8%B9%D8%A9">💬 استفسر على واتساب</a>
 </div>
 </div>
-<script>(function(){var s=document.querySelectorAll('#heroSlides .slide'),d=document.querySelectorAll('#heroDots .dot'),i=0,t;function go(n){s[i].classList.remove('active');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('active');d[i].classList.add('on');}function next(){go(i+1);}function reset(){clearInterval(t);t=setInterval(next,5500);}d.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i);reset();});});reset();})();</script>
+<script>(function(){
+// Shuffle slide order every page load (Fisher-Yates)
+var box=document.getElementById('heroSlides');
+var arr=Array.prototype.slice.call(box.querySelectorAll('.slide'));
+for(var j=arr.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var tmp=arr[j];arr[j]=arr[k];arr[k]=tmp;}
+arr.forEach(function(el){box.appendChild(el);});
+var s=box.querySelectorAll('.slide'),d=document.querySelectorAll('#heroDots .dot'),i=0,t;
+s[0].classList.add('active');if(d[0])d[0].classList.add('on');
+function go(n){s[i].classList.remove('active');if(d[i])d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('active');if(d[i])d[i].classList.add('on');}
+function next(){go(i+1);}
+function reset(){clearInterval(t);t=setInterval(next,5500);}
+d.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i);reset();});});
+reset();
+})();</script>
 </section>
 <section class="trust-bar">
 <div class="grid">

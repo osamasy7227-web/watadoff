@@ -307,8 +307,9 @@ window.CART_LABELS = __LABELS__;
   var PKG_THRESH = 900;
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-  function priceFor(code){ var p = (window.P || []).find(function(x){ return x.code === code; }); return p ? (p.priceUsd || 0) : 0; }
-  function priceForPkg(code){ var p = (window.P || []).find(function(x){ return x.code === code; }); return p ? (p.priceUsdPkg || 0) : 0; }
+  function isWoodCode(code){ return /^(WB|WD|WLB|WLD)-\d+$/.test(code); }
+  function priceFor(code){ if(isWoodCode(code)) return 0; var p = (window.P || []).find(function(x){ return x.code === code; }); return p ? (p.priceUsd || 0) : 0; }
+  function priceForPkg(code){ if(isWoodCode(code)) return 0; var p = (window.P || []).find(function(x){ return x.code === code; }); return p ? (p.priceUsdPkg || 0) : 0; }
   function nameOf(i){ var p = (window.P || []).find(function(x){ return x.code === i.code; }); return p ? p.name : i.name; }
 
   function readCart(){
@@ -355,7 +356,8 @@ window.CART_LABELS = __LABELS__;
       cart.map(function(i, k){
         var u = priceFor(i.code), up = priceForPkg(i.code);
         var shown = active ? up : u;
-        var oldPrice = active && u !== up ? '<span class="old" dir="ltr">$' + (u * i.qty) + '</span>' : '';
+        var isWood = isWoodCode(i.code);
+        var oldPrice = (!isWood && active && u !== up) ? '<span class="old" dir="ltr">$' + (u * i.qty) + '</span>' : '';
         var hasNote = i.note && i.note.trim();
         return '<div class="item" data-k="' + k + (hasNote ? '" data-has-note="1' : '') + '">' +
           '<img class="thumb" src="' + esc(i.img) + '" alt="">' +
@@ -373,8 +375,9 @@ window.CART_LABELS = __LABELS__;
             '<button type="button" data-q="1" data-k="' + k + '">+</button>' +
           '</div>' +
           '<div class="price-cell">' +
-            '<span class="new" dir="ltr">$' + (shown * i.qty) + '</span>' +
-            oldPrice +
+            (isWood 
+              ? '<span class="new" style="font-size:12px;color:#b8945a" dir="rtl">عبر واتساب</span>'
+              : '<span class="new" dir="ltr">$' + (shown * i.qty) + '</span>' + oldPrice) +
           '</div>' +
           '<div class="mobile-actions">' +
             '<button type="button" class="note-btn' + (hasNote ? ' has-note' : '') + '" data-note-toggle="' + k + '">📝 ' + esc(T.add_note) + '</button>' +

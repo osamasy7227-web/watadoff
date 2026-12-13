@@ -373,7 +373,7 @@ def build_page(lang, prod, all_langs_codes):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{depth_prefix}assets/style.css?v=20261213x1">
+<link rel="stylesheet" href="{depth_prefix}assets/style.css?v=20261214a1">
 <script type="application/ld+json">{json.dumps(breadcrumb_schema, ensure_ascii=False, separators=(",",":"))}</script>
 <script type="application/ld+json">{json.dumps(product_schema, ensure_ascii=False, separators=(",",":"))}</script>
 <style>

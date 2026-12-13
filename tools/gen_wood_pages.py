@@ -454,7 +454,7 @@ document.addEventListener('DOMContentLoaded',function(){{
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261213x1">
+<link rel="stylesheet" href="../assets/style.css?v=20261214a1">
 <script type="application/ld+json">{breadcrumb_json}</script>
 <script type="application/ld+json">{product_json}</script>
 <style>
@@ -550,26 +550,7 @@ document.addEventListener('DOMContentLoaded',function(){{
 window.UI={ui_js};
 window.P={p_json};
 document.addEventListener('DOMContentLoaded',function(){{
-  // Burger menu
-  var burger=document.querySelector('.burger');
-  var nav=document.getElementById('nav');
-  if(burger&&nav){{
-    burger.addEventListener('click',function(){{
-      var isOpen=nav.classList.toggle('open');
-      burger.setAttribute('aria-expanded',isOpen);
-    }});
-  }}
-  // Dropdown triggers
-  document.querySelectorAll('.nav-ddwrap').forEach(function(wrap){{
-    var trigger=wrap.querySelector('.dropdown-trigger');
-    if(!trigger) return;
-    trigger.addEventListener('click',function(e){{
-      if(window.innerWidth<900){{
-        e.preventDefault();
-        wrap.classList.toggle('open');
-      }}
-    }});
-  }});
+  // Burger menu + dropdown triggers are handled by assets/app.js.
   // Add-to-order button feedback
   document.querySelector('.cta-add')?.addEventListener('click',function(){{
     var btn=this;
@@ -580,7 +561,7 @@ document.addEventListener('DOMContentLoaded',function(){{
   }});
 }});
 </script>
-<script src="../assets/app.js?v=20261211w3" defer></script>
+<script src="../assets/app.js?v=20261214a1" defer></script>
 </body>
 </html>'''
 

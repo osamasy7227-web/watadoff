@@ -260,6 +260,18 @@ def build_for_lang(lang):
     html = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{t["desc"]}"', html, count=1)
     html = re.sub(r'<link rel="canonical" href="[^"]+"', f'<link rel="canonical" href="https://watadlux.com/{folder}cart.html"', html)
 
+    # Replace the index-page window.P (small subset) with the full 222-product catalog
+    # from collections.html so cart price calculations work for every product.
+    collections_src = f'/home/claude/watadoff/{folder}collections.html'
+    if os.path.exists(collections_src):
+        with open(collections_src) as f:
+            coll_html = f.read()
+        m = re.search(r'window\.P\s*=\s*(\[[\s\S]*?\]);', coll_html)
+        if m:
+            full_P = m.group(1)
+            # Replace in cart.html's HTML (works regardless of surrounding whitespace)
+            html = re.sub(r'window\.P\s*=\s*\[[\s\S]*?\];', f'window.P={full_P};', html, count=1)
+
     main_content = """<main>
 <section class="cart-pg">
   <div class="wrap-c">

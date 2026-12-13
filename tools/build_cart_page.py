@@ -166,12 +166,19 @@ html[dir="rtl"] .cart-grid{grid-template-columns:1fr 340px}
 
 /* Mobile: stack columns */
 @media (max-width:860px){
-  .cart-grid{grid-template-columns:1fr}
-  .cart-summary{position:static}
-  .cart-items .item{grid-template-columns:60px 1fr auto;gap:10px;padding:12px}
-  .cart-items .item .thumb{width:60px;height:60px}
-  .cart-items .item .qty-ctrl{grid-column:1/3;margin-top:4px}
-  .cart-items .item .price-cell{align-self:start}
+  .cart-pg{padding:16px 12px 40px}
+  .cart-grid{grid-template-columns:1fr;gap:14px}
+  .cart-summary{position:static;padding:16px}
+  .cart-pg .bar{padding:10px 14px}
+  .cart-pg .bar h1{font-size:16px}
+  .cart-items .item{grid-template-columns:60px 1fr auto;grid-template-rows:auto auto;gap:8px 10px;padding:10px 12px}
+  .cart-items .item .thumb{width:60px;height:60px;grid-row:1/3}
+  .cart-items .item .meta{grid-column:2/3;grid-row:1/2}
+  .cart-items .item .meta .name{font-size:13px;-webkit-line-clamp:2}
+  .cart-items .item .qty-ctrl{grid-column:2/3;grid-row:2/3;justify-self:start}
+  .cart-items .item .price-cell{grid-column:3/4;grid-row:1/3;align-self:center}
+  .cart-items .item .price-cell .new{font-size:14px}
+  .cart-items .item .note-row{grid-column:1/-1;grid-row:3}
 }
 </style>
 """

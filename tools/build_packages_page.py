@@ -29,9 +29,9 @@ T = {
         'piece': 'قطعة',
         'pieces': 'قطع',
         'why_title': 'لماذا الباكيج؟',
-        'why_1': 'وفر حتى 17.6% من السعر الفردي',
-        'why_2': 'تنسيق متكامل بين قطع مصممة لتكون معاً',
-        'why_3': 'شحن موحد وتغليف احترافي',
+        'why_1': 'وفّر 17.6%',
+        'why_2': 'تنسيق متكامل',
+        'why_3': 'شحن وتغليف فاخر',
         'ship_note': '',
         'added': 'تمت الإضافة',
     },
@@ -53,9 +53,9 @@ T = {
         'piece': 'piece',
         'pieces': 'pieces',
         'why_title': 'Why a Package?',
-        'why_1': 'Save up to 17.6% vs separate',
-        'why_2': 'Perfectly coordinated pieces',
-        'why_3': 'Unified shipping & premium packaging',
+        'why_1': 'Save 17.6%',
+        'why_2': 'Coordinated',
+        'why_3': 'Premium shipping',
         'ship_note': '',
         'added': 'Added',
     },
@@ -77,9 +77,9 @@ T = {
         'piece': 'parça',
         'pieces': 'parça',
         'why_title': 'Neden Paket?',
-        'why_1': "Ayrı almaya göre %17.6'ya kadar tasarruf",
-        'why_2': 'Mükemmel uyumlu parçalar',
-        'why_3': 'Birleşik nakliye ve lüks paketleme',
+        'why_1': '%17.6 tasarruf',
+        'why_2': 'Uyumlu parçalar',
+        'why_3': 'Lüks paketleme',
         'ship_note': '',
         'added': 'Eklendi',
     },
@@ -165,6 +165,14 @@ html[dir="rtl"] .pkg-card .save-badge{left:auto;right:14px}
 .pkg-foot-note p{margin:0 auto;max-width:720px;font-size:15px;line-height:1.7}
 .pkg-foot-note strong{color:#d4a855}
 
+
+@media(max-width:600px){
+  .pkg-why{padding:24px 12px}
+  .pkg-why .grid{grid-template-columns:repeat(3,1fr);gap:8px;max-width:100%}
+  .pkg-why .cell{padding:8px 4px}
+  .pkg-why .ic{width:40px;height:40px;font-size:18px;margin-bottom:6px}
+  .pkg-why .cell p{font-size:11.5px;line-height:1.35;font-weight:600}
+}
 @media (max-width:600px){
   .pkg-grid{grid-template-columns:1fr;gap:20px}
   .pkg-card .info{padding:18px}

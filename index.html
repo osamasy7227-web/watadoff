@@ -543,7 +543,7 @@ reset();
 @keyframes ring-pulse{0%{r:4;opacity:.8}100%{r:18;opacity:0}}
 .hp-ship .label{fill:#5a5042;font-size:11px;font-family:'IBM Plex Sans Arabic',sans-serif}
 .hp-ship .label.istlbl{fill:#1a1510;font-weight:700;font-size:13px}
-.hp-ship .continent{fill:rgba(184,148,90,.06);stroke:rgba(184,148,90,.18);stroke-width:.6}
+.hp-ship .worldmap{fill:url(#hp-dots)}
 
 .hp-ship .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;padding:0 20px;max-width:900px;margin-left:auto;margin-right:auto}
 .hp-ship .stat{text-align:center;padding:20px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(212,168,85,.15);border-radius:14px;backdrop-filter:blur(8px)}
@@ -568,13 +568,31 @@ reset();
   </div>
   <div class="stage-sh">
     <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" aria-label="خريطة الشحن">
-      <!-- Abstract continent blobs (faint) -->
-      <ellipse class="continent" cx="140" cy="180" rx="110" ry="90"/>
-      <ellipse class="continent" cx="300" cy="140" rx="90" ry="70"/>
-      <ellipse class="continent" cx="430" cy="260" rx="110" ry="90"/>
-      <ellipse class="continent" cx="550" cy="200" rx="80" ry="60"/>
-      <ellipse class="continent" cx="670" cy="150" rx="90" ry="70"/>
-      <ellipse class="continent" cx="720" cy="330" rx="60" ry="45"/>
+      <!-- Dot pattern for continents -->
+      <defs>
+        <pattern id="hp-dots" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.1" fill="#2a2520" opacity="0.55"/>
+        </pattern>
+      </defs>
+      <!-- Dotted world map (continents as simplified blobs) -->
+      <g class="worldmap">
+        <!-- North America -->
+        <path d="M 50,100 Q 70,80 120,75 Q 180,70 220,110 Q 240,150 220,200 Q 180,230 130,225 Q 80,220 60,180 Q 45,140 50,100 Z"/>
+        <!-- South America -->
+        <path d="M 170,250 Q 200,240 230,260 Q 260,290 250,340 Q 230,380 200,375 Q 175,365 165,330 Q 160,290 170,250 Z"/>
+        <!-- Europe -->
+        <path d="M 360,90 Q 390,75 430,80 Q 470,85 490,110 Q 500,135 475,150 Q 440,160 400,155 Q 370,150 355,125 Q 350,105 360,90 Z"/>
+        <!-- Africa -->
+        <path d="M 390,170 Q 430,165 470,180 Q 495,210 495,260 Q 490,310 470,340 Q 445,355 420,345 Q 395,325 385,290 Q 380,250 385,210 Q 388,185 390,170 Z"/>
+        <!-- Middle East (small) -->
+        <path d="M 475,185 Q 510,180 530,200 Q 540,220 525,240 Q 510,250 490,245 Q 475,235 470,215 Q 468,195 475,185 Z"/>
+        <!-- Asia (big) -->
+        <path d="M 490,80 Q 550,65 650,75 Q 720,85 745,120 Q 755,160 720,190 Q 670,210 600,200 Q 540,190 510,170 Q 485,140 485,110 Q 485,90 490,80 Z"/>
+        <!-- SE Asia / India -->
+        <path d="M 600,200 Q 640,205 670,230 Q 680,260 660,280 Q 630,285 605,265 Q 590,240 595,215 Q 598,205 600,200 Z"/>
+        <!-- Australia -->
+        <path d="M 680,320 Q 720,310 755,325 Q 770,350 755,370 Q 720,380 690,370 Q 670,355 672,335 Q 675,325 680,320 Z"/>
+      </g>
 
       <!-- Routes from Istanbul to destinations -->
       <!-- Middle East -->

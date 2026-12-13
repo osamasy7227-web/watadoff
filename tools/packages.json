@@ -3,269 +3,209 @@
     "id": "pkg-01",
     "name": {
       "ar": "صالون كلاسيكي",
-      "en": "Classic Living Set",
-      "tr": "Klasik Oturma Grubu"
+      "en": "Classic Living Room",
+      "tr": "Klasik Oturma Odası"
     },
     "tagline": {
-      "ar": "طقم صالون كامل بالذهبي",
-      "en": "Full gold-trimmed living set",
-      "tr": "Altın detaylı tam oturma takımı"
+      "ar": "طقم جلوس 6 قطع + ديكور جدار متكامل",
+      "en": "6-piece seating set + complete wall decor",
+      "tr": "6 parça oturma + duvar dekoru"
     },
     "hero_image": "wst-013-1.webp",
     "items": [
       "WST-013",
-      "WTB1-3-001",
-      "WMR-002",
-      "WCL-004",
+      "WMR-013",
+      "WCL-009",
       "WLM-001",
-      "WSH-001"
+      "WSH-004"
     ],
-    "wholesale_total": 651,
-    "sale_unit_total": 1107,
-    "sale_pkg_total": 911,
-    "savings": 196
+    "wholesale_total": 713,
+    "sale_unit_total": 1212,
+    "sale_pkg_total": 998,
+    "savings": 214
   },
   {
     "id": "pkg-02",
     "name": {
-      "ar": "صالون فاخر",
-      "en": "Luxury Living Set",
-      "tr": "Lüks Oturma Grubu"
+      "ar": "طعام ذهبي 7 قطع",
+      "en": "Golden Dining Set 7pc",
+      "tr": "Altın Yemek Takımı 7 Parça"
     },
     "tagline": {
-      "ar": "الراحة الفخمة بتفاصيل فنية",
-      "en": "Lavish comfort with artisanal details",
-      "tr": "Sanatsal detaylarla lüks konfor"
-    },
-    "hero_image": "wst-013-1.webp",
-    "items": [
-      "WST-013",
-      "WTB1-3-028",
-      "WMR-013",
-      "WCL-009",
-      "WLM-001"
-    ],
-    "wholesale_total": 743,
-    "sale_unit_total": 1263,
-    "sale_pkg_total": 1040,
-    "savings": 223
-  },
-  {
-    "id": "pkg-03",
-    "name": {
-      "ar": "صالون + طعام",
-      "en": "Living + Dining",
-      "tr": "Oturma + Yemek"
-    },
-    "tagline": {
-      "ar": "الطقمين الأساسيين لبيتك",
-      "en": "Both essential sets for your home",
-      "tr": "Eviniz için iki temel takım"
-    },
-    "hero_image": "wst-013-1.webp",
-    "items": [
-      "WST-013",
-      "WDT-001",
-      "WMR-002",
-      "WCL-001"
-    ],
-    "wholesale_total": 795,
-    "sale_unit_total": 1352,
-    "sale_pkg_total": 1113,
-    "savings": 239
-  },
-  {
-    "id": "pkg-04",
-    "name": {
-      "ar": "طعام كامل 7 قطع",
-      "en": "Dining Set 7 pcs",
-      "tr": "Yemek Takımı 7 parça"
-    },
-    "tagline": {
-      "ar": "طاولة طعام فاخرة + 6 كراسي",
-      "en": "Luxury table + 6 chairs",
-      "tr": "Lüks masa + 6 sandalye"
+      "ar": "طاولة + 6 كراسي + بوفيه بمراية + ثريا + ساعة",
+      "en": "Table + 6 chairs + mirror sideboard + chandelier + clock",
+      "tr": "Masa + 6 sandalye + aynalı konsol + avize + saat"
     },
     "hero_image": "wdt-001-1.webp",
     "items": [
       "WDT-001",
       "WCN-004",
-      "WMR-002",
-      "WCL-001",
-      "WLM-001"
+      "WLM-001",
+      "WCL-009"
     ],
-    "wholesale_total": 714,
-    "sale_unit_total": 1214,
-    "sale_pkg_total": 1000,
-    "savings": 214
+    "wholesale_total": 730,
+    "sale_unit_total": 1241,
+    "sale_pkg_total": 1022,
+    "savings": 219
   },
   {
-    "id": "pkg-05",
+    "id": "pkg-03",
     "name": {
-      "ar": "طعام فاخر 9 قطع",
-      "en": "Royal Dining 9 pcs",
-      "tr": "Kraliyet Yemek 9 parça"
+      "ar": "طعام ملكي 9 قطع",
+      "en": "Royal Dining Set 9pc",
+      "tr": "Kraliyet Yemek Takımı 9 Parça"
     },
     "tagline": {
-      "ar": "لعائلتك الكبيرة بفخامة ملكية",
-      "en": "Royal elegance for large families",
-      "tr": "Büyük aileler için kraliyet zarafeti"
+      "ar": "لعائلتك الكبيرة — طاولة فاخرة + 8 كراسي + بوفيه بمراية + ثريا",
+      "en": "For your large family — luxury table + 8 chairs + mirror sideboard + chandelier",
+      "tr": "Büyük aileniz için — lüks masa + 8 sandalye + aynalı konsol + avize"
     },
     "hero_image": "wdt-009-1.webp",
     "items": [
       "WDT-009",
       "WCN-004",
-      "WMR-013",
+      "WLM-001",
       "WCL-009"
     ],
-    "wholesale_total": 990,
-    "sale_unit_total": 1683,
-    "sale_pkg_total": 1386,
-    "savings": 297
+    "wholesale_total": 936,
+    "sale_unit_total": 1591,
+    "sale_pkg_total": 1310,
+    "savings": 281
   },
   {
-    "id": "pkg-06",
+    "id": "pkg-04",
     "name": {
-      "ar": "ركن التلفزيون",
-      "en": "TV Corner Set",
-      "tr": "TV Köşesi Takımı"
+      "ar": "ركن التلفزيون الكامل",
+      "en": "Full TV Corner",
+      "tr": "Tam TV Köşesi"
     },
     "tagline": {
-      "ar": "طاولة TV + طاولات + ديكور",
-      "en": "TV table + side tables + decor",
-      "tr": "TV sehpası + yan sehpalar + dekor"
+      "ar": "طاولة TV + طقم 4 طاولات + رف + ساعة + إنارة + مقعد زاوية",
+      "en": "TV table + 4-table set + shelf + clock + lighting + corner seat",
+      "tr": "TV sehpası + 4 sehpa seti + raf + saat + aydınlatma + köşe koltuğu"
     },
     "hero_image": "wtv-013-1.webp",
     "items": [
       "WTV-013",
       "WTB1-3-028",
-      "WMR-013",
-      "WCL-009",
       "WSH-004",
-      "WLM-001"
+      "WCL-009",
+      "WLM-001",
+      "WCH-006"
     ],
-    "wholesale_total": 696,
-    "sale_unit_total": 1183,
-    "sale_pkg_total": 974,
-    "savings": 209
+    "wholesale_total": 666,
+    "sale_unit_total": 1132,
+    "sale_pkg_total": 932,
+    "savings": 200
+  },
+  {
+    "id": "pkg-05",
+    "name": {
+      "ar": "غرفة معيشة كبيرة",
+      "en": "Large Living Room",
+      "tr": "Büyük Oturma Odası"
+    },
+    "tagline": {
+      "ar": "صالون + ركن تلفزيون — كل شي بغرفة وحدة",
+      "en": "Living set + TV corner — everything in one room",
+      "tr": "Oturma + TV köşesi — tek odada her şey"
+    },
+    "hero_image": "wst-013-1.webp",
+    "items": [
+      "WST-013",
+      "WTV-013",
+      "WTB1-3-028",
+      "WMR-013"
+    ],
+    "wholesale_total": 757,
+    "sale_unit_total": 1287,
+    "sale_pkg_total": 1060,
+    "savings": 227
+  },
+  {
+    "id": "pkg-06",
+    "name": {
+      "ar": "غرفة ضيوف مدمجة",
+      "en": "Combined Guest Room",
+      "tr": "Kombine Misafir Odası"
+    },
+    "tagline": {
+      "ar": "جلوس + طعام بنفس الغرفة — طقم كنب 4 قطع + طقم طعام 7 قطع",
+      "en": "Seating + dining in one room — 4-piece seating + 7-piece dining",
+      "tr": "Oturma + yemek tek odada — 4 parça + 7 parça"
+    },
+    "hero_image": "wst-002-1.webp",
+    "items": [
+      "WST-002",
+      "WDT-001",
+      "WMR-002"
+    ],
+    "wholesale_total": 675,
+    "sale_unit_total": 1148,
+    "sale_pkg_total": 945,
+    "savings": 203
   },
   {
     "id": "pkg-07",
     "name": {
-      "ar": "استقبال فاخر",
-      "en": "Grand Entrance",
-      "tr": "Lüks Giriş"
+      "ar": "العروسين — 3 غرف",
+      "en": "Newlyweds — 3 Rooms",
+      "tr": "Yeni Evliler — 3 Oda"
     },
     "tagline": {
-      "ar": "أول انطباع لضيوفك",
-      "en": "First impression for your guests",
-      "tr": "Misafirleriniz için ilk izlenim"
-    },
-    "hero_image": "wcn-004-1.webp",
-    "items": [
-      "WCN-004",
-      "WMR-013",
-      "WCL-009",
-      "WLM-001",
-      "WSH-004",
-      "WTB1-005",
-      "WDC-006"
-    ],
-    "wholesale_total": 652,
-    "sale_unit_total": 1108,
-    "sale_pkg_total": 913,
-    "savings": 195
-  },
-  {
-    "id": "pkg-08",
-    "name": {
-      "ar": "بلكونة كاملة",
-      "en": "Full Balcony Set",
-      "tr": "Tam Balkon Takımı"
-    },
-    "tagline": {
-      "ar": "متعة الهواء الطلق بأناقة",
-      "en": "Outdoor elegance",
-      "tr": "Dış mekan zarafeti"
-    },
-    "hero_image": "wsw-008-1.webp",
-    "items": [
-      "WSW-008",
-      "WSW-008",
-      "WCH-006",
-      "WCH-006",
-      "WCH-006",
-      "WTR-001",
-      "WTB4-006"
-    ],
-    "wholesale_total": 643,
-    "sale_unit_total": 1093,
-    "sale_pkg_total": 900,
-    "savings": 193
-  },
-  {
-    "id": "pkg-09",
-    "name": {
-      "ar": "تلفزيون + استقبال",
-      "en": "TV + Entrance",
-      "tr": "TV + Giriş"
-    },
-    "tagline": {
-      "ar": "جمع بين الوظيفة والفخامة",
-      "en": "Combining function and luxury",
-      "tr": "İşlev ve lüks bir arada"
-    },
-    "hero_image": "wtv-013-2.webp",
-    "items": [
-      "WTV-013",
-      "WCN-004",
-      "WMR-013",
-      "WCL-009",
-      "WSH-004",
-      "WDC-006"
-    ],
-    "wholesale_total": 705,
-    "sale_unit_total": 1198,
-    "sale_pkg_total": 987,
-    "savings": 211
-  },
-  {
-    "id": "pkg-10",
-    "name": {
-      "ar": "العروسين الذهبي",
-      "en": "Golden Newlyweds",
-      "tr": "Altın Yeni Evliler"
-    },
-    "tagline": {
-      "ar": "بداية حياة مكتملة",
-      "en": "A complete start to your life",
-      "tr": "Hayatınıza tam bir başlangıç"
+      "ar": "صالون + طعام + تلفزيون + مدخل — شقة أساسية جاهزة",
+      "en": "Living + dining + TV + entrance — ready starter apartment",
+      "tr": "Oturma + yemek + TV + giriş — hazır başlangıç dairesi"
     },
     "hero_image": "wst-013-1.webp",
     "items": [
       "WST-013",
       "WDT-001",
       "WTV-013",
-      "WCN-004",
-      "WMR-013",
-      "WCL-009"
+      "WCN-004"
     ],
-    "wholesale_total": 1261,
-    "sale_unit_total": 2144,
-    "sale_pkg_total": 1765,
-    "savings": 379
+    "wholesale_total": 1076,
+    "sale_unit_total": 1829,
+    "sale_pkg_total": 1506,
+    "savings": 323
   },
   {
-    "id": "pkg-11",
+    "id": "pkg-08",
     "name": {
       "ar": "العروسين الفاخر",
-      "en": "Royal Newlyweds",
-      "tr": "Kraliyet Yeni Evliler"
+      "en": "Luxury Newlyweds",
+      "tr": "Lüks Yeni Evliler"
     },
     "tagline": {
-      "ar": "الفخامة بأعلى مستوى",
-      "en": "Luxury at its finest",
-      "tr": "En iyi lüks"
+      "ar": "صالون + طعام ملكي 9 قطع + تلفزيون + مدخل + ثريا + ساعة",
+      "en": "Living + royal 9pc dining + TV + entrance + chandelier + clock",
+      "tr": "Oturma + kraliyet 9 parça yemek + TV + giriş + avize + saat"
+    },
+    "hero_image": "wdt-009-1.webp",
+    "items": [
+      "WST-013",
+      "WDT-009",
+      "WTV-013",
+      "WCN-004",
+      "WLM-001",
+      "WCL-009"
+    ],
+    "wholesale_total": 1413,
+    "sale_unit_total": 2402,
+    "sale_pkg_total": 1978,
+    "savings": 424
+  },
+  {
+    "id": "pkg-09",
+    "name": {
+      "ar": "الشقة الملكية",
+      "en": "Royal Apartment",
+      "tr": "Kraliyet Daire"
+    },
+    "tagline": {
+      "ar": "كل الشقة — صالون + طعام فاخر + تلفزيون + مدخل + بلكونة",
+      "en": "Whole apartment — living + luxury dining + TV + entrance + balcony",
+      "tr": "Tüm daire — oturma + lüks yemek + TV + giriş + balkon"
     },
     "hero_image": "wdt-009-1.webp",
     "items": [
@@ -274,14 +214,65 @@
       "WTV-013",
       "WCN-004",
       "WMR-013",
+      "WLM-002",
+      "WSH-004",
+      "WSW-005"
+    ],
+    "wholesale_total": 1732,
+    "sale_unit_total": 2944,
+    "sale_pkg_total": 2425,
+    "savings": 519
+  },
+  {
+    "id": "pkg-10",
+    "name": {
+      "ar": "صالون معاصر",
+      "en": "Contemporary Living Room",
+      "tr": "Modern Oturma Odası"
+    },
+    "tagline": {
+      "ar": "طقم كانتيليفر بتصميم مختلف + ديكور جدار كامل",
+      "en": "Cantilever seating set with different style + full wall decor",
+      "tr": "Farklı tarzda cantilever oturma + tam duvar dekoru"
+    },
+    "hero_image": "wst-004-1.webp",
+    "items": [
+      "WST-004",
+      "WMR-013",
       "WCL-009",
       "WLM-001",
-      "WSW-008"
+      "WSH-004",
+      "WDC-006"
     ],
-    "wholesale_total": 1667,
-    "sale_unit_total": 2834,
-    "sale_pkg_total": 2334,
-    "savings": 500
+    "wholesale_total": 656,
+    "sale_unit_total": 1115,
+    "sale_pkg_total": 918,
+    "savings": 197
+  },
+  {
+    "id": "pkg-11",
+    "name": {
+      "ar": "طعام مع ركن قهوة",
+      "en": "Dining + Coffee Corner",
+      "tr": "Yemek + Kahve Köşesi"
+    },
+    "tagline": {
+      "ar": "طعام 7 قطع + طقم طاولات قهوة بعد الأكل + بوفيه + ساعة + ثريا",
+      "en": "7pc dining + after-dinner coffee tables + sideboard + clock + chandelier",
+      "tr": "7 parça yemek + yemek sonrası kahve sehpaları + konsol + saat + avize"
+    },
+    "hero_image": "wdt-001-1.webp",
+    "items": [
+      "WDT-001",
+      "WTB1-3-028",
+      "WCL-009",
+      "WLM-001",
+      "WCN-004"
+    ],
+    "wholesale_total": 900,
+    "sale_unit_total": 1530,
+    "sale_pkg_total": 1260,
+    "savings": 270
   },
   {
     "id": "pkg-12",
@@ -295,7 +286,7 @@
       "en": "Pick your pieces, unlock 17.6% off at $900",
       "tr": "Parçaları seç, $900'de %17.6 indirim"
     },
-    "hero_image": "custom.webp",
+    "hero_image": "wst-013-1.webp",
     "items": [],
     "custom": true,
     "wholesale_total": 0,

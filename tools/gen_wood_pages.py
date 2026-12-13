@@ -280,8 +280,7 @@ document.addEventListener('DOMContentLoaded',function(){{
 <div class="pgal">{gallery_html}</div>
 <h2>{ui["description"]}</h2>
 <p class="intro">{intro}</p>
-<h2>{ui["spec_table"]}</h2>
-{specs_html}
+{f'<h2>{ui["spec_table"]}</h2>{specs_html}' if specs_html else ''}
 <ul class="feats">{feats_html}</ul>
 <div class="cta-row">
 <button class="cta-add" type="button" data-addopts="{code}">{add_label}</button>

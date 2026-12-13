@@ -229,279 +229,252 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
 <div class="item"><div class="ic">💬</div><div><p class="t">Fast response</p><p class="s">WhatsApp around the clock</p></div></div>
 </div>
 </section>
-<section class="pkg-home-section">
+<!-- ============ 3 BIG BANNERS ============ -->
+<section class="hp-banners">
 <style>
-.pkg-home-section{padding:60px 24px;background:linear-gradient(135deg,#faf7f0 0%,#f5ecd9 100%);border-bottom:1px solid #efe9db}
-.pkg-home-section .wrap-i{max-width:1200px;margin:0 auto}
-.pkg-home-section .head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:32px;border-bottom:2px solid #d4a855;padding-bottom:16px}
-.pkg-home-section .head h2{font-size:30px;margin:0 0 6px;color:#1a1510;font-weight:800}
-.pkg-home-section .head .sub{color:#8a7b60;font-size:14px;margin:0;font-weight:500}
-.pkg-home-section .head .see{color:#b8945a;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;background:#fff;border-radius:999px;border:1px solid #d4a855;transition:all .2s}
-.pkg-home-section .head .see:hover{background:#d4a855;color:#fff}
-.pkg-home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.pkg-home-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(26,21,16,.08);transition:all .3s;border:1px solid #efe9db}
-.pkg-home-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(212,168,85,.25);border-color:#d4a855}
-.pkg-home-card .pkg-home-link{display:block;text-decoration:none;color:inherit}
-.pkg-home-card .pic{aspect-ratio:1;overflow:hidden;position:relative;background:#f0e9d5}
-.pkg-home-card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s;display:block}
-.pkg-home-card:hover .pic img{transform:scale(1.08)}
-.pkg-home-card .price-pill{position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#1a1510,#2a2117);color:#d4a855;padding:8px 14px;border-radius:999px;font-weight:800;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
-html[dir="rtl"] .pkg-home-card .price-pill{right:auto;left:12px}
-.pkg-home-card .save-pill{position:absolute;top:12px;left:12px;background:#2a7a23;color:#fff;padding:5px 10px;border-radius:999px;font-weight:700;font-size:12px;box-shadow:0 2px 8px rgba(42,122,35,.3);z-index:2}
-html[dir="rtl"] .pkg-home-card .save-pill{left:auto;right:12px}
-.pkg-home-card .info{padding:18px}
-.pkg-home-card h3{margin:0 0 6px;font-size:18px;color:#1a1510;font-weight:700;line-height:1.3}
-.pkg-home-card .sub{margin:0;font-size:13px;color:#8a7b60;line-height:1.5}
-
-@media(max-width:768px){
-.pkg-home-section .head{flex-direction:column;align-items:flex-start}
-.pkg-home-section .head .see{align-self:flex-end}
-.pkg-home-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 16px 14px;margin:0 -16px;scrollbar-width:none;grid-template-columns:none}
-.pkg-home-grid::-webkit-scrollbar{display:none}
-.pkg-home-card{flex:0 0 78vw;max-width:300px;scroll-snap-align:start}
-.pkg-home-card .pic{aspect-ratio:1}
-.pkg-home-card h3{font-size:16px}
-.pkg-home-card .sub{font-size:12px}
+.hp-banners{padding:40px 0 20px;background:#faf7f0}
+.hp-banners .wrap-b{max-width:1400px;margin:0 auto;padding:0 20px}
+.hp-banners .head-b{text-align:center;margin-bottom:32px}
+.hp-banners .head-b .kicker{font-size:11px;letter-spacing:5px;color:#b8945a;font-weight:700;margin-bottom:8px;text-transform:uppercase}
+.hp-banners .head-b h2{font-size:32px;font-weight:800;color:#1a1510;margin:0;letter-spacing:-.5px}
+.hp-banners .grid-b{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hp-ban{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:16px;display:block;text-decoration:none;color:#fff}
+.hp-ban img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.hp-ban:hover img{transform:scale(1.06)}
+.hp-ban .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,0) 100%)}
+.hp-ban .txt{position:absolute;bottom:0;right:0;left:0;padding:28px 22px 24px}
+.hp-ban .num{font-family:'Times New Roman',serif;font-size:13px;color:#d4a855;letter-spacing:3px;margin-bottom:8px;display:block}
+.hp-ban h3{font-size:30px;font-weight:800;line-height:1;margin:0 0 10px;letter-spacing:-.5px;color:#fff}
+.hp-ban p{font-size:13px;opacity:.9;margin:0 0 14px;line-height:1.4;color:#f5f0e5}
+.hp-ban .cta-b{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;backdrop-filter:blur(8px)}
+@media(max-width:640px){
+  .hp-banners{padding:30px 0 10px}
+  .hp-banners .head-b{margin-bottom:22px}
+  .hp-banners .head-b h2{font-size:24px}
+  .hp-banners .grid-b{grid-template-columns:1fr;gap:12px}
+  .hp-ban{aspect-ratio:16/10;border-radius:14px}
+  .hp-ban h3{font-size:26px}
+  .hp-ban p{font-size:12.5px;margin-bottom:12px}
+  .hp-ban .txt{padding:22px 20px 20px}
+}
+@media(min-width:641px) and (max-width:1100px){
+  .hp-banners .grid-b{grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .hp-ban{aspect-ratio:3/4}
+  .hp-ban h3{font-size:22px}
+  .hp-ban p{font-size:12px;margin-bottom:10px}
+  .hp-ban .cta-b{font-size:11px;padding:7px 14px}
+  .hp-ban .txt{padding:20px 16px 18px}
 }
 </style>
-<div class="wrap-i">
-<div class="head">
-<div><h2>🎁 Golden Packages</h2><p class="sub">Ready furniture packages at competitive prices — save up to 17.6%</p></div>
-<a class="see" href="packages.html">See all packages ←</a>
-</div>
-<div class="pkg-home-grid">
-<article class="pkg-home-card">
-  <a href="packages.html#pkg-01" class="pkg-home-link">
-    <div class="pic">
-      <img src="../img/p/wst-013-1.webp" alt="Classic Living Set" loading="lazy">
-      <span class="save-pill">Save $214</span>
-      <span class="price-pill" dir="ltr">$998</span>
-    </div>
-    <div class="info">
-      <h3>Classic Living Room</h3>
-      <p class="sub">6-piece seating set + complete wall decor</p>
-    </div>
-  </a>
-</article>
-<article class="pkg-home-card">
-  <a href="packages.html#pkg-02" class="pkg-home-link">
-    <div class="pic">
-      <img src="../img/p/wdt-001-1.webp" alt="Dining Set 7 pcs" loading="lazy">
-      <span class="save-pill">Save $219</span>
-      <span class="price-pill" dir="ltr">$1022</span>
-    </div>
-    <div class="info">
-      <h3>The Golden Set</h3>
-      <p class="sub">7-piece dining + mirror sideboard + chandelier + clock</p>
-    </div>
-  </a>
-</article>
-<article class="pkg-home-card">
-  <a href="packages.html" class="pkg-home-link">
-    <div class="pic">
-      <img src="../img/p/wsw-008-1.webp" alt="Full Balcony Set" loading="lazy">
-      <span class="save-pill">Save $193</span>
-      <span class="price-pill" dir="ltr">$900</span>
-    </div>
-    <div class="info">
-      <h3>Full Balcony Set</h3>
-      <p class="sub">Outdoor elegance</p>
-    </div>
-  </a>
-</article>
-<article class="pkg-home-card">
-  <a href="packages.html#pkg-01" class="pkg-home-link">
-    <div class="pic">
-      <img src="../img/p/wst-013-1.webp" alt="Golden Newlyweds" loading="lazy">
-      <span class="save-pill">Save $214</span>
-      <span class="price-pill" dir="ltr">$998</span>
-    </div>
-    <div class="info">
-      <h3>Classic Living Room</h3>
-      <p class="sub">6-piece seating set + complete wall decor</p>
-    </div>
-  </a>
-</article>
-</div>
+<div class="wrap-b">
+  <div class="head-b">
+    <div class="kicker">Three main collections</div>
+    <h2>What we sell</h2>
+  </div>
+  <div class="grid-b">
+    <a class="hp-ban" href="collections.html">
+      <img src="../img/hero/hero-2.webp" alt="Metal Furniture" loading="lazy">
+      <div class="shade"></div>
+      <div class="txt">
+        <span class="num">— 01</span>
+        <h3>Metal<br>Furniture</h3>
+        <p>Dining tables, consoles, seating sets, mirrors and decor.</p>
+        <span class="cta-b">Browse 100+ pieces ←</span>
+      </div>
+    </a>
+    <a class="hp-ban" href="wood.html">
+      <img src="../img/hero/hero-8.webp" alt="Wood Furniture" loading="lazy">
+      <div class="shade"></div>
+      <div class="txt">
+        <span class="num">— 02</span>
+        <h3>Wood<br>Furniture</h3>
+        <p>7 series · Bedrooms and dining rooms from Turkey's finest factories.</p>
+        <span class="cta-b">Browse 84 pieces ←</span>
+      </div>
+    </a>
+    <a class="hp-ban" href="packages.html">
+      <img src="../img/hero/hero-5.webp" alt="Golden Packages" loading="lazy">
+      <div class="shade"></div>
+      <div class="txt">
+        <span class="num">— 03</span>
+        <h3>Golden<br>Packages ✨</h3>
+        <p>Ready packages at competitive prices · save up to 17.6%.</p>
+        <span class="cta-b">See all packages ←</span>
+      </div>
+    </a>
+  </div>
 </div>
 </section>
-<section class="big-tiles">
-<div class="head">
-<h2>Shop by Category</h2>
-<p>Four major categories that cover the full Watad collection</p>
-</div>
-<div class="tiles-grid">
-<a class="tile" href="c/dining-tables.html">
-<img src="../img/p/wdt-001-1.webp" alt="Dining Tables — WATAD" loading="lazy">
-<div class="overlay">
-<h3>Dining Tables</h3>
-<p>Luxury sets with metal frames + velvet chairs</p>
-<span class="browse">Browse Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-</div>
-</a>
-<a class="tile" href="c/consoles.html">
-<img src="../img/p/wcn-003-1.webp" alt="Consoles & Mirrors — WATAD" loading="lazy">
-<div class="overlay">
-<h3>Consoles & Mirrors</h3>
-<p>Metal-framed entryway consoles with glass tops</p>
-<span class="browse">Browse Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-</div>
-</a>
-<a class="tile" href="c/seating-sets.html">
-<img src="../img/p/wst-002-1.webp" alt="Seating Sets — WATAD" loading="lazy">
-<div class="overlay">
-<h3>Seating Sets</h3>
-<p>Metal-frame sofa and armchair sets with velvet upholstery</p>
-<span class="browse">Browse Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-</div>
-</a>
-<a class="tile" href="wood.html">
-<span class="badge-new">New</span>
-<img src="../img/wood/WLB-002_ICON/WLB-002_ICON_p56.jpg" alt="Wood Furniture — WATAD" loading="lazy">
-<div class="overlay">
-<h3>Wood Furniture</h3>
-<p>Luxury Turkish bedrooms and dining rooms from the 2026 catalog</p>
-<span class="browse">Browse Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-</div>
-</a>
-</div>
-</section>
-<section class="cwrap">
-<div class="wrap-i">
-<div class="chead">
-<div class="chead-left">
-<span class="chead-tag">New</span>
-<h2>Wood Furniture — 2026 Collection</h2>
-<p>32 new refined Turkish designs from Istanbul's finest workshops</p>
-</div>
-<a class="see-all" href="wood.html">See full collection →</a>
-</div>
-<div class="carousel" data-carousel>
-<div class="track">
-<article class="item" data-reveal>
-<a href="p/wb-001.html" aria-label="ORKIDE Bedroom">
-<div class="pic"><span class="badge badge-new">New</span><img src="../img/wood/WB-001_ORKIDE/WB-001_ORKIDE_p04.jpg" alt="ORKIDE Bedroom WB-001" loading="lazy"></div>
-<div class="meta"><span class="cat">Bedrooms</span><h3>ORKIDE Bedroom</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wb-003.html" aria-label="PAPATYA Bedroom">
-<div class="pic"><span class="badge badge-new">New</span><img src="../img/wood/WB-003_PAPATYA/WB-003_PAPATYA_p12.jpg" alt="PAPATYA Bedroom WB-003" loading="lazy"></div>
-<div class="meta"><span class="cat">Bedrooms</span><h3>PAPATYA Bedroom</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wlb-002.html" aria-label="ICON Luxury Bedroom">
-<div class="pic"><span class="badge badge-new">New</span><img src="../img/wood/WLB-002_ICON/WLB-002_ICON_p56.jpg" alt="ICON Luxury Bedroom WLB-002" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Bedrooms</span><h3>ICON Luxury Bedroom</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wlb-001.html" aria-label="HIRA Luxury Bedroom">
-<div class="pic"><span class="badge badge-new">New</span><img src="../img/wood/WLB-001_HIRA/WLB-001_HIRA_p51.jpg" alt="HIRA Luxury Bedroom WLB-001" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Bedrooms</span><h3>HIRA Luxury Bedroom</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wd-001.html" aria-label="ORKIDE Dining Room">
-<div class="pic"><span class="badge badge-new">New</span><img src="../img/wood/WD-001_ORKIDE/WD-001_ORKIDE_p06.jpg" alt="ORKIDE Dining Room WD-001" loading="lazy"></div>
-<div class="meta"><span class="cat">Dining Rooms</span><h3>ORKIDE Dining Room</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wd-003.html" aria-label="PAPATYA Dining Room">
-<div class="pic"><span class="badge badge-new">New</span><img src="../img/wood/WD-003_PAPATYA/WD-003_PAPATYA_p14.jpg" alt="PAPATYA Dining Room WD-003" loading="lazy"></div>
-<div class="meta"><span class="cat">Dining Rooms</span><h3>PAPATYA Dining Room</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wld-001.html" aria-label="HIRA Luxury Dining">
-<div class="pic"><span class="badge badge-new">New</span><img src="../img/wood/WLD-001_HIRA/WLD-001_HIRA_p54.jpg" alt="HIRA Luxury Dining WLD-001" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Dining Rooms</span><h3>HIRA Luxury Dining</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wld-002.html" aria-label="ICON Luxury Dining">
-<div class="pic"><span class="badge badge-new">New</span><img src="../img/wood/WLD-002_ICON/WLD-002_ICON_p59.jpg" alt="ICON Luxury Dining WLD-002" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Dining Rooms</span><h3>ICON Luxury Dining</h3></div>
-</a>
-</article>
-</div>
-<div class="nav-arrows">
-<button type="button" class="prev" aria-label="prev">‹</button>
-<button type="button" class="next" aria-label="next">›</button>
-</div>
-</div>
-</div>
-</section>
-<section class="cwrap alt">
-<div class="wrap-i">
-<div class="chead">
-<div class="chead-left">
-<span class="chead-tag gold">Complete Set</span>
-<h2>Complete Luxury Sets — Exclusive</h2>
-<p>Complete luxury furniture sets with premium lacquer panel finishes</p>
-</div>
-<a class="see-all" href="wood.html#WLB">See all sets →</a>
-</div>
-<div class="carousel" data-carousel>
-<div class="track">
-<article class="item" data-reveal>
-<a href="p/wlb-001.html" aria-label="HIRA Luxury Bedroom Set">
-<div class="pic"><span class="badge badge-set">Complete Set</span><img src="../img/wood/WLB-001_HIRA/WLB-001_HIRA_p52.jpg" alt="HIRA Luxury Bedroom Set WLB-001" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Bedrooms</span><h3>HIRA Luxury Bedroom Set</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wlb-002.html" aria-label="ICON Luxury Bedroom Set">
-<div class="pic"><span class="badge badge-set">Complete Set</span><img src="../img/wood/WLB-002_ICON/WLB-002_ICON_p57.jpg" alt="ICON Luxury Bedroom Set WLB-002" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Bedrooms</span><h3>ICON Luxury Bedroom Set</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wlb-003.html" aria-label="LINA Luxury Bedroom Set">
-<div class="pic"><span class="badge badge-set">Complete Set</span><img src="../img/wood/WLB-003_LINA/WLB-003_LINA_p62.jpg" alt="LINA Luxury Bedroom Set WLB-003" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Bedrooms</span><h3>LINA Luxury Bedroom Set</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wlb-004.html" aria-label="IRONY Luxury Bedroom Set">
-<div class="pic"><span class="badge badge-set">Complete Set</span><img src="../img/wood/WLB-004_IRONY/WLB-004_IRONY_p67.jpg" alt="IRONY Luxury Bedroom Set WLB-004" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Bedrooms</span><h3>IRONY Luxury Bedroom Set</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wld-001.html" aria-label="HIRA Luxury Dining Set">
-<div class="pic"><span class="badge badge-set">Complete Set</span><img src="../img/wood/WLD-001_HIRA/WLD-001_HIRA_p54.jpg" alt="HIRA Luxury Dining Set WLD-001" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Dining Rooms</span><h3>HIRA Luxury Dining Set</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wld-002.html" aria-label="ICON Luxury Dining Set">
-<div class="pic"><span class="badge badge-set">Complete Set</span><img src="../img/wood/WLD-002_ICON/WLD-002_ICON_p59.jpg" alt="ICON Luxury Dining Set WLD-002" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Dining Rooms</span><h3>ICON Luxury Dining Set</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wld-003.html" aria-label="LINA Luxury Dining Set">
-<div class="pic"><span class="badge badge-set">Complete Set</span><img src="../img/wood/WLD-003_LINA/WLD-003_LINA_p64.jpg" alt="LINA Luxury Dining Set WLD-003" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Dining Rooms</span><h3>LINA Luxury Dining Set</h3></div>
-</a>
-</article>
-<article class="item" data-reveal>
-<a href="p/wld-004.html" aria-label="IRONY Luxury Dining Set">
-<div class="pic"><span class="badge badge-set">Complete Set</span><img src="../img/wood/WLD-004_IRONY/WLD-004_IRONY_p70.jpg" alt="IRONY Luxury Dining Set WLD-004" loading="lazy"></div>
-<div class="meta"><span class="cat">Luxury Dining Rooms</span><h3>IRONY Luxury Dining Set</h3></div>
-</a>
-</article>
-</div>
-<div class="nav-arrows">
-<button type="button" class="prev" aria-label="prev">‹</button>
-<button type="button" class="next" aria-label="next">›</button>
-</div>
-</div>
+<!-- ============ 7 COLLECTIONS ============ -->
+<section class="hp-colls">
+<style>
+.hp-colls{padding:60px 0;background:#faf7f0}
+.hp-colls .wrap-c{max-width:1400px;margin:0 auto}
+.hp-colls .head-c{text-align:center;margin-bottom:36px;padding:0 20px}
+.hp-colls .head-c .kicker{font-size:11px;letter-spacing:5px;color:#b8945a;font-weight:700;margin-bottom:8px;text-transform:uppercase}
+.hp-colls .head-c h2{font-size:32px;font-weight:800;color:#1a1510;margin:0 0 10px;letter-spacing:-.5px}
+.hp-colls .head-c p{color:#7a6f5e;font-size:14px;margin:0}
+.hp-coll{margin-bottom:24px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(26,21,16,.08);display:grid;grid-template-columns:1fr 1fr;max-width:1400px;margin-left:20px;margin-right:20px}
+.hp-coll-hero{position:relative;aspect-ratio:1;overflow:hidden;background:#000}
+.hp-coll-hero img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.hp-coll:hover .hp-coll-hero img{transform:scale(1.06)}
+.hp-coll-hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,rgba(0,0,0,.1) 55%,transparent 100%)}
+.hp-coll-hero .label-c{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.95);padding:5px 12px;border-radius:999px;font-size:10px;letter-spacing:2px;color:#b8945a;font-weight:700}
+.hp-coll-hero .text-c{position:absolute;bottom:0;right:0;left:0;padding:24px;color:#fff}
+.hp-coll-hero h3{font-size:32px;font-weight:800;margin:0 0 6px;letter-spacing:-.5px}
+.hp-coll-hero .sub-c{font-size:13px;opacity:.9;margin:0 0 14px}
+.hp-coll-hero .btn-c{display:inline-block;background:#d4a855;color:#1a1510;padding:10px 20px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none}
+.hp-coll-strip{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+.hp-coll-item{text-decoration:none;color:#1a1510}
+.hp-coll-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f5f1e8;display:block}
+.hp-coll-item .pname{font-size:13px;margin-top:8px;font-weight:600;color:#1a1510;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp-coll-item .pcode{font-size:10px;color:#8a7b60;margin-top:2px;font-family:monospace}
+@media(max-width:640px){
+  .hp-colls{padding:40px 0}
+  .hp-colls .head-c{margin-bottom:24px}
+  .hp-colls .head-c h2{font-size:24px}
+  .hp-coll{grid-template-columns:1fr;border-radius:16px;margin-bottom:16px;margin-left:16px;margin-right:16px}
+  .hp-coll-hero{aspect-ratio:4/5}
+  .hp-coll-hero h3{font-size:26px}
+  .hp-coll-strip{padding:16px;gap:10px}
+  .hp-coll-item .pname{font-size:12px}
+}
+@media(min-width:641px) and (max-width:1100px){
+  .hp-coll{margin-left:16px;margin-right:16px}
+  .hp-coll-hero h3{font-size:26px}
+  .hp-coll-strip{padding:18px}
+}
+@media(min-width:1200px){
+  .hp-coll-strip{grid-template-columns:1fr 1fr 1fr 1fr}
+}
+</style>
+<div class="wrap-c">
+  <div class="head-c">
+    <div class="kicker">Seven luxury series</div>
+    <h2>The Collections</h2>
+    <p>Each series with a distinct spirit — pick what fits your home</p>
+  </div>
+
+  <article class="hp-coll">
+    <div class="hp-coll-hero">
+      <img src="../img/wood/WB-016_ARES/WB-016_ARES_p04.jpg" alt="GRAND">
+      <div class="shade"></div>
+      <div class="label-c">01 · Series</div>
+      <div class="text-c"><h3>GRAND</h3><div class="sub-c">14 pieces · Elegant classic sophistication</div><a class="btn-c" href="wood.html#GRAND">View collection ←</a></div>
+    </div>
+    <div class="hp-coll-strip">
+      <a class="hp-coll-item" href="../p/wb-016.html"><img src="../img/wood/WB-016_ARES/WB-016_ARES_p04.jpg" alt=""><div class="pname">Bedroom ARES</div><div class="pcode">WB-016</div></a>
+      <a class="hp-coll-item" href="../p/wb-017.html"><img src="../img/wood/WB-017_PORTA/WB-017_PORTA_p08.jpg" alt=""><div class="pname">Bedroom PORTA</div><div class="pcode">WB-017</div></a>
+      <a class="hp-coll-item" href="../p/wb-024.html"><img src="../img/wood/WB-024_LORA/WB-024_LORA_p19.jpg" alt=""><div class="pname">Bedroom LORA</div><div class="pcode">WB-024</div></a>
+      <a class="hp-coll-item" href="../p/wd-010.html"><img src="../img/wood/WD-010_ARES/WD-010_ARES_p06.jpg" alt=""><div class="pname">Dining ARES</div><div class="pcode">WD-010</div></a>
+    </div>
+  </article>
+
+  <article class="hp-coll">
+    <div class="hp-coll-hero">
+      <img src="../img/wood/WLB-001_HIRA/WLB-001_HIRA_p51.jpg" alt="LUXURY PREMIUM">
+      <div class="shade"></div>
+      <div class="label-c">02 · Series</div>
+      <div class="text-c"><h3>LUXURY PREMIUM</h3><div class="sub-c">8 pieces · The most luxurious in the catalog</div><a class="btn-c" href="wood.html#LUXURY_PREMIUM">View collection ←</a></div>
+    </div>
+    <div class="hp-coll-strip">
+      <a class="hp-coll-item" href="../p/wlb-001.html"><img src="../img/wood/WLB-001_HIRA/WLB-001_HIRA_p51.jpg" alt=""><div class="pname">Bedroom HIRA</div><div class="pcode">WLB-001</div></a>
+      <a class="hp-coll-item" href="../p/wlb-002.html"><img src="../img/wood/WLB-002_ICON/WLB-002_ICON_p56.jpg" alt=""><div class="pname">Bedroom ICON</div><div class="pcode">WLB-002</div></a>
+      <a class="hp-coll-item" href="../p/wlb-003.html"><img src="../img/wood/WLB-003_LINA/WLB-003_LINA_p62.jpg" alt=""><div class="pname">Bedroom LINA</div><div class="pcode">WLB-003</div></a>
+      <a class="hp-coll-item" href="../p/wlb-004.html"><img src="../img/wood/WLB-004_IRONY/WLB-004_IRONY_p67.jpg" alt=""><div class="pname">Bedroom IRONY</div><div class="pcode">WLB-004</div></a>
+    </div>
+  </article>
+
+  <article class="hp-coll">
+    <div class="hp-coll-hero">
+      <img src="../img/wood/WB-001_ORKIDE/WB-001_ORKIDE_p04.jpg" alt="DOGA">
+      <div class="shade"></div>
+      <div class="label-c">03 · Series</div>
+      <div class="text-c"><h3>DOĞA</h3><div class="sub-c">24 pieces · The spirit of nature in wood</div><a class="btn-c" href="wood.html#DOGA">View collection ←</a></div>
+    </div>
+    <div class="hp-coll-strip">
+      <a class="hp-coll-item" href="../p/wb-001.html"><img src="../img/wood/WB-001_ORKIDE/WB-001_ORKIDE_p04.jpg" alt=""><div class="pname">Bedroom ORKIDE</div><div class="pcode">WB-001</div></a>
+      <a class="hp-coll-item" href="../p/wb-002.html"><img src="../img/wood/WB-002_LILYUM/WB-002_LILYUM_p08.jpg" alt=""><div class="pname">Bedroom LILYUM</div><div class="pcode">WB-002</div></a>
+      <a class="hp-coll-item" href="../p/wb-003.html"><img src="../img/wood/WB-003_PAPATYA/WB-003_PAPATYA_p12.jpg" alt=""><div class="pname">Bedroom PAPATYA</div><div class="pcode">WB-003</div></a>
+      <a class="hp-coll-item" href="../p/wb-004.html"><img src="../img/wood/WB-004_DEFNE/WB-004_DEFNE_p16.jpg" alt=""><div class="pname">Bedroom DEFNE</div><div class="pcode">WB-004</div></a>
+    </div>
+  </article>
+
+  <article class="hp-coll">
+    <div class="hp-coll-hero">
+      <img src="../img/wood/WB-035_ANKA/WB-035_ANKA_p53.jpg" alt="ICON">
+      <div class="shade"></div>
+      <div class="label-c">04 · Series</div>
+      <div class="text-c"><h3>ICON</h3><div class="sub-c">15 pieces · Modern design icons</div><a class="btn-c" href="wood.html#ICON">View collection ←</a></div>
+    </div>
+    <div class="hp-coll-strip">
+      <a class="hp-coll-item" href="../p/wb-035.html"><img src="../img/wood/WB-035_ANKA/WB-035_ANKA_p53.jpg" alt=""><div class="pname">Bedroom ANKA</div><div class="pcode">WB-035</div></a>
+      <a class="hp-coll-item" href="../p/wb-036.html"><img src="../img/wood/WB-036_RIXOS/WB-036_RIXOS_p57.jpg" alt=""><div class="pname">Bedroom RIXOS</div><div class="pcode">WB-036</div></a>
+      <a class="hp-coll-item" href="../p/wb-037.html"><img src="../img/wood/WB-037_NAPOLI/WB-037_NAPOLI_p58.jpg" alt=""><div class="pname">Bedroom NAPOLI</div><div class="pcode">WB-037</div></a>
+      <a class="hp-coll-item" href="../p/wd-019.html"><img src="../img/wood/WD-019_ANKA/WD-019_ANKA_p55.jpg" alt=""><div class="pname">Dining ANKA</div><div class="pcode">WD-019</div></a>
+    </div>
+  </article>
+
+  <div class="head-c" style="margin-top:20px;margin-bottom:0"><a href="wood.html" style="color:#b8945a;text-decoration:none;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px">See all 7 series ←</a></div>
 </div>
 </section>
+<!-- ============ SHOP BY ROOM ============ -->
+<section class="hp-rooms">
+<style>
+.hp-rooms{padding:50px 0;background:#f0ebe0}
+.hp-rooms .wrap-r{max-width:1200px;margin:0 auto;padding:0 20px}
+.hp-rooms .head-r{text-align:center;margin-bottom:28px}
+.hp-rooms .head-r .kicker{font-size:11px;letter-spacing:5px;color:#b8945a;font-weight:700;margin-bottom:8px;text-transform:uppercase}
+.hp-rooms .head-r h2{font-size:32px;font-weight:800;color:#1a1510;margin:0 0 10px;letter-spacing:-.5px}
+.hp-rooms .head-r p{color:#7a6f5e;font-size:14px;margin:0}
+.hp-rooms .grid-r{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hp-rm{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;display:block}
+.hp-rm img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.hp-rm:hover img{transform:scale(1.08)}
+.hp-rm .shade-r{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.1) 60%,transparent 100%)}
+.hp-rm .lbl{position:absolute;bottom:14px;right:14px;left:14px;color:#fff}
+.hp-rm .lbl h4{font-size:17px;font-weight:700;margin:0 0 2px;letter-spacing:-.3px}
+.hp-rm .lbl span{font-size:11px;opacity:.85}
+@media(max-width:640px){
+  .hp-rooms{padding:36px 0}
+  .hp-rooms .head-r{margin-bottom:20px}
+  .hp-rooms .head-r h2{font-size:24px}
+  .hp-rooms .grid-r{grid-template-columns:1fr 1fr;gap:12px}
+  .hp-rm{aspect-ratio:4/5}
+  .hp-rm .lbl h4{font-size:15px}
+}
+</style>
+<div class="wrap-r">
+  <div class="head-r">
+    <div class="kicker">Quick browse</div>
+    <h2>Shop by room</h2>
+    <p>Pieces curated for every room in the house</p>
+  </div>
+  <div class="grid-r">
+    <a class="hp-rm" href="../c/seating-sets.html">
+      <img src="../img/hero/hero-4.webp" alt="Living Room">
+      <div class="shade-r"></div>
+      <div class="lbl"><h4>Living Room</h4><span>Seating sets · coffee tables</span></div>
+    </a>
+    <a class="hp-rm" href="wood.html">
+      <img src="../img/hero/hero-6.webp" alt="Bedroom">
+      <div class="shade-r"></div>
+      <div class="lbl"><h4>Bedroom</h4><span>7 wood series</span></div>
+    </a>
+    <a class="hp-rm" href="../c/dining-tables.html">
+      <img src="../img/hero/hero-2.webp" alt="Dining">
+      <div class="shade-r"></div>
+      <div class="lbl"><h4>Dining</h4><span>Tables · buffets</span></div>
+    </a>
+    <a class="hp-rm" href="../c/consoles.html">
+      <img src="../img/hero/hero-5.webp" alt="Entryway">
+      <div class="shade-r"></div>
+      <div class="lbl"><h4>Entryway</h4><span>Consoles · mirrors</span></div>
+    </a>
+  </div>
+</div>
+</section>
+
 <section class="best-section">
 <div class="wrap-i">
 <div class="head">
@@ -530,6 +503,61 @@ html[dir="rtl"] .pkg-home-card .save-pill{left:auto;right:12px}
 <a class="best-card" href="../p/wst-013.html" aria-label="Full living room set + 2 chairs + tables"><div class="pic"><span class="code-badge">WST-013</span><img src="../img/p/wst-013-1.webp" alt="Full living room set + 2 chairs + tables" loading="lazy"></div><div class="info"><span class="cat">Living Sets</span><p class="name">Full living room set + 2 chairs + tables</p><span class="view">View details →</span></div></a><a class="best-card" href="../p/wmr-013.html" aria-label="Luxury gold wall mirror"><div class="pic"><span class="code-badge">WMR-013</span><img src="../img/p/wmr-013-1.webp" alt="Luxury gold wall mirror" loading="lazy"></div><div class="info"><span class="cat">Mirrors</span><p class="name">Luxury gold wall mirror</p><span class="view">View details →</span></div></a></div>
 </div>
 </section>
+<!-- ============ SHIPPING MAP (animated) ============ -->
+<section class="hp-ship">
+<style>
+.hp-ship{padding:50px 0;background:#faf7f0;position:relative}
+.hp-ship .wrap-sh{max-width:1100px;margin:0 auto;padding:0 20px;position:relative}
+.hp-ship .head-sh{text-align:center;margin-bottom:26px}
+.hp-ship .kicker-sh{font-size:11px;letter-spacing:5px;color:#b8945a;font-weight:700;margin-bottom:8px;text-transform:uppercase}
+.hp-ship h2{font-size:28px;font-weight:800;margin:0;letter-spacing:-.5px;color:#1a1510}
+.hp-ship .stage-sh{position:relative;aspect-ratio:2/1;max-width:720px;margin:0 auto}
+.hp-ship .stage-sh::before{content:"";position:absolute;inset:0;z-index:1;background:url(../img/hero/world-map.png) center/contain no-repeat;pointer-events:none}
+.hp-ship svg{width:100%;height:100%;display:block;overflow:visible;position:relative;z-index:2}
+.hp-ship .route{fill:none;stroke:#d4a855;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:3 5;stroke-opacity:1;animation:dash-flow 4s linear infinite;filter:drop-shadow(0 0 2px rgba(212,168,85,.5))}
+.hp-ship .route.r2{animation-duration:5s;animation-delay:-1s}
+.hp-ship .route.r3{animation-duration:3.5s;animation-delay:-2s}
+.hp-ship .route.r4{animation-duration:6s;animation-delay:-3s}
+@keyframes dash-flow{to{stroke-dashoffset:-90}}
+.hp-ship .ist-dot{fill:#d4a855;filter:drop-shadow(0 0 4px rgba(212,168,85,.8))}
+.hp-ship .ring{fill:none;stroke:#d4a855;stroke-width:1.5;animation:ring-pulse 2.5s ease-out infinite}
+@keyframes ring-pulse{0%{r:4;opacity:.9}100%{r:16;opacity:0}}
+@media(max-width:640px){
+  .hp-ship{padding:36px 0}
+  .hp-ship .head-sh{margin-bottom:18px}
+  .hp-ship h2{font-size:22px}
+}
+</style>
+<div class="wrap-sh">
+  <div class="head-sh">
+    <div class="kicker-sh">◉ Global Shipping</div>
+    <h2>From Istanbul to your home</h2>
+  </div>
+  <div class="stage-sh">
+    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" aria-label="From Istanbul to your home">
+      <path class="route" d="M470,150 Q495,170 515,190"/>
+      <path class="route r2" d="M470,150 Q510,170 535,190"/>
+      <path class="route r3" d="M470,150 Q500,170 525,185"/>
+      <path class="route r4" d="M470,150 Q495,165 510,180"/>
+      <path class="route" d="M470,150 Q480,155 485,162"/>
+      <path class="route r2" d="M470,150 Q482,158 490,165"/>
+      <path class="route r3" d="M470,150 Q472,165 471,179"/>
+      <path class="route r4" d="M470,150 Q445,165 420,180"/>
+      <path class="route" d="M470,150 Q445,135 420,125"/>
+      <path class="route r2" d="M470,150 Q450,140 425,132"/>
+      <path class="route r3" d="M470,150 Q435,135 400,120"/>
+      <path class="route r4" d="M470,150 Q430,135 393,124"/>
+      <path class="route r2" d="M470,150 Q435,138 395,130"/>
+      <path class="route r3" d="M470,150 Q455,125 434,104"/>
+      <path class="route r4" d="M470,150 Q360,120 245,155"/>
+      <path class="route" d="M470,150 Q580,230 685,307"/>
+      <circle cx="470" cy="150" r="14" class="ring"/>
+      <circle cx="470" cy="150" r="4" class="ist-dot"/>
+    </svg>
+  </div>
+</div>
+</section>
+
 <section class="blog-section">
 <div class="wrap-i">
 <div class="head"><h2>Latest from the blog</h2><a class="see" href="blog/index.html">All articles →</a></div>

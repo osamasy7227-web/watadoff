@@ -85,23 +85,37 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
 .trust-bar .t{font-weight:700;font-size:15px;color:#2a2a2a;margin:0}
 .trust-bar .s{font-size:13px;color:#777;margin:2px 0 0}
 
-.best-section{padding:60px 24px;background:#fff}
-.best-section .wrap-i{max-width:1200px;margin:0 auto}
-.best-section .head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:32px;border-bottom:1px solid #eee;padding-bottom:16px}
-.best-section .head h2{font-size:28px;margin:0 0 6px}
-.best-section .head .sub{color:#888;font-size:14px;margin:0}
-.best-section .head .see{color:#b8945a;text-decoration:none;font-weight:600;font-size:14px}
-.best-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.best-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
-.best-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
-.best-card .pic{position:relative;aspect-ratio:1/1;overflow:hidden;background:#faf7f0}
-.best-card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.best-card:hover .pic img{transform:scale(1.05)}
-.best-card .code-badge{position:absolute;top:10px;inset-inline-start:10px;background:#fff;color:#1a1510;padding:4px 10px;border-radius:6px;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:.5px}
-.best-card .info{padding:16px;flex:1;display:flex;flex-direction:column;gap:6px}
-.best-card .cat{font-size:11px;color:#b8945a;text-transform:uppercase;letter-spacing:1px;font-weight:600}
-.best-card .name{font-size:14px;line-height:1.5;color:#2a2a2a;font-weight:500;margin:0;flex:1}
-.best-card .view{margin-top:10px;color:#b8945a;text-decoration:none;font-size:13px;font-weight:600}
+.best-section{padding:60px 24px;background:#fff;overflow:hidden}
+.best-section .wrap-i{max-width:1400px;margin:0 auto}
+.best-section .head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:28px;border-bottom:1px solid #eee;padding-bottom:16px}
+.best-section .head h2{font-size:30px;margin:0 0 6px;font-weight:800;letter-spacing:-.4px}
+.best-section .head .sub{color:#8a7b60;font-size:14px;margin:0}
+.best-section .head .see{color:#b8945a;text-decoration:none;font-weight:700;font-size:14px}
+.best-slider-wrap{position:relative}
+.best-slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 2px 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.best-slider::-webkit-scrollbar{display:none}
+.best-card{flex:0 0 280px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(26,21,16,.08);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;scroll-snap-align:start;text-decoration:none;color:inherit}
+.best-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(26,21,16,.15)}
+.best-card .pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:#faf7f0}
+.best-card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.best-card:hover .pic img{transform:scale(1.08)}
+.best-card .code-badge{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.92);color:#1a1510;padding:5px 10px;border-radius:6px;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:.5px;backdrop-filter:blur(6px)}
+.best-card .lux-tag{position:absolute;top:12px;inset-inline-end:12px;background:linear-gradient(135deg,#d4a855,#b8945a);color:#fff;padding:5px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:1.5px}
+.best-card .info{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:6px;background:#fff}
+.best-card .cat{font-size:10px;color:#b8945a;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.best-card .name{font-size:14px;line-height:1.45;color:#1a1510;font-weight:600;margin:0;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.best-card .view{margin-top:10px;color:#b8945a;text-decoration:none;font-size:13px;font-weight:700}
+.best-nav{display:flex;gap:8px;margin-top:4px}
+.best-nav button{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #e5e5e5;color:#1a1510;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.best-nav button:hover{background:#1a1510;color:#fff;border-color:#1a1510;transform:scale(1.05)}
+.best-nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+@media(max-width:860px){
+  .best-section{padding:40px 16px}
+  .best-section .head h2{font-size:22px}
+  .best-slider{padding:4px 2px 18px;gap:12px}
+  .best-card{flex:0 0 72vw;max-width:260px}
+  .best-nav{display:none}
+}
 
 .blog-section{padding:60px 24px;background:#faf7f0}
 .blog-section .wrap-i{max-width:1200px;margin:0 auto}
@@ -478,30 +492,20 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
 <section class="best-section">
 <div class="wrap-i">
 <div class="head">
-<div><h2>Bestsellers</h2><p class="sub">Hand-picked pieces that steal the show</p></div>
-<a class="see" href="collections.html">Browse the full collection →</a>
+<div><h2>Top Picks</h2><p class="sub">Curated from our finest pieces</p></div>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div class="best-nav"><button type="button" id="bestPrev" aria-label="prev">‹</button><button type="button" id="bestNext" aria-label="next">›</button></div><a class="see" href="../en/collections.html">See full collection ←</a></div>
 </div>
-<div class="best-grid"><a class="best-card" href="p/wdt-001.html">
-<div class="pic"><span class="code-badge">WDT-001</span><img src="../img/p/wdt-001-1.webp" alt="Oval HKC Dining Set + 6 Chairs" loading="lazy"></div>
-<div class="info"><span class="cat">Dining Tables</span><p class="name">Oval HKC Dining Set + 6 Chairs</p><span class="view">View details →</span></div>
-</a><a class="best-card" href="p/wcn-001.html">
-<div class="pic"><span class="code-badge">WCN-001</span><img src="../img/p/wcn-001-1.webp" alt="Vase Console" loading="lazy"></div>
-<div class="info"><span class="cat">Consoles & Mirrors</span><p class="name">Vase Console</p><span class="view">View details →</span></div>
-</a><a class="best-card" href="p/wcn-003.html">
-<div class="pic"><span class="code-badge">WCN-003</span><img src="../img/p/wcn-003-1.webp" alt="Waterfall Console + Mirror" loading="lazy"></div>
-<div class="info"><span class="cat">Consoles & Mirrors</span><p class="name">Waterfall Console + Mirror</p><span class="view">View details →</span></div>
-</a><a class="best-card" href="p/wst-002.html">
-<div class="pic"><span class="code-badge">WST-002</span><img src="../img/p/wst-002-1.webp" alt="Scallop Velvet Seating Set + Coffee Table" loading="lazy"></div>
-<div class="info"><span class="cat">Seating Sets</span><p class="name">Scallop Velvet Seating Set + Coffee Table</p><span class="view">View details →</span></div>
-</a><a class="best-card" href="p/wtv-001.html">
-<div class="pic"><span class="code-badge">WTV-001</span><img src="../img/p/wtv-001-1.webp" alt="Luxury TV Unit with Decorative LED*" loading="lazy"></div>
-<div class="info"><span class="cat">TV Units</span><p class="name">Luxury TV Unit with Decorative LED*</p><span class="view">View details →</span></div>
-</a><a class="best-card" href="p/wtb1-017.html">
-<div class="pic"><span class="code-badge">WTB1-017</span><img src="../img/p/wtb1-017-1.webp" alt="Center Table with Orgue Columns" loading="lazy"></div>
-<div class="info"><span class="cat">Coffee Tables</span><p class="name">Center Table with Orgue Columns</p><span class="view">View details →</span></div>
-</a>
-<a class="best-card" href="../p/wst-013.html" aria-label="Full living room set + 2 chairs + tables"><div class="pic"><span class="code-badge">WST-013</span><img src="../img/p/wst-013-1.webp" alt="Full living room set + 2 chairs + tables" loading="lazy"></div><div class="info"><span class="cat">Living Sets</span><p class="name">Full living room set + 2 chairs + tables</p><span class="view">View details →</span></div></a><a class="best-card" href="../p/wmr-013.html" aria-label="Luxury gold wall mirror"><div class="pic"><span class="code-badge">WMR-013</span><img src="../img/p/wmr-013-1.webp" alt="Luxury gold wall mirror" loading="lazy"></div><div class="info"><span class="cat">Mirrors</span><p class="name">Luxury gold wall mirror</p><span class="view">View details →</span></div></a></div>
+<div class="best-slider-wrap"><div class="best-slider" id="bestSlider"><a class="best-card" href="p/wdt-007.html"><div class="pic"><span class="code-badge">WDT-007</span><span class="lux-tag">✦ LUXURY</span><img src="../img/p/wdt-007-1.webp" alt="Cream HKC Oval Dining Set · 8 Chairs" loading="lazy"></div><div class="info"><span class="cat">Dining Tables</span><p class="name">Cream HKC Oval Dining Set · 8 Chairs</p><span class="view">See details →</span></div></a><a class="best-card" href="p/wlb-001.html"><div class="pic"><span class="code-badge">WLB-001</span><span class="lux-tag">✦ LUXURY</span><img src="../img/wood/WLB-001_HIRA/WLB-001_HIRA_p51.jpg" alt="HIRA Bedroom — Luxury Premium" loading="lazy"></div><div class="info"><span class="cat">Luxury Bedroom</span><p class="name">HIRA Bedroom — Luxury Premium</p><span class="view">See details →</span></div></a><a class="best-card" href="p/wcn-001.html"><div class="pic"><span class="code-badge">WCN-001</span><span class="lux-tag">✦ LUXURY</span><img src="../img/p/wcn-001-1.webp" alt="Golden Vase Console" loading="lazy"></div><div class="info"><span class="cat">Consoles & Mirrors</span><p class="name">Golden Vase Console</p><span class="view">See details →</span></div></a><a class="best-card" href="p/wst-013.html"><div class="pic"><span class="code-badge">WST-013</span><span class="lux-tag">✦ LUXURY</span><img src="../img/p/wst-013-1.webp" alt="Full Cream Velvet Living Set + 2 Chairs" loading="lazy"></div><div class="info"><span class="cat">Seating Sets</span><p class="name">Full Cream Velvet Living Set + 2 Chairs</p><span class="view">See details →</span></div></a><a class="best-card" href="p/wb-035.html"><div class="pic"><span class="code-badge">WB-035</span><span class="lux-tag">✦ LUXURY</span><img src="../img/wood/WB-035_ANKA/WB-035_ANKA_p53.jpg" alt="ANKA Bedroom — Icon Series" loading="lazy"></div><div class="info"><span class="cat">Bedroom</span><p class="name">ANKA Bedroom — Icon Series</p><span class="view">See details →</span></div></a><a class="best-card" href="p/wtv-001.html"><div class="pic"><span class="code-badge">WTV-001</span><span class="lux-tag">✦ LUXURY</span><img src="../img/p/wtv-001-1.webp" alt="Luxury TV Unit · Decorative LED Screen" loading="lazy"></div><div class="info"><span class="cat">TV Units</span><p class="name">Luxury TV Unit · Decorative LED Screen</p><span class="view">See details →</span></div></a><a class="best-card" href="p/wmr-013.html"><div class="pic"><span class="code-badge">WMR-013</span><span class="lux-tag">✦ LUXURY</span><img src="../img/p/wmr-013-1.webp" alt="Luxury Golden Wall Mirror" loading="lazy"></div><div class="info"><span class="cat">Mirrors</span><p class="name">Luxury Golden Wall Mirror</p><span class="view">See details →</span></div></a><a class="best-card" href="p/wlb-005.html"><div class="pic"><span class="code-badge">WLB-005</span><span class="lux-tag">✦ LUXURY</span><img src="../img/wood/WLB-005_FENDI/WLB-005_FENDI_p40.jpg" alt="FENDI Bedroom — Luxury Series" loading="lazy"></div><div class="info"><span class="cat">Luxury Bedroom</span><p class="name">FENDI Bedroom — Luxury Series</p><span class="view">See details →</span></div></a><a class="best-card" href="p/wtb1-017.html"><div class="pic"><span class="code-badge">WTB1-017</span><span class="lux-tag">✦ LUXURY</span><img src="../img/p/wtb1-017-1.webp" alt="Artistic Organ-Column Coffee Table" loading="lazy"></div><div class="info"><span class="cat">Coffee Tables</span><p class="name">Artistic Organ-Column Coffee Table</p><span class="view">See details →</span></div></a><a class="best-card" href="p/wst-002.html"><div class="pic"><span class="code-badge">WST-002</span><span class="lux-tag">✦ LUXURY</span><img src="../img/p/wst-002-1.webp" alt="Scalloped Velvet Seating Set + Gold Coffee Table" loading="lazy"></div><div class="info"><span class="cat">Seating Sets</span><p class="name">Scalloped Velvet Seating Set + Gold Coffee Table</p><span class="view">See details →</span></div></a></div></div>
 </div>
+<script>(function(){
+  var s=document.getElementById('bestSlider'),p=document.getElementById('bestPrev'),n=document.getElementById('bestNext');
+  if(!s||!p||!n)return;
+  function step(){return Math.round(s.clientWidth*.75);}
+  p.addEventListener('click',function(){s.scrollBy({left:document.dir==='rtl'?step():-step(),behavior:'smooth'});});
+  n.addEventListener('click',function(){s.scrollBy({left:document.dir==='rtl'?-step():step(),behavior:'smooth'});});
+  function upd(){var max=s.scrollWidth-s.clientWidth-2;p.disabled=s.scrollLeft<=2;n.disabled=s.scrollLeft>=max;}
+  s.addEventListener('scroll',upd);window.addEventListener('resize',upd);upd();
+})();</script>
 </section>
 <!-- ============ SHIPPING MAP (animated) ============ -->
 <section class="hp-ship">

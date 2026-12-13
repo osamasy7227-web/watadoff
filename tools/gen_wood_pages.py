@@ -267,16 +267,21 @@ def product_page(p, lang):
     # Localized descriptions
     if lang == "ar":
         back_cat = {"WB": "غرف نوم", "WD": "غرف طعام", "WLB": "غرف نوم فاخرة", "WLD": "غرف طعام فاخرة"}[cat]
-        back_href = f"../wood.html#{cat}"
-        intro = f'{name} — من كتالوج 2026، تصميم تركي راقٍ. من مجموعة {back_cat} الخشبية الفاخرة من WATAD. مصنوعة في أعرق معامل إسطنبول بأعلى معايير الجودة.'
+        from wood_data import SERIES as _SERIES
+        series_key = p.get("series","")
+        series_name_ar = _SERIES[series_key]["ar"] if series_key in _SERIES else ""
+        back_href = f"../wood.html#{series_key}" if series_key else f"../wood.html#{cat}"
+        intro = f'{name} — من كتالوج 2026، تصميم تركي راقٍ. من {series_name_ar} ضمن مجموعة WATAD. مصنوعة في أعرق معامل إسطنبول بأعلى معايير الجودة.'
         if "فاخرة" in name:
             intro += f' تشطيبات لك بانيل ممتازة، تفاصيل راقية، ومقاسات مناسبة للغرف الفسيحة.'
         feats_list = [
+            f"السلسلة: {series_name_ar}" if series_name_ar else None,
             f"الفئة: {back_cat}",
             f"اللون / الطلاء: {finish}",
             f"الاسم التركي: {p['name_tr']}",
             ui["designed_in"],
         ]
+        feats_list = [x for x in feats_list if x]
         desc_long = f"{intro}"
         back_label = f"← رجوع إلى {back_cat}"
         hero_alt_template = f'{name} {code} – WATAD'
@@ -284,32 +289,42 @@ def product_page(p, lang):
         meta_desc = f"{name} — طقم خشبي تركي فاخر من مجموعة WATAD 2026. تصميم {p['name_tr']} بتشطيب {finish}. مصنوع في إسطنبول."
     elif lang == "tr":
         back_cat = {"WB": "Yatak Odaları", "WD": "Yemek Odaları", "WLB": "Lüks Yatak Odaları", "WLD": "Lüks Yemek Odaları"}[cat]
-        back_href = f"../wood.html#{cat}"
-        intro = f'{name} — 2026 kataloğundan, şık Türk tasarımı. WATAD lüks ahşap {back_cat} koleksiyonundan. İstanbul\'un seçkin atölyelerinde en yüksek kalite standartlarında üretildi.'
+        from wood_data import SERIES as _SERIES
+        series_key = p.get("series","")
+        series_name_tr = _SERIES[series_key]["tr"] if series_key in _SERIES else ""
+        back_href = f"../wood.html#{series_key}" if series_key else f"../wood.html#{cat}"
+        intro = f'{name} — 2026 kataloğundan, şık Türk tasarımı. WATAD koleksiyonundan {series_name_tr}. İstanbul\'un seçkin atölyelerinde en yüksek kalite standartlarında üretildi.'
         if "Lüks" in name:
             intro += f' Üstün lak panel kaplamalar, zarif detaylar ve geniş odalar için uygun ölçüler.'
         feats_list = [
+            f"Seri: {series_name_tr}" if series_name_tr else None,
             f"Kategori: {back_cat}",
             f"Renk / Kaplama: {finish}",
             f"Türkçe İsim: {p['name_tr']}",
             ui["designed_in"],
         ]
+        feats_list = [x for x in feats_list if x]
         back_label = f"← {back_cat}'ye Dön"
         hero_alt_template = f'{name} {code} – WATAD'
         title = f"{name} ({code}) | WATAD"
         meta_desc = f"{name} — WATAD 2026 koleksiyonundan lüks Türk ahşap takım. {p['name_tr']} tasarımı, {finish} kaplama. İstanbul üretimi."
     else:
         back_cat = {"WB": "Bedrooms", "WD": "Dining Rooms", "WLB": "Luxury Bedrooms", "WLD": "Luxury Dining Rooms"}[cat]
-        back_href = f"../wood.html#{cat}"
-        intro = f'{name} — from the 2026 catalog, a refined Turkish design. Part of the WATAD luxury wood {back_cat.lower()} collection. Crafted in Istanbul\'s finest workshops to the highest quality standards.'
+        from wood_data import SERIES as _SERIES
+        series_key = p.get("series","")
+        series_name_en = _SERIES[series_key]["en"] if series_key in _SERIES else ""
+        back_href = f"../wood.html#{series_key}" if series_key else f"../wood.html#{cat}"
+        intro = f'{name} — from the 2026 catalog, a refined Turkish design. Part of the WATAD collection {series_name_en}. Crafted in Istanbul\'s finest workshops to the highest quality standards.'
         if "Luxury" in name:
             intro += f' Premium lacquer panel finishes, refined detailing, and sizes suited to spacious rooms.'
         feats_list = [
+            f"Series: {series_name_en}" if series_name_en else None,
             f"Category: {back_cat}",
             f"Color / Finish: {finish}",
             f"Turkish Name: {p['name_tr']}",
             ui["designed_in"],
         ]
+        feats_list = [x for x in feats_list if x]
         back_label = f"← Back to {back_cat}"
         hero_alt_template = f'{name} {code} – WATAD'
         title = f"{name} ({code}) | WATAD"

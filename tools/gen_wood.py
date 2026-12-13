@@ -116,10 +116,13 @@ def header_block(lang, cur_page, path_prefix=""):
             ("عربات تقديم", "c/trolleys.html"),
         ]
         wood_subs = [
-            ("غرف نوم", "wood.html#WB"),
-            ("غرف طعام", "wood.html#WD"),
-            ("غرف نوم فاخرة", "wood.html#WLB"),
-            ("غرف طعام فاخرة", "wood.html#WLD"),
+            ("سلسلة الطبيعة", "wood.html#DOGA"),
+            ("سلسلة لوكس بريميوم", "wood.html#LUXURY_PREMIUM"),
+            ("سلسلة Grand", "wood.html#GRAND"),
+            ("سلسلة Deluxe", "wood.html#DELUXE"),
+            ("سلسلة Luxury", "wood.html#LUXURY"),
+            ("سلسلة Icon", "wood.html#ICON"),
+            ("سلسلة Young — غرف شباب", "wood.html#YOUNG"),
         ]
     elif lang == "tr":
         metal_subs = [
@@ -138,10 +141,13 @@ def header_block(lang, cur_page, path_prefix=""):
             ("Servis Arabaları", "c/trolleys.html"),
         ]
         wood_subs = [
-            ("Yatak Odaları", "wood.html#WB"),
-            ("Yemek Odaları", "wood.html#WD"),
-            ("Lüks Yatak Odaları", "wood.html#WLB"),
-            ("Lüks Yemek Odaları", "wood.html#WLD"),
+            ("Doğa Serisi", "wood.html#DOGA"),
+            ("Luxury Premium Serisi", "wood.html#LUXURY_PREMIUM"),
+            ("Grand Serisi", "wood.html#GRAND"),
+            ("Deluxe Serisi", "wood.html#DELUXE"),
+            ("Luxury Serisi", "wood.html#LUXURY"),
+            ("Icon Serisi", "wood.html#ICON"),
+            ("Young Serisi - Genç Odaları", "wood.html#YOUNG"),
         ]
     else:  # en
         metal_subs = [
@@ -160,10 +166,13 @@ def header_block(lang, cur_page, path_prefix=""):
             ("Service Trolleys", "c/trolleys.html"),
         ]
         wood_subs = [
-            ("Bedrooms", "wood.html#WB"),
-            ("Dining Rooms", "wood.html#WD"),
-            ("Luxury Bedrooms", "wood.html#WLB"),
-            ("Luxury Dining Rooms", "wood.html#WLD"),
+            ("Doga Series", "wood.html#DOGA"),
+            ("Luxury Premium Series", "wood.html#LUXURY_PREMIUM"),
+            ("Grand Series", "wood.html#GRAND"),
+            ("Deluxe Series", "wood.html#DELUXE"),
+            ("Luxury Series", "wood.html#LUXURY"),
+            ("Icon Series", "wood.html#ICON"),
+            ("Young Series - Youth Rooms", "wood.html#YOUNG"),
         ]
 
     # Build dropdown items HTML
@@ -278,7 +287,8 @@ def product_card(p, lang, path_prefix=""):
     aria_details = f'{ui["details"]} {code}'
     alt_text = f'{name} {code} – WATAD'
 
-    return f'''<article class="card" data-reveal data-cat="{cat}" data-code="{code}">
+    series = p.get("series","")
+    return f'''<article class="card" data-reveal data-cat="{cat}" data-series="{series}" data-code="{code}">
 <span class="code-badge" dir="ltr">{code}</span>
 <button class="add-btn" type="button" data-addopts="{code}" aria-label="{aria_add}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button>
 <a class="pic" href="{pd_url}" aria-label="{aria_details}"><img src="{first_img}" alt="{alt_text}" loading="lazy" width="600" height="750"><img class="alt" src="{second_img}" alt="" loading="lazy" aria-hidden="true"></a>
@@ -301,10 +311,11 @@ def generate_wood_page(lang):
     # Header
     header = header_block(lang, "wood", path_prefix="")  # Use relative paths for list pages
 
-    # Filter chips: الكل + 4 categories
+    # Filter chips: الكل + 7 series (DOGA, LUXURY_PREMIUM, GRAND, DELUXE, LUXURY, ICON, YOUNG)
+    from wood_data import SERIES, SERIES_ORDER
     chips = [f'<button class="chip on" data-f="">{ui["all"]}</button>']
-    for ckey in ["WB", "WD", "WLB", "WLD"]:
-        chips.append(f'<button class="chip" data-f="{ckey}">{CATS[ckey][lang]}</button>')
+    for skey in SERIES_ORDER:
+        chips.append(f'<button class="chip" data-f="{skey}">{SERIES[skey][lang]}</button>')
     chips_html = "".join(chips)
 
     # Product cards
@@ -361,7 +372,7 @@ def generate_wood_page(lang):
 <dialog id="cart" class="cart"></dialog>
 <script>window.UI={ui_js};
 window.P={p_json};
-// Simple hash-based filter (#WB, #WD, #WLB, #WLD)
+// Hash-based filter (series: #DOGA, #GRAND, #DELUXE, #LUXURY, #ICON, #YOUNG, #LUXURY_PREMIUM)
 (function(){{
   function applyHash(){{
     var h=location.hash.replace('#','').toUpperCase();
@@ -371,14 +382,14 @@ window.P={p_json};
       document.querySelectorAll('.chip').forEach(function(c){{c.classList.remove('on');}});
       btn.classList.add('on');
       document.querySelectorAll('.card').forEach(function(c){{
-        c.style.display=(c.dataset.cat===h)?'':'none';
+        c.style.display=(c.dataset.series===h)?'':'none';
       }});
     }}
   }}
   window.addEventListener('hashchange',applyHash);
   document.addEventListener('DOMContentLoaded',applyHash);
 }})();
-// Chip filter
+// Chip filter (by series)
 document.addEventListener('click',function(e){{
   var chip=e.target.closest('.chip');
   if(!chip) return;
@@ -387,7 +398,7 @@ document.addEventListener('click',function(e){{
   chip.classList.add('on');
   var any=false;
   document.querySelectorAll('.card').forEach(function(c){{
-    var show=(!f)||(c.dataset.cat===f);
+    var show=(!f)||(c.dataset.series===f);
     c.style.display=show?'':'none';
     if(show) any=true;
   }});

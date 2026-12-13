@@ -204,6 +204,31 @@ async function furOrdersList(request, env, url) {
   return jsonResp({ orders: list }, 200, CORS);
 }
 
+// Full product catalog for the furniture invoicing system
+async function furCatalog(request, env, url) {
+  const key = url.searchParams.get('key') || '';
+  if (!env.FUR_KEY || key !== env.FUR_KEY) return jsonResp({ error: 'unauthorized' }, 401, CORS);
+  try {
+    const r = await env.ASSETS.fetch(new Request('https://watadlux.com/collections.html'));
+    if (!r.ok) return jsonResp({ error: 'collections.html not reachable' }, 500, CORS);
+    const html = await r.text();
+    const m = html.match(/window\.P\s*=\s*(\[[\s\S]*?\]);/);
+    if (!m) return jsonResp({ error: 'window.P not found' }, 500, CORS);
+    const P = JSON.parse(m[1]);
+    const products = P.map(p => ({
+      code: p.code,
+      name: p.name || '',
+      cat: p.cat || '',
+      img: (p.imgs && p.imgs[0]) ? p.imgs[0] : '',
+      priceUsd: Number(p.priceUsd) || 0,
+      priceUsdPkg: Number(p.priceUsdPkg) || 0
+    }));
+    return jsonResp({ products, count: products.length, generatedAt: new Date().toISOString() }, 200, CORS);
+  } catch (e) {
+    return jsonResp({ error: String(e.message || e) }, 500, CORS);
+  }
+}
+
 async function furOrderDetails(request, env, url, id) {
   const key = url.searchParams.get('key') || '';
   if (!env.FUR_KEY || key !== env.FUR_KEY) return jsonResp({ error: 'unauthorized' }, 401, CORS);
@@ -513,6 +538,11 @@ export default {
     if (p === '/api/fur/orders') {
       if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
       if (m === 'GET') return furOrdersList(request, env, url);
+      return jsonResp({ error: 'method not allowed' }, 405, CORS);
+    }
+    if (p === '/api/fur/catalog') {
+      if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+      if (m === 'GET') return furCatalog(request, env, url);
       return jsonResp({ error: 'method not allowed' }, 405, CORS);
     }
     match = p.match(/^\/api\/fur\/order\/([a-z0-9]{3,12})$/);

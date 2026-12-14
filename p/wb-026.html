@@ -125,5 +125,18 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <script src="../assets/app.js?v=20261214a1" defer></script>
-</body>
+<script>(function(){
+var b=document.querySelector(".cta-add");if(!b)return;
+b.addEventListener("click",function(){
+  var code=b.dataset.addopts,name=b.dataset.name,img=b.dataset.img,added=b.dataset.added;
+  var KEY="watad-order",cart;
+  try{cart=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){cart=[];}
+  var ex=cart.find(function(i){return i.code===code&&i.photo===0;});
+  if(ex)ex.qty++;else cart.push({code:code,name:name,img:img,photo:0,qty:1,note:""});
+  try{localStorage.setItem(KEY,JSON.stringify(cart));}catch(e){}
+  try{if(window.fbq)fbq("track","AddToCart",{content_ids:[code],content_type:"product"});}catch(e){}
+  var o=b.textContent;b.textContent=added;b.disabled=true;
+  setTimeout(function(){b.textContent=o;b.disabled=false;},1300);
+});
+})();</script></body>
 </html>

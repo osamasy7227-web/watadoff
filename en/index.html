@@ -246,80 +246,37 @@ html[dir="rtl"] .hero-new .slides::after{background:linear-gradient(to left,rgba
 </div>
 </section>
 <!-- ============ 3 BIG BANNERS ============ -->
-<section class="hp-banners">
+<section class="hp-cats">
 <style>
-.hp-banners{padding:40px 0 20px;background:#faf7f0}
-.hp-banners .wrap-b{max-width:1400px;margin:0 auto;padding:0 20px}
-.hp-banners .head-b{text-align:center;margin-bottom:32px}
-.hp-banners .head-b .kicker{font-size:11px;letter-spacing:5px;color:#b8945a;font-weight:700;margin-bottom:8px;text-transform:uppercase}
-.hp-banners .head-b h2{font-size:32px;font-weight:800;color:#1a1510;margin:0;letter-spacing:-.5px}
-.hp-banners .grid-b{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.hp-ban{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:16px;display:block;text-decoration:none;color:#fff}
-.hp-ban img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.hp-ban:hover img{transform:scale(1.06)}
-.hp-ban .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,0) 100%)}
-.hp-ban .txt{position:absolute;bottom:0;right:0;left:0;padding:28px 22px 24px}
-.hp-ban .num{font-family:'Times New Roman',serif;font-size:13px;color:#d4a855;letter-spacing:3px;margin-bottom:8px;display:block}
-.hp-ban h3{font-size:30px;font-weight:800;line-height:1;margin:0 0 10px;letter-spacing:-.5px;color:#fff}
-.hp-ban p{font-size:13px;opacity:.9;margin:0 0 14px;line-height:1.4;color:#f5f0e5}
-.hp-ban .cta-b{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;backdrop-filter:blur(8px)}
-@media(max-width:640px){
-  .hp-banners{padding:30px 0 10px}
-  .hp-banners .head-b{margin-bottom:22px}
-  .hp-banners .head-b h2{font-size:24px}
-  .hp-banners .grid-b{grid-template-columns:1fr;gap:12px}
-  .hp-ban{aspect-ratio:16/10;border-radius:14px}
-  .hp-ban h3{font-size:26px}
-  .hp-ban p{font-size:12.5px;margin-bottom:12px}
-  .hp-ban .txt{padding:22px 20px 20px}
-}
-@media(min-width:641px) and (max-width:1100px){
-  .hp-banners .grid-b{grid-template-columns:1fr 1fr 1fr;gap:12px}
-  .hp-ban{aspect-ratio:3/4}
-  .hp-ban h3{font-size:22px}
-  .hp-ban p{font-size:12px;margin-bottom:10px}
-  .hp-ban .cta-b{font-size:11px;padding:7px 14px}
-  .hp-ban .txt{padding:20px 16px 18px}
-}
+.hp-cats{padding:50px 0;background:#fff}
+.hp-cats .wrap-cat{max-width:1400px;margin:0 auto;padding:0 20px}
+.hp-cats .head-cat{text-align:center;margin-bottom:28px}
+.hp-cats .head-cat .kicker{font-size:11px;letter-spacing:5px;color:#b8945a;font-weight:700;margin-bottom:8px;text-transform:uppercase}
+.hp-cats .head-cat h2{font-size:28px;font-weight:800;color:#1a1510;margin:0;letter-spacing:-.5px}
+.cat-slider-wrap{position:relative}
+.cat-slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat-slider::-webkit-scrollbar{display:none}
+.cat-chip{flex:0 0 140px;height:140px;background:#fff;border:1px solid #ece5d4;border-radius:22px;box-shadow:0 2px 10px rgba(26,21,16,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#1a1510;scroll-snap-align:start;transition:transform .25s,box-shadow .25s,border-color .25s;padding:12px 10px}
+.cat-chip:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(26,21,16,.14);border-color:#d4a855}
+.cat-chip .ico{font-size:32px;line-height:1}
+.cat-chip .name{font-size:13px;font-weight:600;text-align:center;line-height:1.3;color:#1a1510}
+.cat-arrow{position:absolute;top:calc(50% - 4px);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #e5e5e5;z-index:5;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:#1a1510;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.08);padding:0;transition:background .2s,color .2s,border-color .2s,transform .2s,opacity .2s}
+.cat-arrow:hover{background:#1a1510;color:#fff;border-color:#1a1510;transform:translateY(-50%) scale(1.08)}
+.cat-arrow:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+.cat-arrow.prev{inset-inline-start:-16px}
+.cat-arrow.next{inset-inline-end:-16px}
+@media(max-width:860px){.cat-arrow{display:none}.cat-chip{flex:0 0 120px;height:120px;border-radius:18px}.cat-chip .ico{font-size:28px}.cat-chip .name{font-size:12px}}
+@media(max-width:640px){.hp-cats{padding:36px 0}.hp-cats .head-cat h2{font-size:22px}}
 </style>
-<div class="wrap-b">
-  <div class="head-b">
-    <div class="kicker">Three main collections</div>
-    <h2>What we sell</h2>
-  </div>
-  <div class="grid-b">
-    <a class="hp-ban" href="collections.html">
-      <img src="../img/hero/hero-2.webp" alt="Metal Furniture" loading="lazy">
-      <div class="shade"></div>
-      <div class="txt">
-        <span class="num">— 01</span>
-        <h3>Metal<br>Furniture</h3>
-        <p>Dining tables, consoles, seating sets, mirrors and decor.</p>
-        <span class="cta-b">Browse 100+ pieces ←</span>
-      </div>
-    </a>
-    <a class="hp-ban" href="wood.html">
-      <img src="../img/hero/hero-8.webp" alt="Wood Furniture" loading="lazy">
-      <div class="shade"></div>
-      <div class="txt">
-        <span class="num">— 02</span>
-        <h3>Wood<br>Furniture</h3>
-        <p>7 series · Bedrooms and dining rooms from Turkey's finest factories.</p>
-        <span class="cta-b">Browse 84 pieces ←</span>
-      </div>
-    </a>
-    <a class="hp-ban" href="packages.html">
-      <img src="../img/hero/hero-5.webp" alt="Golden Packages" loading="lazy">
-      <div class="shade"></div>
-      <div class="txt">
-        <span class="num">— 03</span>
-        <h3>Golden<br>Packages ✨</h3>
-        <p>Ready packages at competitive prices · save up to 17.6%.</p>
-        <span class="cta-b">See all packages ←</span>
-      </div>
-    </a>
-  </div>
+<div class="wrap-cat">
+<div class="head-cat"><div class="kicker">17 categories · pick what interests you</div><h2>Explore Our Categories</h2></div>
+<div class="cat-slider-wrap">
+<button type="button" class="cat-arrow prev" id="catPrev" aria-label="السابق">‹</button>
+<button type="button" class="cat-arrow next" id="catNext" aria-label="التالي">›</button>
+<div class="cat-slider" id="catSlider"><a class="cat-chip" href="c/dining-tables.html"><span class="ico">🍽️</span><span class="name">Dining Tables</span></a><a class="cat-chip" href="c/coffee-side-tables.html"><span class="ico">☕</span><span class="name">Coffee Tables</span></a><a class="cat-chip" href="c/seating-sets.html"><span class="ico">🛋️</span><span class="name">Seating Sets</span></a><a class="cat-chip" href="c/consoles.html"><span class="ico">🏺</span><span class="name">Consoles & Mirrors</span></a><a class="cat-chip" href="c/mirrors.html"><span class="ico">🪞</span><span class="name">Mirrors</span></a><a class="cat-chip" href="c/tv-units.html"><span class="ico">📺</span><span class="name">TV Units</span></a><a class="cat-chip" href="c/chairs.html"><span class="ico">🪑</span><span class="name">Chairs</span></a><a class="cat-chip" href="c/clocks.html"><span class="ico">🕰️</span><span class="name">Clocks</span></a><a class="cat-chip" href="c/trolleys.html"><span class="ico">🛍️</span><span class="name">Serving Trolleys</span></a><a class="cat-chip" href="c/swings.html"><span class="ico">🌙</span><span class="name">Swings</span></a><a class="cat-chip" href="c/decor.html"><span class="ico">✨</span><span class="name">Decor & Accessories</span></a><a class="cat-chip" href="c/shelves.html"><span class="ico">📚</span><span class="name">Shelves & Libraries</span></a><a class="cat-chip" href="c/lighting.html"><span class="ico">💡</span><span class="name">Lighting</span></a><a class="cat-chip" href="../wood.html#b"><span class="ico">🛏️</span><span class="name">Bedrooms</span></a><a class="cat-chip" href="../wood.html#d"><span class="ico">🍴</span><span class="name">Dining Rooms</span></a><a class="cat-chip" href="../wood.html#lb"><span class="ico">👑</span><span class="name">Luxury Bedrooms</span></a><a class="cat-chip" href="../wood.html#ld"><span class="ico">🥂</span><span class="name">Luxury Dining</span></a></div>
 </div>
+</div>
+<script>(function(){var s=document.getElementById('catSlider'),p=document.getElementById('catPrev'),n=document.getElementById('catNext');if(!s||!p||!n)return;function step(){return Math.round(s.clientWidth*.75);}var sign=getComputedStyle(s).direction==='rtl'?-1:1;p.addEventListener('click',function(){s.scrollBy({left:-sign*step(),behavior:'smooth'});});n.addEventListener('click',function(){s.scrollBy({left:sign*step(),behavior:'smooth'});});function upd(){var max=s.scrollWidth-s.clientWidth-2;var pos=Math.abs(s.scrollLeft);p.disabled=pos<=2;n.disabled=pos>=max;}s.addEventListener('scroll',upd);window.addEventListener('resize',upd);upd();})();</script>
 </section>
 <!-- ============ 7 COLLECTIONS ============ -->
 <section class="hp-colls">

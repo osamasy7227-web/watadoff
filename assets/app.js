@@ -10,6 +10,32 @@ document.addEventListener('contextmenu', e => {
 document.addEventListener('dragstart', e => {
   if (e.target.tagName === 'IMG') e.preventDefault();
 }, { capture: true });
+// Extended image protection: block save/view-source/devtools shortcuts
+document.addEventListener('keydown', function(e){
+  var k = e.key, c = e.ctrlKey || e.metaKey;
+  // F12 (devtools)
+  if (k === 'F12') { e.preventDefault(); return false; }
+  // Ctrl+S (save), Ctrl+U (view-source), Ctrl+P (print)
+  if (c && (k === 's' || k === 'S' || k === 'u' || k === 'U' || k === 'p' || k === 'P')) {
+    e.preventDefault(); return false;
+  }
+  // Ctrl+Shift+I / J / C (devtools)
+  if (c && e.shiftKey && (k === 'I' || k === 'J' || k === 'C' || k === 'i' || k === 'j' || k === 'c')) {
+    e.preventDefault(); return false;
+  }
+}, { capture: true });
+// Block copy of image content
+document.addEventListener('copy', function(e){
+  if (e.target && (e.target.tagName === 'IMG' || (document.getSelection && document.getSelection().toString() === ''))) {
+    // Only block when selection is empty (image copy) or target is img
+    if (e.target.tagName === 'IMG') { e.preventDefault(); }
+  }
+}, { capture: true });
+// Block touchstart long-press selection on iOS images (extra belt)
+document.addEventListener('touchstart', function(e){
+  if (e.target && e.target.tagName === 'IMG') { e.target.style.webkitTouchCallout = 'none'; }
+}, { passive: true });
+
 
 // mobile menu
 const bg = document.querySelector('.burger'), nav = document.getElementById('nav');
@@ -668,4 +694,42 @@ document.querySelectorAll('.hslide').forEach(h => {
   }else{
     initSliders();
   }
+})();
+
+// Add WATAD watermark to every product image (parent gets .img-wm; CSS draws mark)
+(function(){
+  function skipSrc(src){
+    if(!src) return true;
+    return src.indexOf('brand/')>-1 || src.indexOf('favicon')>-1 || src.indexOf('og.jpg')>-1 || /\.svg($|\?)/.test(src);
+  }
+  function skipClass(img){
+    if(img.classList.contains('logo-img')) return true;
+    if(img.classList.contains('nav-ico')) return true;
+    if(img.classList.contains('dcat-ico')) return true;
+    return false;
+  }
+  function markAll(){
+    document.querySelectorAll('img').forEach(function(img){
+      if(skipClass(img)) return;
+      if(skipSrc(img.currentSrc||img.src||img.getAttribute('src'))) return;
+      var p=img.parentElement;
+      if(!p) return;
+      // skip if already marked higher up
+      if(p.closest('.img-wm')) return;
+      p.classList.add('img-wm');
+    });
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',markAll);
+  }else{
+    markAll();
+  }
+  // Mark images added later (dialogs, dynamic content)
+  var mo=new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      if(muts[i].addedNodes.length){ markAll(); return; }
+    }
+  });
+  if(document.body) mo.observe(document.body,{childList:true,subtree:true});
+  else document.addEventListener('DOMContentLoaded',function(){mo.observe(document.body,{childList:true,subtree:true});});
 })();

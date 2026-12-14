@@ -9,7 +9,7 @@ LAYOUT: dark hero and bands, stone product grids, gold reserved for actions.
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--st);color:var(--ink);font:400 16px/1.7 "Readex Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:auto}
+img{display:block;max-width:100%;-webkit-user-drag:none;-moz-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 img[src*="/img/p/"],img[src*="/img/products/"]{-webkit-touch-callout:none;-webkit-user-select:none}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-weight:300;margin:0;line-height:1.15;text-wrap:balance}
@@ -836,3 +836,30 @@ body{background:var(--st)}
 .pic.pic-sl .pic-sl-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
 .pic.pic-sl .pic-sl-img.on{opacity:1}
 /* === end slider === */
+
+/* === WATAD watermark on all product images === */
+.img-wm{position:relative}
+.img-wm::after{
+  content:'WATAD';
+  position:absolute;
+  bottom:10px;
+  right:14px;
+  z-index:5;
+  color:rgba(255,255,255,.65);
+  font-family:'Urbanist','IBM Plex Sans Arabic',sans-serif;
+  font-weight:800;
+  font-size:14px;
+  letter-spacing:3px;
+  text-shadow:0 1px 4px rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.35);
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+/* bigger watermark on large product-page images */
+.pgal-item.img-wm::after,.pgal .img-wm::after,.hero .img-wm::after{
+  font-size:16px;
+  letter-spacing:4px;
+  bottom:14px;
+  right:18px;
+}
+/* === end watermark === */

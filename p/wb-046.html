@@ -41,7 +41,8 @@ document.addEventListener('DOMContentLoaded',function(){
 .pdet .pcode{opacity:.6;font-size:14px;letter-spacing:.5px;margin-bottom:24px;font-family:monospace}
 .pdet .pgal{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:12px;margin:16px 0}
 .pdet .pgal-item{margin:0;border-radius:12px;overflow:hidden;background:#f5f1e8}
-.pdet .pgal-item img{width:100%;height:auto;display:block}
+.pdet .pgal-item{aspect-ratio:4/5;position:relative}
+.pdet .pgal-item img{width:100%;height:100%;object-fit:cover;display:block}
 .pdet h2{font-size:20px;margin:28px 0 12px}
 .pdet p.intro{line-height:1.7;font-size:16px;color:#333;white-space:pre-wrap}
 .pdet .feats{padding-right:20px;line-height:1.9}

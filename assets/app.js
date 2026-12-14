@@ -646,3 +646,26 @@ document.querySelectorAll('.hslide').forEach(h => {
     });
   });
 })();
+
+/* WSF/WLC pic slider: rotate images in .pic.pic-sl every 2.8s */
+(function(){
+  function initSliders(){
+    document.querySelectorAll('.pic.pic-sl').forEach(function(pic){
+      if(pic.dataset.slInit)return;
+      pic.dataset.slInit='1';
+      var imgs=pic.querySelectorAll('.pic-sl-img');
+      if(imgs.length<=1)return;
+      var i=0;
+      setInterval(function(){
+        imgs[i].classList.remove('on');
+        i=(i+1)%imgs.length;
+        imgs[i].classList.add('on');
+      },2800);
+    });
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',initSliders);
+  }else{
+    initSliders();
+  }
+})();

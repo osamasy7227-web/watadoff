@@ -769,7 +769,7 @@ window.P=[{"code": "WB-001", "cat": "Bedrooms", "name": "ORKIDE Bedroom", "imgs"
       var allChip = document.querySelector('.chip[data-f=""]');
       if (allChip) allChip.classList.add('on');
       document.querySelectorAll('.card').forEach(function(c){
-        c.style.display=(c.dataset.cat===cat)?'':'none';
+        c.hidden=(c.dataset.cat!==cat);
       });
       return;
     }
@@ -779,7 +779,7 @@ window.P=[{"code": "WB-001", "cat": "Bedrooms", "name": "ORKIDE Bedroom", "imgs"
       document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
       btn.classList.add('on');
       document.querySelectorAll('.card').forEach(function(c){
-        c.style.display=(c.dataset.series===h)?'':'none';
+        c.hidden=(c.dataset.series!==h);
       });
     }
   }
@@ -795,8 +795,7 @@ document.addEventListener('click',function(e){
   chip.classList.add('on');
   var any=false;
   document.querySelectorAll('.card').forEach(function(c){
-    var show=(!f)||(c.dataset.series===f);
-    c.style.display=show?'':'none';
+    var show=(!f)||(c.dataset.series===f);c.hidden=!show;
     if(show) any=true;
   });
   var emp=document.querySelector('.empty');
@@ -810,8 +809,7 @@ document.addEventListener('input',function(e){
   var q=e.target.value.trim().toUpperCase();
   var any=false;
   document.querySelectorAll('.card').forEach(function(c){
-    var show=!q||(c.dataset.code.indexOf(q)!==-1);
-    c.style.display=show?'':'none';
+    var show=!q||(c.dataset.code.indexOf(q)!==-1);c.hidden=!show;
     if(show) any=true;
   });
   var emp=document.querySelector('.empty');

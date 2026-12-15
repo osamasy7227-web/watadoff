@@ -844,8 +844,8 @@ body.wood .card .pic .pic-sl-img,body.wood .card .pic img{object-fit:cover}
 /* === Product Gallery v2 (main + thumbnails) === */
 .pgal2{margin:20px 0;max-width:960px}
 .pgal2[data-orient="landscape"]{display:flex;flex-direction:column;gap:12px}
-.pgal2[data-orient="portrait"],.pgal2[data-orient="square"]{display:grid;grid-template-columns:1fr 100px;gap:14px;align-items:start}
-[dir="ltr"] .pgal2[data-orient="portrait"],[dir="ltr"] .pgal2[data-orient="square"]{grid-template-columns:100px 1fr}
+.pgal2[data-orient="portrait"],.pgal2[data-orient="square"]{display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:start}
+
 .pgal-main{aspect-ratio:3/2;background:#f5f1e8;overflow:hidden;border-radius:12px;position:relative;cursor:pointer}
 .pgal2[data-orient="portrait"] .pgal-main{aspect-ratio:3/4}
 .pgal2[data-orient="square"] .pgal-main{aspect-ratio:1}

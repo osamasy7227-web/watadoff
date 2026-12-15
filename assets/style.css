@@ -837,29 +837,3 @@ body{background:var(--st)}
 .pic.pic-sl .pic-sl-img.on{opacity:1}
 /* === end slider === */
 
-/* === WATAD watermark on all product images === */
-.img-wm{position:relative}
-.img-wm::after{
-  content:'WATAD';
-  position:absolute;
-  bottom:10px;
-  right:14px;
-  z-index:5;
-  color:rgba(255,255,255,.65);
-  font-family:'Urbanist','IBM Plex Sans Arabic',sans-serif;
-  font-weight:800;
-  font-size:14px;
-  letter-spacing:3px;
-  text-shadow:0 1px 4px rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.35);
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-select:none;
-}
-/* bigger watermark on large product-page images */
-.pgal-item.img-wm::after,.pgal .img-wm::after,.hero .img-wm::after{
-  font-size:16px;
-  letter-spacing:4px;
-  bottom:14px;
-  right:18px;
-}
-/* === end watermark === */

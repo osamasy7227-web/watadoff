@@ -837,3 +837,6 @@ body{background:var(--st)}
 .pic.pic-sl .pic-sl-img.on{opacity:1}
 /* === end slider === */
 
+
+body.wood .card .pic{aspect-ratio:3/2}
+body.wood .card .pic .pic-sl-img,body.wood .card .pic img{object-fit:cover}

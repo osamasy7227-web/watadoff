@@ -696,3 +696,30 @@ document.querySelectorAll('.hslide').forEach(h => {
   }
 })();
 
+
+/* Product Gallery v2: click thumb to swap main image */
+(function(){
+  function wireGallery(gal){
+    if(gal.dataset.wired)return;
+    gal.dataset.wired='1';
+    var mainWrap=gal.querySelector('.pgal-main');
+    var main=gal.querySelector('.pgal-main-img');
+    if(!main)return;
+    gal.querySelectorAll('.pgal-thumb').forEach(function(thumb){
+      thumb.addEventListener('click',function(e){
+        e.preventDefault();
+        var newSrc=thumb.dataset.src;
+        if(!newSrc)return;
+        if(main.getAttribute('src')===newSrc){return;}
+        mainWrap.classList.add('swapping');
+        setTimeout(function(){
+          main.src=newSrc;
+          mainWrap.classList.remove('swapping');
+        },150);
+        gal.querySelectorAll('.pgal-thumb').forEach(function(t){t.classList.toggle('active',t===thumb);});
+      });
+    });
+  }
+  function init(){document.querySelectorAll('.pgal2').forEach(wireGallery);}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();

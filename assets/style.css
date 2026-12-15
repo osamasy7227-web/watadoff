@@ -840,3 +840,28 @@ body{background:var(--st)}
 
 body.wood .card .pic{aspect-ratio:3/2}
 body.wood .card .pic .pic-sl-img,body.wood .card .pic img{object-fit:cover}
+
+/* === Product Gallery v2 (main + thumbnails) === */
+.pgal2{margin:20px 0;max-width:960px}
+.pgal2[data-orient="landscape"]{display:flex;flex-direction:column;gap:12px}
+.pgal2[data-orient="portrait"],.pgal2[data-orient="square"]{display:grid;grid-template-columns:1fr 100px;gap:14px;align-items:start}
+[dir="ltr"] .pgal2[data-orient="portrait"],[dir="ltr"] .pgal2[data-orient="square"]{grid-template-columns:100px 1fr}
+.pgal-main{aspect-ratio:3/2;background:#f5f1e8;overflow:hidden;border-radius:12px;position:relative;cursor:pointer}
+.pgal2[data-orient="portrait"] .pgal-main{aspect-ratio:3/4}
+.pgal2[data-orient="square"] .pgal-main{aspect-ratio:1}
+.pgal-main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.pgal-main.swapping img{opacity:.4}
+.pgal-thumbs{display:flex;gap:8px;overflow:auto;scrollbar-width:thin;padding:2px}
+.pgal2[data-orient="portrait"] .pgal-thumbs,.pgal2[data-orient="square"] .pgal-thumbs{flex-direction:column;max-height:420px;overflow-y:auto;overflow-x:hidden}
+.pgal-thumb{flex:0 0 90px;height:90px;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;padding:0;background:#f5f1e8;transition:border-color .2s,transform .15s;display:block}
+.pgal-thumb:hover{border-color:#d4a855;transform:translateY(-1px)}
+.pgal-thumb.active{border-color:#b8945a;box-shadow:0 0 0 1px #b8945a}
+.pgal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pgal2[data-imgs="1"] .pgal-thumbs{display:none}
+.pgal2[data-imgs="1"]{display:block;max-width:720px;margin:20px auto}
+@media (max-width:720px){
+  .pgal2[data-orient="portrait"],.pgal2[data-orient="square"]{grid-template-columns:1fr !important}
+  .pgal2[data-orient="portrait"] .pgal-thumbs,.pgal2[data-orient="square"] .pgal-thumbs{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden}
+  .pgal-thumb{flex:0 0 72px;height:72px}
+}
+/* === end gallery v2 === */

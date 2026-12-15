@@ -32,7 +32,7 @@ p{margin:0}
 .logo-img{display:block;height:48px;width:auto;object-fit:contain}
 @media(max-width:640px){.logo-img{height:38px}.bar{height:64px!important;gap:8px}}
 .foot .logo-img{height:68px}
-.nav{display:flex;gap:26px;margin-inline-start:auto;font-size:15px;align-items:center}
+.nav{display:flex;gap:26px;margin-inline-end:auto;font-size:15px;align-items:center}
 .nav>a,.nav .dropdown-trigger{color:#5a5750;padding:6px 0;border-bottom:1px solid transparent;transition:.25s;display:inline-flex;align-items:center;gap:4px;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;font:inherit}
 .nav>a:hover,.nav>a[aria-current],.nav .dropdown-trigger:hover,.nav .dropdown-trigger.on,.nav-ddwrap.open .dropdown-trigger{color:#141414;border-bottom-color:var(--gold)}
 .nav .caret{font-size:10px;opacity:.7;transition:.25s;margin-inline-start:4px}

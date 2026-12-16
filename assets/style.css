@@ -368,8 +368,6 @@ html[dir="rtl"] .card .cprice-badge{left:auto;right:10px}
  .contact{grid-template-columns:1fr}
 }
 @media (max-width:600px){
- .grid,.feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .feat .card:first-child{grid-column:span 2;grid-row:auto}.feat .card:first-child .pic{aspect-ratio:1;height:auto}
  .card .meta{flex-direction:column;gap:2px;padding:10px 12px 12px}
  .card h3{font-size:14px}
  .bar{gap:10px;height:64px}.logo .a{display:none}.langs a{padding:7px 7px;min-width:32px}
@@ -866,3 +864,21 @@ body.wood .card .pic .pic-sl-img,body.wood .card .pic img{object-fit:cover}
   .pgal-thumb{flex:0 0 72px;height:72px}
 }
 /* === end gallery v2 === */
+
+/* === Mobile product grid: first-visible card = hero, rest = 4-col thumbnails === */
+@media (max-width:600px){
+  .grid,.feat{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:8px}
+  /* Hero card (first visible one — JS adds .first-vis after each filter) */
+  .grid > .card.first-vis,.feat > .card.first-vis{grid-column:1/-1}
+  .grid > .card.first-vis .pic,.feat > .card.first-vis .pic{aspect-ratio:4/3;height:auto}
+  .grid > .card.first-vis .meta,.feat > .card.first-vis .meta{padding:14px 12px;flex-direction:row;align-items:center;grid-template-columns:1fr auto}
+  .grid > .card.first-vis h3,.feat > .card.first-vis h3{font-size:16px}
+  /* Non-hero cards = compact thumbnails */
+  .grid > .card:not(.first-vis) .pic,.feat > .card:not(.first-vis) .pic{aspect-ratio:4/5}
+  .grid > .card:not(.first-vis) .meta,.feat > .card:not(.first-vis) .meta{padding:6px 2px 4px;gap:0;flex-direction:column;align-items:center;text-align:center;grid-template-columns:1fr}
+  .grid > .card:not(.first-vis) h3,.feat > .card:not(.first-vis) h3{font-size:10.5px;line-height:1.2;font-weight:500}
+  .grid > .card:not(.first-vis) .code-badge,.grid > .card:not(.first-vis) .code{font-size:8.5px;padding:2px 5px}
+  .grid > .card:not(.first-vis) .add-btn,.grid > .card:not(.first-vis) .addb{width:26px;height:26px}
+  .grid > .card:not(.first-vis) .add-btn svg,.grid > .card:not(.first-vis) .addb svg{width:14px;height:14px}
+  .grid > .card:not(.first-vis) .cat,.grid > .card:not(.first-vis) .ccat,.grid > .card:not(.first-vis) .tag{font-size:9px}
+}

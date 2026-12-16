@@ -783,9 +783,15 @@ window.P=[{"code": "WB-001", "cat": "غرف نوم", "name": "غرفة نوم أ
       });
     }
   }
-  window.addEventListener('hashchange',applyHash);
-  document.addEventListener('DOMContentLoaded',applyHash);
+  window.addEventListener('hashchange',function(){applyHash();markFirstVisible();});
+  document.addEventListener('DOMContentLoaded',function(){applyHash();markFirstVisible();});
 })();
+// Mark first visible card (for mobile hero styling)
+function markFirstVisible(){
+  document.querySelectorAll('.card.first-vis').forEach(function(c){c.classList.remove('first-vis');});
+  var cards=document.querySelectorAll('.card');
+  for(var i=0;i<cards.length;i++){if(!cards[i].hidden){cards[i].classList.add('first-vis');break;}}
+}
 // Chip filter (by series)
 document.addEventListener('click',function(e){
   var chip=e.target.closest('.chip');
@@ -802,6 +808,7 @@ document.addEventListener('click',function(e){
   if(emp) emp.hidden=any;
   if(f){history.replaceState(null,'','#'+f);}
   else{history.replaceState(null,'',location.pathname);}
+  markFirstVisible();
 });
 // Search by code
 document.addEventListener('input',function(e){
@@ -814,6 +821,7 @@ document.addEventListener('input',function(e){
   });
   var emp=document.querySelector('.empty');
   if(emp) emp.hidden=any;
+  markFirstVisible();
 });
 // data-reveal observer
 (function(){

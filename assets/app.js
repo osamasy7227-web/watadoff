@@ -248,6 +248,13 @@ if (dlg) {
 const h = location.hash.slice(1).toUpperCase();
 if (h && P.some(x => x.code === h)) openP(h);
 
+// Mark first visible card (for mobile hero-card styling)
+function markFirstVisible(root){
+  const scope = root || document;
+  scope.querySelectorAll('.card.first-vis').forEach(c => c.classList.remove('first-vis'));
+  const cards = scope.querySelectorAll('.card');
+  for (let i = 0; i < cards.length; i++) { if (!cards[i].hidden) { cards[i].classList.add('first-vis'); break; } }
+}
 // collections filter
 const all = document.getElementById('all');
 if (all) {
@@ -255,10 +262,15 @@ if (all) {
   let f = '';
   const run = () => { const s = (q.value || '').trim().toUpperCase(); let n = 0;
     all.querySelectorAll('.card').forEach(c => { const ok = (!f || c.dataset.cat === f) && (!s || c.dataset.code.includes(s)); c.hidden = !ok; if (ok) n++; });
-    empty.hidden = n > 0; };
+    empty.hidden = n > 0; markFirstVisible(all); };
   chips.forEach(c => c.addEventListener('click', () => { chips.forEach(x => x.classList.toggle('on', x === c)); f = c.dataset.f; run(); }));
   q.addEventListener('input', run);
+  markFirstVisible(all);
 }
+// Also mark on any page with a product .grid (non-filtered pages too)
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.grid, .feat').forEach(g => markFirstVisible(g));
+});
 
 // design form
 const df = document.getElementById('df');

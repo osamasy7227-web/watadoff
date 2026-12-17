@@ -300,8 +300,8 @@ const KEY = 'watad-order';
 const PKG_THRESHOLD_USD = 900;  // Cart ≥ $900 unlocks package pricing
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { cart = []; }
-// Strip legacy fields (frame/top/color) from older cart entries
-cart = cart.filter(i => i && i.code).map(i => { const n = { code: i.code, name: i.name, img: i.img, photo: i.photo || 0, qty: i.qty || 1, note: i.note || '' }; return n; });
+// Keep only known fields (color/surf are chosen on the cart page)
+cart = cart.filter(i => i && i.code).map(i => { const n = { code: i.code, name: i.name, img: i.img, photo: i.photo || 0, qty: i.qty || 1, note: i.note || '' }; if (i.color) n.color = i.color; if (i.surf) n.surf = i.surf; return n; });
 let info = { name: '', city: '' };
 try { info = Object.assign(info, JSON.parse(localStorage.getItem(KEY + '-info') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); localStorage.setItem(KEY + '-info', JSON.stringify(info)); } catch (e) {} };

@@ -87,6 +87,16 @@ function jsonResp(obj, status = 200, extraHeaders = {}) {
 
 // ===================== API: orders =====================
 
+// Choices made on the cart page, stored as language-neutral keys
+const OPT_COLOR = /^(photo\d{0,2}|(gold|silver|white|black|copper)(\+(gold|silver|black))?)$/;
+const OPT_SURF = ['glass', 'tempered', 'wood', 'hkc'];
+function colorText(v, c) {
+  if (!v) return '';
+  if (v.includes('+')) { const [a, b] = v.split('+'); return `${c.base}${c[a]} + ${c.plate}${c[b]}`; }
+  const m = /^photo(\d+)$/.exec(v);
+  return m ? c.photon + m[1] : (c[v] || '');
+}
+
 async function createOrder(request, env) {
   if (!env.ORDERS) return jsonResp({ error: 'KV not bound' }, 500, CORS);
   let data;
@@ -106,6 +116,8 @@ async function createOrder(request, env) {
     qty: Math.max(1, Math.min(999, parseInt(i.qty) || 1)),
     note: String(i.note || '').slice(0, 500),
     photo: parseInt(i.photo) || 0,
+    color: OPT_COLOR.test(String(i.color || '')) ? String(i.color) : '',
+    surf: OPT_SURF.includes(i.surf) ? i.surf : '',
     unitPrice: Math.max(0, Math.min(999999, Number(i.unitPrice) || 0)),
     pkgPrice: Math.max(0, Math.min(999999, Number(i.pkgPrice) || 0)),
   })).filter(i => i.code);
@@ -358,6 +370,9 @@ const T = {
     customer: 'الزبون', country: 'البلد', date: 'تاريخ الطلب', items: 'المنتجات',
     qty: 'الكمية', photo: 'الصورة المختارة', note: 'ملاحظة',
     print: 'طباعة / حفظ PDF', totalItems: 'إجمالي القطع',
+    color: "لون الهيكل", surf: "السطح",
+    colors: {"gold":"ذهبي","silver":"فضي كروم","white":"أبيض","black":"أسود","copper":"نحاسي","photo":"كما في الصورة","photon":"كما في الصورة رقم ","base":"القاعدة ","plate":"العنق والطبق "},
+    surfs: {"glass":"زجاج عادي","tempered":"زجاج ضد الكسر","wood":"دف خشب","hkc":"خشب HKC"},
     ship: 'استفسار عن الشحن', shipNote: 'هذا استفسار عن سعر الشحن وليس طلباً مؤكداً. اضغط على كود القطعة لرؤية مقاساتها.',
     dir: 'rtl', locale: 'ar-SY'
   },
@@ -366,6 +381,9 @@ const T = {
     customer: 'Müşteri', country: 'Ülke', date: 'Sipariş tarihi', items: 'Ürünler',
     qty: 'Adet', photo: 'Seçilen fotoğraf', note: 'Not',
     print: 'Yazdır / PDF olarak kaydet', totalItems: 'Toplam parça',
+    color: "Gövde rengi", surf: "Yüzey",
+    colors: {"gold":"Altın","silver":"Krom gümüş","white":"Beyaz","black":"Siyah","copper":"Bakır","photo":"Fotoğraftaki gibi","photon":"Fotoğraftaki gibi, no. ","base":"Taban: ","plate":"Boyun ve tabla: "},
+    surfs: {"glass":"Normal cam","tempered":"Temperli cam","wood":"Ahşap panel","hkc":"HKC ahşap"},
     ship: 'Nakliye sorgusu', shipNote: 'Bu bir nakliye fiyatı sorgusudur, onaylanmış sipariş değildir. Ölçüler için ürün koduna dokunun.',
     dir: 'ltr', locale: 'tr-TR'
   },
@@ -374,6 +392,9 @@ const T = {
     customer: 'Customer', country: 'Country', date: 'Order date', items: 'Items',
     qty: 'Quantity', photo: 'Selected photo', note: 'Note',
     print: 'Print / Save as PDF', totalItems: 'Total pieces',
+    color: "Frame colour", surf: "Surface",
+    colors: {"gold":"Gold","silver":"Chrome silver","white":"White","black":"Black","copper":"Copper","photo":"As in the photo","photon":"As in photo no. ","base":"Base: ","plate":"Neck and plate: "},
+    surfs: {"glass":"Regular glass","tempered":"Tempered glass","wood":"Wood panel","hkc":"HKC wood"},
     ship: 'Shipping inquiry', shipNote: 'This is a request for a shipping quote, not a confirmed order. Tap a product code to see its dimensions.',
     dir: 'ltr', locale: 'en-GB'
   }
@@ -405,6 +426,8 @@ function renderOrderPage(id, order) {
           ${/^W[A-Z0-9]{1,5}(-\d{1,3}){1,2}$/.test(it.code) ? `<a class="oi-code" dir="ltr" href="${home}p/${it.code.toLowerCase()}.html">${esc(it.code)}</a>` : `<span class="oi-code" dir="ltr">${esc(it.code)}</span>`}
         </div>
         <dl class="oi-dl">
+          ${it.color ? `<div><dt>${esc(l.color)}</dt><dd>${esc(colorText(it.color, l.colors))}</dd></div>` : ''}
+          ${it.surf ? `<div><dt>${esc(l.surf)}</dt><dd>${esc(l.surfs[it.surf])}</dd></div>` : ''}
           ${it.photo ? `<div><dt>${esc(l.photo)}</dt><dd>#${esc(it.photo)}</dd></div>` : ''}
           <div class="qty-dl"><dt>${esc(l.qty)}</dt><dd><strong>× ${esc(it.qty)}</strong></dd></div>
         </dl>

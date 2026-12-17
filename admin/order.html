@@ -119,6 +119,15 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
+const COLORS = {"gold":"ذهبي","silver":"فضي كروم","white":"أبيض","black":"أسود","copper":"نحاسي","photo":"كما في الصورة","photon":"كما في الصورة رقم ","base":"القاعدة ","plate":"العنق والطبق "};
+const SURFS = {"glass":"زجاج عادي","tempered":"زجاج ضد الكسر","wood":"دف خشب","hkc":"خشب HKC"};
+function colorText(v, c){
+    if (!v) return '';
+    if (v.indexOf('+') > 0) { var a = v.split('+'); return c.base + (c[a[0]]||a[0]) + ' + ' + c.plate + (c[a[1]]||a[1]); }
+    var m = /^photo(\d+)$/.exec(v);
+    return m ? c.photon + m[1] : (c[v] || '');
+  }
+
 let currentOrder = null;
 
 function render(order) {
@@ -136,6 +145,8 @@ function render(order) {
           <span class="oi-code" dir="ltr">${esc(it.code)}</span>
         </div>
         <dl class="oi-dl">
+          ${it.color ? `<div><dt>لون الهيكل</dt><dd>${esc(colorText(it.color, COLORS))}</dd></div>` : ''}
+          ${it.surf ? `<div><dt>السطح</dt><dd>${esc(SURFS[it.surf] || it.surf)}</dd></div>` : ''}
           ${it.photo ? `<div><dt>الصورة المختارة</dt><dd>#${esc(it.photo)}</dd></div>` : ''}
           <div class="qty-dl"><dt>الكمية</dt><dd><strong>× ${esc(it.qty)}</strong></dd></div>
         </dl>

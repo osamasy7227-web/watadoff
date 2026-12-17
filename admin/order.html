@@ -154,7 +154,7 @@ function render(order) {
       <a class="brand" href="/admin/">← جميع الطلبات</a>
       <a href="/admin/">لوحة الإدارة</a>
     </header>
-    <h1>طلب #${esc(id)} <span class="st ${stMeta.cls}" id="stBadge">${stMeta.label}</span></h1>
+    <h1>${order.type === 'shipping' ? '🚚 استفسار شحن' : 'طلب'} #${esc(id)} <span class="st ${stMeta.cls}" id="stBadge">${stMeta.label}</span></h1>
     <dl class="meta">
       <div class="m-item"><dt>الزبون</dt><dd>${esc(order.name)}</dd></div>
       <div class="m-item"><dt>البلد</dt><dd>${esc(order.city)}</dd></div>

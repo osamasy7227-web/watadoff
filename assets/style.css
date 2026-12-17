@@ -882,3 +882,7 @@ body.wood .card .pic .pic-sl-img,body.wood .card .pic img{object-fit:cover}
   .grid > .card:not(.first-vis) .add-btn svg,.grid > .card:not(.first-vis) .addb svg{width:14px;height:14px}
   .grid > .card:not(.first-vis) .cat,.grid > .card:not(.first-vis) .ccat,.grid > .card:not(.first-vis) .tag{font-size:9px}
 }
+/* shipping note on product pages */
+.ship-note,.dims-ask{margin:0 0 18px;font-size:15px;line-height:1.7;color:#4a463f}
+.ship-note a,.dims-ask a{color:#80602a;font-weight:600;text-decoration:underline;white-space:nowrap}
+.dims-ask{margin:22px 0 0}

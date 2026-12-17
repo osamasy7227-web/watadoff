@@ -112,8 +112,11 @@ async function createOrder(request, env) {
 
   if (items.length === 0) return jsonResp({ error: 'empty cart' }, 400, CORS);
 
+  // A shipping inquiry is a saved item list for the shipping company, not a confirmed order
+  const isShip = data.type === 'shipping';
   const order = {
     name, city, items,
+    ...(isShip ? { type: 'shipping' } : {}),
     lang: ['ar', 'tr', 'en'].includes(data.lang) ? data.lang : 'ar',
     isPkg: !!data.isPkg,
     sumUnit: Math.max(0, Math.min(99999999, Number(data.sumUnit) || 0)),
@@ -121,8 +124,11 @@ async function createOrder(request, env) {
     discount: Math.max(0, Math.min(99999999, Number(data.discount) || 0)),
     total: Math.max(0, Math.min(99999999, Number(data.total) || 0)),
     createdAt: new Date().toISOString(),
-    ua: (request.headers.get('User-Agent') || '').slice(0, 200),
-    ip: request.headers.get('CF-Connecting-IP') || '',
+    // The inquiry link is shared with a third party, so no IP/browser data is kept in it
+    ...(isShip ? {} : {
+      ua: (request.headers.get('User-Agent') || '').slice(0, 200),
+      ip: request.headers.get('CF-Connecting-IP') || '',
+    }),
     seen: false,
   };
 
@@ -141,7 +147,7 @@ async function createOrder(request, env) {
     const raw = await env.ORDERS.get('index:orders');
     if (raw) index = JSON.parse(raw);
   } catch (e) {}
-  index.unshift({ id, at: order.createdAt, name, city, n: items.length, seen: false });
+  index.unshift({ id, at: order.createdAt, name, city, n: items.length, seen: false, ...(isShip ? { type: 'shipping' } : {}) });
   if (index.length > 500) index = index.slice(0, 500);
   await env.ORDERS.put('index:orders', JSON.stringify(index));
 
@@ -207,7 +213,7 @@ async function furOrdersList(request, env, url) {
   if (!env.FUR_KEY || key !== env.FUR_KEY) return jsonResp({ error: 'unauthorized' }, 401, CORS);
   if (!env.ORDERS) return jsonResp({ error: 'KV not bound' }, 500, CORS);
   const raw = await env.ORDERS.get('index:orders');
-  const list = raw ? JSON.parse(raw) : [];
+  const list = (raw ? JSON.parse(raw) : []).filter(o => o.type !== 'shipping');
   return jsonResp({ orders: list }, 200, CORS);
 }
 
@@ -352,6 +358,7 @@ const T = {
     customer: 'الزبون', country: 'البلد', date: 'تاريخ الطلب', items: 'المنتجات',
     qty: 'الكمية', photo: 'الصورة المختارة', note: 'ملاحظة',
     print: 'طباعة / حفظ PDF', totalItems: 'إجمالي القطع',
+    ship: 'استفسار عن الشحن', shipNote: 'هذا استفسار عن سعر الشحن وليس طلباً مؤكداً. اضغط على كود القطعة لرؤية مقاساتها.',
     dir: 'rtl', locale: 'ar-SY'
   },
   tr: {
@@ -359,6 +366,7 @@ const T = {
     customer: 'Müşteri', country: 'Ülke', date: 'Sipariş tarihi', items: 'Ürünler',
     qty: 'Adet', photo: 'Seçilen fotoğraf', note: 'Not',
     print: 'Yazdır / PDF olarak kaydet', totalItems: 'Toplam parça',
+    ship: 'Nakliye sorgusu', shipNote: 'Bu bir nakliye fiyatı sorgusudur, onaylanmış sipariş değildir. Ölçüler için ürün koduna dokunun.',
     dir: 'ltr', locale: 'tr-TR'
   },
   en: {
@@ -366,6 +374,7 @@ const T = {
     customer: 'Customer', country: 'Country', date: 'Order date', items: 'Items',
     qty: 'Quantity', photo: 'Selected photo', note: 'Note',
     print: 'Print / Save as PDF', totalItems: 'Total pieces',
+    ship: 'Shipping inquiry', shipNote: 'This is a request for a shipping quote, not a confirmed order. Tap a product code to see its dimensions.',
     dir: 'ltr', locale: 'en-GB'
   }
 };
@@ -382,6 +391,8 @@ function fmtDate(iso, locale) {
 
 function renderOrderPage(id, order) {
   const l = T[order.lang] || T.ar;
+  const isShip = order.type === 'shipping';
+  const heading = isShip ? l.ship : l.title;
   const home = order.lang === 'ar' ? '/' : '/' + order.lang + '/';
   const totalQty = order.items.reduce((n, i) => n + (i.qty || 1), 0);
   const rows = order.items.map((it, k) => `
@@ -391,7 +402,7 @@ function renderOrderPage(id, order) {
         <div class="oi-head">
           <span class="oi-num">${k + 1}</span>
           <h3 class="oi-name">${esc(it.name)}</h3>
-          <span class="oi-code" dir="ltr">${esc(it.code)}</span>
+          ${/^W[A-Z0-9]{1,5}(-\d{1,3}){1,2}$/.test(it.code) ? `<a class="oi-code" dir="ltr" href="${home}p/${it.code.toLowerCase()}.html">${esc(it.code)}</a>` : `<span class="oi-code" dir="ltr">${esc(it.code)}</span>`}
         </div>
         <dl class="oi-dl">
           ${it.photo ? `<div><dt>${esc(l.photo)}</dt><dd>#${esc(it.photo)}</dd></div>` : ''}
@@ -408,7 +419,7 @@ function renderOrderPage(id, order) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>${esc(l.title)} ${id} — ${esc(l.brand)}</title>
+<title>${esc(heading)} ${id} — ${esc(l.brand)}</title>
 <link rel="icon" href="/img/favicon.svg">
 <style>
   :root { --ink:#1a1a1a; --mute:#6b5f4a; --paper:#fbf8f3; --card:#fff; --line:#e0d8ca; --gold:#9c7a38; --accent:#c99a3c; }
@@ -466,8 +477,9 @@ function renderOrderPage(id, order) {
     <a class="brand" href="${home}">${esc(l.brand)}</a>
     <a class="back" href="${home}">${esc(l.back)}</a>
   </header>
-  <h1>${esc(l.title)}</h1>
+  <h1>${esc(heading)}</h1>
   <div class="id">#${esc(id)}</div>
+  ${isShip ? `<p class="oi-note" style="margin:0 0 20px">${esc(l.shipNote)}</p>` : ''}
   <dl class="meta">
     <div class="m-item"><dt>${esc(l.customer)}</dt><dd>${esc(order.name)}</dd></div>
     <div class="m-item"><dt>${esc(l.country)}</dt><dd>${esc(order.city)}</dd></div>

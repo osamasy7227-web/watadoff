@@ -147,7 +147,7 @@ function showLogin(errMsg) {
 }
 
 function renderList() {
-  const filtered = curFilter === 'all' ? allOrders : allOrders.filter(o => statusOf(o) === curFilter);
+  const filtered = curFilter === 'all' ? allOrders : curFilter === 'shipping' ? allOrders.filter(o => o.type === 'shipping') : allOrders.filter(o => o.type !== 'shipping' && statusOf(o) === curFilter);
   const rows = filtered.map(o => {
     const st = statusOf(o);
     const meta = STATUS_META[st];
@@ -160,7 +160,7 @@ function renderList() {
         <div class="ocity">${esc(o.city)}</div>
       </div>
       <span class="on">${esc(o.n)} منتجات</span>
-      <span class="st ${meta.cls}">${meta.label}</span>
+      <span class="st ${o.type === 'shipping' ? 'replying' : meta.cls}">${o.type === 'shipping' ? '🚚 استفسار شحن' : meta.label}</span>
       <span class="odate">${esc(fmtDate(o.at))}</span>
       <span class="arrow">←</span>
     </a>
@@ -170,7 +170,8 @@ function renderList() {
   // Status counts
   const counts = { all: allOrders.length };
   for (const k of Object.keys(STATUS_META)) counts[k] = 0;
-  for (const o of allOrders) counts[statusOf(o)] = (counts[statusOf(o)] || 0) + 1;
+  counts.shipping = 0;
+  for (const o of allOrders) { const k = o.type === 'shipping' ? 'shipping' : statusOf(o); counts[k] = (counts[k] || 0) + 1; }
 
   const filterBtn = (key, label) =>
     `<button data-f="${key}" class="${curFilter === key ? 'on' : ''}">${label} <span class="fcount">${counts[key] || 0}</span></button>`;
@@ -186,6 +187,7 @@ function renderList() {
     filterBtn('processing', 'جاري التجهيز'),
     filterBtn('delivered', 'تم التسليم'),
     filterBtn('cancelled', 'ملغي'),
+    filterBtn('shipping', '🚚 استفسار شحن'),
   ].join('');
 }
 

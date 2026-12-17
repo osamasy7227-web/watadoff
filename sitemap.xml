@@ -22,4 +22,28 @@
 <url><loc>https://watadlux.com/cart.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
 <url><loc>https://watadlux.com/en/cart.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
 <url><loc>https://watadlux.com/tr/cart.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+<url>
+<loc>https://watadlux.com/shipping.html</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://watadlux.com/shipping.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://watadlux.com/en/shipping.html"/>
+<xhtml:link rel="alternate" hreflang="tr" href="https://watadlux.com/tr/shipping.html"/>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://watadlux.com/en/shipping.html</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://watadlux.com/shipping.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://watadlux.com/en/shipping.html"/>
+<xhtml:link rel="alternate" hreflang="tr" href="https://watadlux.com/tr/shipping.html"/>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://watadlux.com/tr/shipping.html</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://watadlux.com/shipping.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://watadlux.com/en/shipping.html"/>
+<xhtml:link rel="alternate" hreflang="tr" href="https://watadlux.com/tr/shipping.html"/>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
 </urlset>

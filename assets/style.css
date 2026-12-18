@@ -886,3 +886,6 @@ body.wood .card .pic .pic-sl-img,body.wood .card .pic img{object-fit:cover}
 .ship-note,.dims-ask{margin:0 0 18px;font-size:15px;line-height:1.7;color:#4a463f}
 .ship-note a,.dims-ask a{color:#80602a;font-weight:600;text-decoration:underline;white-space:nowrap}
 .dims-ask{margin:22px 0 0}
+/* product page price (shared by metal and wood pages) */
+.pdet .price-box{display:inline-block;background:transparent;color:#b8945a;padding:0;margin:0 0 20px;box-shadow:none;vertical-align:baseline}
+.pdet .price-box .main{font-size:20px;font-weight:700;letter-spacing:.3px;line-height:1;color:#b8945a}

@@ -169,7 +169,7 @@ function buildPriceHtml(p) {
   else if (code.startsWith('WCN-')) key = 'WCN';
   else if (code.startsWith('WTB1-3-')) key = 'WTB1-3';
 
-  const pkgBadge = pkg ? `<div class="pkg-note">✨ ${L.pkg_note} → <strong dir="ltr">$${pkg}</strong></div>` : '';
+  const pkgBadge = pkg && pkg < usd ? `<div class="pkg-note">✨ ${L.pkg_note} → <strong dir="ltr">$${pkg}</strong></div>` : '';
 
   if (isFlex) {
     const cands = [sub.big, sub.small, sub.chair].filter(x => x);
@@ -320,13 +320,17 @@ function unitUsdPkg(it) {
   return p ? (p.priceUsdPkg || 0) : 0;
 }
 // Cart totals: unit sum, package sum, is-package-active, savings
+// Wood furniture has fixed prices: no package discount and not counted toward the threshold
+const isWood = code => /^(WB|WD|WLB|WLD|WSF|WLC)-/.test(code || '');
 function cartTotals() {
   const sumUnit = cart.reduce((s, i) => s + unitUsd(i) * i.qty, 0);
-  const sumPkg  = cart.reduce((s, i) => s + unitUsdPkg(i) * i.qty, 0);
-  const active = sumUnit >= PKG_THRESHOLD_USD;
+  const metal = cart.filter(i => !isWood(i.code));
+  const metalUnit = metal.reduce((s, i) => s + unitUsd(i) * i.qty, 0);
+  const active = metalUnit >= PKG_THRESHOLD_USD;
+  const sumPkg  = cart.reduce((s, i) => s + (isWood(i.code) ? unitUsd(i) : unitUsdPkg(i)) * i.qty, 0);
   const total = active ? sumPkg : sumUnit;
   const savings = active ? (sumUnit - sumPkg) : 0;
-  const remaining = active ? 0 : Math.max(0, PKG_THRESHOLD_USD - sumUnit);
+  const remaining = active ? 0 : Math.max(0, PKG_THRESHOLD_USD - metalUnit);
   return { sumUnit, sumPkg, active, total, savings, remaining };
 }
 

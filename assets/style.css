@@ -889,3 +889,18 @@ body.wood .card .pic .pic-sl-img,body.wood .card .pic img{object-fit:cover}
 /* product page price (shared by metal and wood pages) */
 .pdet .price-box{display:inline-block;background:transparent;color:#b8945a;padding:0;margin:0 0 20px;box-shadow:none;vertical-align:baseline}
 .pdet .price-box .main{font-size:20px;font-weight:700;letter-spacing:.3px;line-height:1;color:#b8945a}
+/* price and code bubbles on product pages: same height, side by side */
+body .pdet .pcode,body .pdet .price-box .main{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:999px;line-height:1;white-space:nowrap;vertical-align:middle;opacity:1}
+body .pdet .pcode{background:linear-gradient(135deg,#8a5a2b,#d4a855,#f1d48a);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);font-family:inherit;font-weight:700;font-size:16px;letter-spacing:.5px;margin:6px 0 12px;margin-inline-end:8px;box-shadow:0 4px 14px rgba(138,90,43,.35)}
+body .pdet .price-box{display:inline-block;vertical-align:top;background:none;border:0;box-shadow:none;padding:0;margin:6px 0 12px;color:inherit}
+body .pdet .price-box .main{background:linear-gradient(135deg,#1a1510,#5a4322 55%,#b8945a);color:#f3d58c;font-size:26px;font-weight:800;letter-spacing:.3px;box-shadow:0 6px 18px rgba(26,21,16,.35)}
+body .pdet .price-box .pieces{color:#3d3a34}
+@media(max-width:600px){
+  body .pdet .pcode,body .pdet .price-box .main{height:40px;padding:0 16px}
+  body .pdet .pcode{font-size:13.5px}
+  body .pdet .price-box .main{font-size:21px}
+}
+body .pdet .price-box:has(.pieces){display:contents}
+body .pdet .price-box:has(.pieces) .main{margin:6px 0 12px;vertical-align:middle}
+body .pdet .price-box:has(.pieces) .pieces{margin:0 0 14px}
+body .pdet .pcode{background:#fffaf0;color:#8a5a2b;text-shadow:none;border:1.5px solid #c9a066;box-shadow:none}

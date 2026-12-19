@@ -867,7 +867,8 @@ body.wood .card .pic .pic-sl-img,body.wood .card .pic img{object-fit:cover}
 
 /* === Mobile product grid: one full-width card per row (every card looks like the old hero card) === */
 @media (max-width:600px){
-  .grid,.feat{grid-template-columns:minmax(0,1fr) !important;gap:16px}
+  .grid,.feat{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:8px}
+  .grid:has(> .card),.feat:has(> .card){grid-template-columns:minmax(0,1fr) !important;gap:16px}
   .grid > .card,.feat > .card{grid-column:1/-1}
   .grid > .card .pic,.feat > .card .pic{aspect-ratio:4/3;height:auto}
   .grid > .card .meta,.feat > .card .meta{padding:14px 12px;flex-direction:row;align-items:center;grid-template-columns:1fr auto}
